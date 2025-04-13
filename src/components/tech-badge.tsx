@@ -1,0 +1,36 @@
+"use client"
+
+import { motion } from "framer-motion"
+import { cn } from "@/lib/utils"
+
+interface TechBadgeProps {
+  name: string
+  category: string
+}
+
+export default function TechBadge({ name, category }: TechBadgeProps) {
+  const getCategoryColor = (category: string) => {
+    switch (category) {
+      case "frontend":
+        return "from-pink-500/20 to-pink-500/5 border-pink-500/20 text-pink-400"
+      case "backend":
+        return "from-purple-500/20 to-purple-500/5 border-purple-500/20 text-purple-400"
+      case "creative":
+        return "from-blue-500/20 to-blue-500/5 border-blue-500/20 text-blue-400"
+      default:
+        return "from-gray-500/20 to-gray-500/5 border-gray-500/20 text-gray-400"
+    }
+  }
+
+  return (
+    <motion.div
+      whileHover={{ scale: 1.05 }}
+      className={cn("relative p-4 rounded-lg border bg-gradient-to-b overflow-hidden", getCategoryColor(category))}
+    >
+      <div className="relative z-10">
+        <p className="font-medium">{name}</p>
+        <p className="text-xs opacity-60 capitalize">{category}</p>
+      </div>
+    </motion.div>
+  )
+}
