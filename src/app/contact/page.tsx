@@ -1,39 +1,52 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
+import { JSX, useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Mail,
+  Phone,
+  MessageSquare,
+  Github,
+  Linkedin,
+  Instagram,
+  Send,
+} from "lucide-react";
+import { Spotlight } from "@/components/ui/spotlight";
+import { SocialLink } from "@/components/social-link";
+import { ContactItem } from "@/components/contact-item";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MessageSquare, Github, Linkedin, Instagram, Send } from "lucide-react"
-import { Spotlight } from "@/components/ui/spotlight"
-
-export default function ContactPage() {
-  const [formState, setFormState] = useState({
+export default function ContactPage(): JSX.Element {
+  const [formState, setFormState] = useState<FormState>({
     name: "",
     email: "",
     subject: "",
     message: "",
-  })
+  });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ): void => {
     setFormState({
       ...formState,
       [e.target.name]: e.target.value,
-    })
-  }
+    });
+  };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission
-    console.log(formState)
-  }
+  const handleSubmit = (e: React.FormEvent): void => {
+    e.preventDefault();
+    console.log(formState);
+  };
 
   return (
     <div className="min-h-screen pt-24 pb-16 relative">
-      <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="rgba(244, 114, 182, 0.15)" />
+      <Spotlight
+        className="-top-40 left-0 md:left-60 md:-top-20"
+        fill="rgba(244, 114, 182, 0.15)"
+      />
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
@@ -132,66 +145,18 @@ export default function ContactPage() {
               <div className="bg-[#111] border border-white/10 rounded-xl p-6 space-y-6">
                 <h2 className="text-xl font-bold">Contact Information</h2>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400">
-                      <Mail className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium">Email</h3>
-                      <p className="text-sm text-gray-400">hello@yourname.com</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400">
-                      <Phone className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium">Phone</h3>
-                      <p className="text-sm text-gray-400">+1 (555) 123-4567</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400">
-                      <MessageSquare className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium">WhatsApp</h3>
-                      <p className="text-sm text-gray-400">+1 (555) 123-4567</p>
-                    </div>
-                  </div>
+                  <ContactItem icon={<Mail className="h-5 w-5" />} label="Email" value="hello@yourname.com" />
+                  <ContactItem icon={<Phone className="h-5 w-5" />} label="Phone" value="+1 (555) 123-4567" />
+                  <ContactItem icon={<MessageSquare className="h-5 w-5" />} label="WhatsApp" value="+1 (555) 123-4567" />
                 </div>
               </div>
 
               <div className="bg-[#111] border border-white/10 rounded-xl p-6 space-y-6">
                 <h2 className="text-xl font-bold">Connect With Me</h2>
                 <div className="grid grid-cols-3 gap-4">
-                  <a
-                    href="https://github.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 rounded-lg bg-[#0a0a0a] hover:bg-pink-500/10 transition-colors"
-                  >
-                    <Github className="h-6 w-6 text-pink-400" />
-                    <span className="text-sm">GitHub</span>
-                  </a>
-                  <a
-                    href="https://linkedin.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 rounded-lg bg-[#0a0a0a] hover:bg-pink-500/10 transition-colors"
-                  >
-                    <Linkedin className="h-6 w-6 text-pink-400" />
-                    <span className="text-sm">LinkedIn</span>
-                  </a>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 rounded-lg bg-[#0a0a0a] hover:bg-pink-500/10 transition-colors"
-                  >
-                    <Instagram className="h-6 w-6 text-pink-400" />
-                    <span className="text-sm">Instagram</span>
-                  </a>
+                  <SocialLink href="https://github.com" icon={<Github className="h-6 w-6 text-pink-400" />} label="GitHub" />
+                  <SocialLink href="https://linkedin.com" icon={<Linkedin className="h-6 w-6 text-pink-400" />} label="LinkedIn" />
+                  <SocialLink href="https://instagram.com" icon={<Instagram className="h-6 w-6 text-pink-400" />} label="Instagram" />
                 </div>
               </div>
 
@@ -208,5 +173,5 @@ export default function ContactPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

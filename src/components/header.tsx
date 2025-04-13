@@ -1,31 +1,31 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { cn } from "@/lib/utils"
-import { motion, AnimatePresence } from "framer-motion"
-import { Github, Instagram, Linkedin, Menu, X } from "lucide-react"
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
+import { Github, Instagram, Linkedin, Menu, X } from "lucide-react";
 
 export function Header() {
-  const pathname = usePathname()
-  const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const routes = [
     { name: "Home", path: "/" },
     { name: "Work", path: "/work" },
     { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" },
-  ]
+  ];
 
   return (
     <header
@@ -42,9 +42,9 @@ export function Header() {
             transition={{ duration: 0.5 }}
             className="text-2xl font-bold flex items-center"
           >
-            <span className="text-pink-400">Y</span>
-            <span>N</span>
-            <span className="ml-2 h-2 w-2 rounded-full bg-pink-400"></span>
+            <span className="text-pink-400">C</span>
+            <span>F</span>
+            <span className="ml-2 h-2 w-2 rounded-full bg-pink-400" />
           </motion.div>
         </Link>
 
@@ -70,7 +70,11 @@ export function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <Link href="https://github.com" target="_blank" rel="noopener noreferrer">
+          <Link
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <motion.div
               whileHover={{ y: -3, color: "#f472b6" }}
               className="text-white hover:text-pink-400 transition-colors"
@@ -79,7 +83,11 @@ export function Header() {
               <span className="sr-only">GitHub</span>
             </motion.div>
           </Link>
-          <Link href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+          <Link
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <motion.div
               whileHover={{ y: -3, color: "#f472b6" }}
               className="text-white hover:text-pink-400 transition-colors"
@@ -88,7 +96,11 @@ export function Header() {
               <span className="sr-only">Instagram</span>
             </motion.div>
           </Link>
-          <Link href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+          <Link
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <motion.div
               whileHover={{ y: -3, color: "#f472b6" }}
               className="text-white hover:text-pink-400 transition-colors"
@@ -102,6 +114,7 @@ export function Header() {
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden relative z-50 text-white hover:text-pink-400 transition-colors"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
         >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -142,13 +155,25 @@ export function Header() {
                   transition={{ delay: routes.length * 0.1 }}
                   className="flex items-center gap-6 mt-8"
                 >
-                  <Link href="https://github.com" target="_blank" rel="noopener noreferrer">
+                  <Link
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <Github className="h-6 w-6 text-white hover:text-pink-400 transition-colors" />
                   </Link>
-                  <Link href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                  <Link
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <Instagram className="h-6 w-6 text-white hover:text-pink-400 transition-colors" />
                   </Link>
-                  <Link href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                  <Link
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <Linkedin className="h-6 w-6 text-white hover:text-pink-400 transition-colors" />
                   </Link>
                 </motion.div>
@@ -158,5 +183,5 @@ export function Header() {
         </AnimatePresence>
       </div>
     </header>
-  )
+  );
 }

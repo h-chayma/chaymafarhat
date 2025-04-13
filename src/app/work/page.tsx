@@ -1,19 +1,19 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Spotlight } from "@/components/ui/spotlight"
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect"
-import { ExternalLink, Github } from "lucide-react"
-import Image from "next/image"
-import Link from "next/link"
+import { JSX, useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Spotlight } from "@/components/ui/spotlight";
+import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
+import { ExternalLink, Github } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
-export default function WorkPage() {
-  const [filter, setFilter] = useState("all")
+export default function WorkPage(): JSX.Element {
+  const [filter, setFilter] = useState<"all" | "web" | "creative" | "open-source">("all");
 
-  const projects = [
+  const projects: Project[] = [
     {
       id: 1,
       title: "Nebula",
@@ -74,9 +74,9 @@ export default function WorkPage() {
       link: "https://example.com/nexus",
       github: "https://github.com/yourusername/nexus",
     },
-  ]
+  ];
 
-  const filteredProjects = filter === "all" ? projects : projects.filter((project) => project.category === filter)
+  const filteredProjects = filter === "all" ? projects : projects.filter((project) => project.category === filter);
 
   return (
     <div className="min-h-screen pt-24 pb-16 relative">
@@ -104,16 +104,15 @@ export default function WorkPage() {
 
           <div className="flex justify-center mb-12">
             <div className="flex flex-wrap gap-2 p-1 bg-[#111] rounded-full">
-              {["all", "web", "creative", "open-source"].map((category) => (
+              {(["all", "web", "creative", "open-source"] as const).map((category) => (
                 <Button
                   key={category}
                   onClick={() => setFilter(category)}
                   variant="ghost"
-                  className={`rounded-full capitalize ${
-                    filter === category
+                  className={`rounded-full capitalize ${filter === category
                       ? "bg-pink-500 text-white hover:bg-pink-600"
                       : "text-gray-400 hover:text-white hover:bg-[#222]"
-                  }`}
+                    }`}
                 >
                   {category}
                 </Button>
@@ -179,5 +178,5 @@ export default function WorkPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

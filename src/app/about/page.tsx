@@ -1,15 +1,17 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import Image from "next/image"
-import { Spotlight } from "@/components/ui/spotlight"
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
-import { Download } from "lucide-react"
+import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { Download } from "lucide-react";
 
-export default function AboutPage() {
-  const experiences = [
+import { Spotlight } from "@/components/ui/spotlight";
+import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
+import { Button } from "@/components/ui/button";
+import { JSX } from "react";
+
+export default function AboutPage(): JSX.Element {
+  const experiences: Experience[] = [
     {
       company: "TechVision",
       role: "Senior Frontend Developer",
@@ -31,7 +33,7 @@ export default function AboutPage() {
       description:
         "Started my career building websites and web applications. Gained experience with JavaScript, HTML, CSS, and various frontend frameworks.",
     },
-  ]
+  ];
 
   return (
     <div className="min-h-screen pt-24 pb-16 relative">
@@ -84,15 +86,15 @@ export default function AboutPage() {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="flex flex-col gap-6"
             >
-              <h2 className="text-2xl font-bold">Hello, I'm Your Name</h2>
+              <h2 className="text-2xl font-bold">Hello, I'm Chayma Farhat</h2>
               <div className="space-y-4 text-gray-300">
                 <p>
                   I'm a passionate full stack developer with 5+ years of experience building web applications that
                   combine beautiful design with powerful functionality.
                 </p>
                 <p>
-                  My journey in tech started with a fascination for creating things that live on the internet. Fast
-                  forward to today, and I've had the privilege of working with agencies, startups, and established
+                  My journey in tech started with a fascination for creating things that live on the internet.
+                  Fast forward to today, and I've had the privilege of working with agencies, startups, and established
                   companies.
                 </p>
                 <p>
@@ -182,5 +184,5 @@ export default function AboutPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

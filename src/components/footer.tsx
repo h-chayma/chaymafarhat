@@ -1,19 +1,19 @@
-import Link from "next/link"
-import { Github, Instagram, Linkedin } from "lucide-react"
+import Link from "next/link";
+import { Github, Instagram, Linkedin } from "lucide-react";
 
-export default function Footer() {
+export function Footer() {
   return (
     <footer className="py-12 border-t border-white/10">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex flex-col items-center md:items-start gap-2">
             <Link href="/" className="text-2xl font-bold flex items-center">
-              <span className="text-pink-400">Y</span>
-              <span>N</span>
-              <span className="ml-2 h-2 w-2 rounded-full bg-pink-400"></span>
+              <span className="text-pink-400">C</span>
+              <span>F</span>
+              <span className="ml-2 h-2 w-2 rounded-full bg-pink-400" />
             </Link>
             <p className="text-sm text-gray-400 text-center md:text-left">
-              © {new Date().getFullYear()} Your Name. All rights reserved.
+              © {new Date().getFullYear()} Chayma Farhat. All rights reserved.
             </p>
           </div>
 
@@ -49,5 +49,5 @@ export default function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }

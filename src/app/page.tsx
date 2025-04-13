@@ -1,25 +1,25 @@
-"use client"
+"use client";
 
-import { useRef } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { motion, useScroll, useTransform, useInView } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Github, Instagram, Linkedin } from "lucide-react"
-import ProjectCard from "@/components/project-card"
-import TechBadge from "@/components/tech-badge"
-import { Spotlight } from "@/components/ui/spotlight"
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect"
-import { SparklesCore } from "@/components/ui/sparkles"
-import { GlowingStarsBackgroundCard } from "@/components/ui/glowing-stars"
+import { useRef } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import ProjectCard from "@/components/project-card";
+import TechBadge from "@/components/tech-badge";
+import { Spotlight } from "@/components/ui/spotlight";
+import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
+import { SparklesCore } from "@/components/ui/sparkles";
+import { GlowingStarsBackgroundCard } from "@/components/ui/glowing-stars";
 
 export default function Home() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true })
-  const { scrollYProgress } = useScroll()
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"])
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true });
+  const { scrollYProgress } = useScroll();
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
 
-  const projects = [
+  const projects: Project[] = [
     {
       id: 1,
       title: "Nebula",
@@ -47,9 +47,9 @@ export default function Home() {
       link: "https://example.com/quantum",
       github: "https://github.com/yourusername/quantum",
     },
-  ]
+  ];
 
-  const skills = [
+  const skills: Skill[] = [
     { name: "React", category: "frontend" },
     { name: "Next.js", category: "frontend" },
     { name: "TypeScript", category: "frontend" },
@@ -62,7 +62,7 @@ export default function Home() {
     { name: "GSAP", category: "creative" },
     { name: "Framer Motion", category: "creative" },
     { name: "WebGL", category: "creative" },
-  ]
+  ];
 
   return (
     <div className="flex flex-col">
@@ -337,5 +337,5 @@ export default function Home() {
         </div>
       </section>
     </div>
-  )
+  );
 }
