@@ -1,5 +1,4 @@
 "use client";
-
 import { JSX, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -12,57 +11,13 @@ import { Spotlight } from "@/components/ui/spotlight";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { SparklesCore } from "@/components/ui/sparkles";
 import { GlowingStarsBackgroundCard } from "@/components/ui/glowing-stars";
+import { FeaturedProjects, skills } from "@/data/data";
 
 export default function Home(): JSX.Element {
   const ref = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(ref, { once: true });
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-
-  const projects: Project[] = [
-    {
-      id: 1,
-      title: "Nebula",
-      description: "AI-powered design system with component generation and theme management",
-      image: "/placeholder.svg?height=600&width=800",
-      tags: ["Next.js", "TypeScript", "AI", "Design Systems"],
-      link: "https://example.com/nebula",
-      github: "https://github.com/yourusername/nebula",
-    },
-    {
-      id: 2,
-      title: "Pulse",
-      description: "Real-time analytics dashboard with customizable widgets and data visualization",
-      image: "/placeholder.svg?height=600&width=800",
-      tags: ["React", "D3.js", "WebSockets", "Firebase"],
-      link: "https://example.com/pulse",
-      github: "https://github.com/yourusername/pulse",
-    },
-    {
-      id: 3,
-      title: "Quantum",
-      description: "Next-gen e-commerce platform with AR product previews and AI recommendations",
-      image: "/placeholder.svg?height=600&width=800",
-      tags: ["Next.js", "Three.js", "Stripe", "Prisma"],
-      link: "https://example.com/quantum",
-      github: "https://github.com/yourusername/quantum",
-    },
-  ];
-
-  const skills: Skill[] = [
-    { name: "React", category: "frontend" },
-    { name: "Next.js", category: "frontend" },
-    { name: "TypeScript", category: "frontend" },
-    { name: "Tailwind CSS", category: "frontend" },
-    { name: "Node.js", category: "backend" },
-    { name: "Prisma", category: "backend" },
-    { name: "PostgreSQL", category: "backend" },
-    { name: "GraphQL", category: "backend" },
-    { name: "Three.js", category: "creative" },
-    { name: "GSAP", category: "creative" },
-    { name: "Framer Motion", category: "creative" },
-    { name: "WebGL", category: "creative" },
-  ];
 
   return (
     <div className="flex flex-col">
@@ -142,7 +97,7 @@ export default function Home(): JSX.Element {
             </motion.div>
           </div>
           <div className="grid gap-12">
-            {projects.map((project, index) => (
+            {FeaturedProjects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </div>

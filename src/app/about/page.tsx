@@ -9,32 +9,9 @@ import { Spotlight } from "@/components/ui/spotlight";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { Button } from "@/components/ui/button";
 import { JSX } from "react";
+import { experiences } from "@/data/data";
 
 export default function AboutPage(): JSX.Element {
-  const experiences: Experience[] = [
-    {
-      company: "Simesoft Technologies",
-      role: "End of Studies Internship",
-      period: "Feb 2024 - May 2024",
-      description:
-        "Developed and implemented a mobile application for managing a vehicle fleet using Flutter for the frontend and ASP.NET Web API for the backend.",
-    },
-    {
-      company: "Dräximaler Group",
-      role: "Advanced Training Internship",
-      period: "Jan 2023 - Feb 2023",
-      description:
-        "Developed and implemented a visitor management application using PowerApps.",
-    },
-    {
-      company: "Tunisia Telecom",
-      role: "Initiation Internship",
-      period: "Jan 2022 - Feb 2022",
-      description:
-        "Conducted in-depth observation of Tunisia Telecom operations to gain a better understanding of telecommunications.",
-    },
-  ];
-
   return (
     <div className="min-h-screen pt-24 pb-16 relative">
       <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="rgba(244, 114, 182, 0.15)" />
