@@ -13,25 +13,25 @@ import { JSX } from "react";
 export default function AboutPage(): JSX.Element {
   const experiences: Experience[] = [
     {
-      company: "TechVision",
-      role: "Senior Frontend Developer",
-      period: "2022 - Present",
+      company: "Simesoft Technologies",
+      role: "End of Studies Internship",
+      period: "Feb 2024 - May 2024",
       description:
-        "Led the development of multiple web applications using React, Next.js, and TypeScript. Implemented design systems and improved performance across projects.",
+        "Developed and implemented a mobile application for managing a vehicle fleet using Flutter for the frontend and ASP.NET Web API for the backend.",
     },
     {
-      company: "CreativeMinds",
-      role: "Full Stack Developer",
-      period: "2020 - 2022",
+      company: "Dräximaler Group",
+      role: "Advanced Training Internship",
+      period: "Jan 2023 - Feb 2023",
       description:
-        "Developed and maintained full-stack applications using React, Node.js, and PostgreSQL. Collaborated with designers to implement responsive UI/UX designs.",
+        "Developed and implemented a visitor management application using PowerApps.",
     },
     {
-      company: "WebSolutions",
-      role: "Junior Developer",
-      period: "2018 - 2020",
+      company: "Tunisia Telecom",
+      role: "Initiation Internship",
+      period: "Jan 2022 - Feb 2022",
       description:
-        "Started my career building websites and web applications. Gained experience with JavaScript, HTML, CSS, and various frontend frameworks.",
+        "Conducted in-depth observation of Tunisia Telecom operations to gain a better understanding of telecommunications.",
     },
   ];
 
@@ -55,7 +55,7 @@ export default function AboutPage(): JSX.Element {
             </h1>
             <div className="max-w-[600px]">
               <TextGenerateEffect
-                words="A passionate developer with a love for creating beautiful, functional web experiences."
+                words="A passionate full-stack developer with a love for creating impactful web and mobile applications."
                 className="text-gray-400"
               />
             </div>
@@ -71,11 +71,11 @@ export default function AboutPage(): JSX.Element {
               <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 opacity-75 blur"></div>
               <div className="relative rounded-2xl overflow-hidden bg-[#0a0a0a] aspect-square">
                 <Image
-                  src="/placeholder.svg?height=600&width=600"
+                  src="/image.webp"
                   alt="Profile"
                   width={600}
                   height={600}
-                  className="object-cover w-full h-full"
+                  className="object-cover"
                 />
               </div>
             </motion.div>
@@ -89,17 +89,13 @@ export default function AboutPage(): JSX.Element {
               <h2 className="text-2xl font-bold">Hello, I'm Chayma Farhat</h2>
               <div className="space-y-4 text-gray-300">
                 <p>
-                  I'm a passionate full stack developer with 5+ years of experience building web applications that
-                  combine beautiful design with powerful functionality.
+                  I am a full-stack developer passionate about creating impactful web and mobile applications. I recently completed my degree in Applied Information Technology, and I'm excited to dive into projects that push my skills forward.
                 </p>
                 <p>
-                  My journey in tech started with a fascination for creating things that live on the internet.
-                  Fast forward to today, and I've had the privilege of working with agencies, startups, and established
-                  companies.
+                  My journey in tech started with a fascination for creating things that live on the internet. Fast forward to today, and I've had the privilege of working with agencies, startups, and established companies.
                 </p>
                 <p>
-                  I specialize in building modern web applications using React, Next.js, Node.js, and other cutting-edge
-                  technologies. My approach combines technical expertise with a keen eye for design and user experience.
+                  I specialize in building modern web applications using React, Next.js, Node.js, and other cutting-edge technologies. My approach combines technical expertise with a keen eye for design and user experience.
                 </p>
               </div>
               <Button asChild className="bg-pink-500 hover:bg-pink-600 text-white rounded-full w-fit">
@@ -124,14 +120,14 @@ export default function AboutPage(): JSX.Element {
                   <div className="md:grid md:grid-cols-5 md:gap-8">
                     <div className="md:col-span-1 mb-4 md:mb-0">
                       <div className="flex md:flex-col md:items-start items-center gap-2 md:gap-1">
-                        <h3 className="font-bold text-pink-400">{exp.company}</h3>
+                        <h3 className="font-bold text-pink-400">{exp.role}</h3>
                         <span className="text-sm text-gray-400 hidden md:inline">•</span>
                         <span className="text-sm text-gray-400">{exp.period}</span>
                       </div>
                     </div>
                     <div className="md:col-span-4">
                       <div className="bg-[#111] border border-white/10 rounded-xl p-6">
-                        <h3 className="font-bold mb-2">{exp.role}</h3>
+                        <h3 className="font-bold mb-2">{exp.company}</h3>
                         <p className="text-gray-300">{exp.description}</p>
                       </div>
                     </div>
@@ -152,31 +148,17 @@ export default function AboutPage(): JSX.Element {
             <h2 className="text-2xl font-bold mb-8 text-center">Education & Certifications</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-[#111] border border-white/10 rounded-xl p-6">
-                <h3 className="font-bold mb-1">Bachelor of Science in Computer Science</h3>
-                <p className="text-sm text-gray-400 mb-4">University of Technology • 2014-2018</p>
+                <h3 className="font-bold mb-1">Bachelor of Science in Applied Information Technology</h3>
+                <p className="text-sm text-gray-400 mb-4">University of Technology • 2021-2024</p>
                 <p className="text-gray-300">
-                  Studied computer science with a focus on web development and software engineering.
+                  Studied applied information technology with a focus on web development and software engineering.
                 </p>
               </div>
               <div className="bg-[#111] border border-white/10 rounded-xl p-6">
-                <h3 className="font-bold mb-1">Advanced Frontend Development</h3>
-                <p className="text-sm text-gray-400 mb-4">Tech Academy • 2019</p>
+                <h3 className="font-bold mb-1">Digital Marketing Course</h3>
+                <p className="text-sm text-gray-400 mb-4">Nouvel Essor Jemmel • Feb 2025 - Mar 2025</p>
                 <p className="text-gray-300">
-                  Completed an intensive course on modern frontend development techniques and frameworks.
-                </p>
-              </div>
-              <div className="bg-[#111] border border-white/10 rounded-xl p-6">
-                <h3 className="font-bold mb-1">AWS Certified Developer</h3>
-                <p className="text-sm text-gray-400 mb-4">Amazon Web Services • 2021</p>
-                <p className="text-gray-300">
-                  Certified in developing, deploying, and debugging cloud-based applications using AWS.
-                </p>
-              </div>
-              <div className="bg-[#111] border border-white/10 rounded-xl p-6">
-                <h3 className="font-bold mb-1">UI/UX Design Fundamentals</h3>
-                <p className="text-sm text-gray-400 mb-4">Design Institute • 2020</p>
-                <p className="text-gray-300">
-                  Learned principles of user interface and experience design to complement development skills.
+                  Completed a 2-month intensive course in digital marketing and received first place in the program.
                 </p>
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { JSX, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
@@ -13,8 +13,8 @@ import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { SparklesCore } from "@/components/ui/sparkles";
 import { GlowingStarsBackgroundCard } from "@/components/ui/glowing-stars";
 
-export default function Home() {
-  const ref = useRef<HTMLDivElement>(null);
+export default function Home(): JSX.Element {
+  const ref = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(ref, { once: true });
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
@@ -116,7 +116,7 @@ export default function Home() {
         <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2">
           <motion.div
             animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2 }}
+            transition={{ repeat: Infinity, duration: 2 }}
             className="flex flex-col items-center gap-2"
           >
             <div className="text-sm text-gray-400">Scroll Down</div>
@@ -141,13 +141,11 @@ export default function Home() {
               </p>
             </motion.div>
           </div>
-
           <div className="grid gap-12">
             {projects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </div>
-
           <div className="mt-16 flex justify-center">
             <Button
               asChild
@@ -173,9 +171,10 @@ export default function Home() {
             className="flex flex-col gap-2 mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-bold">My Toolkit</h2>
-            <p className="text-gray-400 max-w-[600px]">Technologies and frameworks I use to bring ideas to life.</p>
+            <p className="text-gray-400 max-w-[600px]">
+              Technologies and frameworks I use to bring ideas to life.
+            </p>
           </motion.div>
-
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {skills.map((skill, index) => (
               <motion.div
@@ -205,15 +204,14 @@ export default function Home() {
               <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 opacity-75 blur"></div>
               <div className="relative rounded-2xl overflow-hidden bg-[#0a0a0a] aspect-square">
                 <Image
-                  src="/placeholder.svg?height=600&width=600"
+                  src="/image.webp"
                   alt="Profile"
                   width={600}
                   height={600}
-                  className="object-cover w-full h-full"
+                  className="object-cover w-full"
                 />
               </div>
             </motion.div>
-
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -224,17 +222,13 @@ export default function Home() {
               <h2 className="text-3xl md:text-4xl font-bold">About Me</h2>
               <div className="space-y-4 text-gray-300">
                 <p>
-                  I'm a passionate full stack developer with 5+ years of experience building web applications that
-                  combine beautiful design with powerful functionality.
+                  I am a full-stack developer passionate about creating impactful web and mobile applications. I recently completed my degree in Applied Information Technology, and I'm excited to dive into projects that push my skills forward.
                 </p>
                 <p>
-                  My journey in tech started with a fascination for creating things that live on the internet. Fast
-                  forward to today, and I've had the privilege of working with agencies, startups, and established
-                  companies.
+                  My journey in tech started with a fascination for creating things that live on the internet. Fast forward to today, and I've had the privilege of working with agencies, startups, and established companies.
                 </p>
                 <p>
-                  When I'm not coding, you'll find me exploring new technologies, contributing to open source, or
-                  sharing my knowledge through writing and mentoring.
+                  When I'm not coding, you'll find me exploring new technologies, blogging about my experiences, or enhancing my skills through courses like my recent certification in digital marketing.
                 </p>
               </div>
               <div className="flex gap-4 mt-4">
@@ -268,7 +262,6 @@ export default function Home() {
               Feedback from clients and collaborators I've worked with.
             </p>
           </motion.div>
-
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3].map((i) => (
               <GlowingStarsBackgroundCard key={i}>

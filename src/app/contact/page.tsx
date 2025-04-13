@@ -26,6 +26,8 @@ export default function ContactPage(): JSX.Element {
     subject: "",
     message: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [feedbackMessage, setFeedbackMessage] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -36,9 +38,31 @@ export default function ContactPage(): JSX.Element {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent): void => {
+  const handleSubmit = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
-    console.log(formState);
+    setIsSubmitting(true);
+    setFeedbackMessage("");
+
+    try {
+      const response = await fetch("https://usebasin.com/f/d30d28826c34", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formState),
+      });
+
+      if (response.ok) {
+        setFeedbackMessage("Message sent successfully! 🎉");
+        setFormState({ name: "", email: "", subject: "", message: "" });
+      } else {
+        throw new Error("Failed to send message.");
+      }
+    } catch (error) {
+      setFeedbackMessage("Oops! Failed to send. Please try again 😢");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -85,7 +109,7 @@ export default function ContactPage(): JSX.Element {
                     placeholder="Your name"
                     value={formState.name}
                     onChange={handleChange}
-                    className="bg-[#111] border-white/10 focus:border-pink-500 focus:ring-pink-500/20"
+                    required
                   />
                 </div>
                 <div className="space-y-2">
@@ -99,7 +123,7 @@ export default function ContactPage(): JSX.Element {
                     placeholder="Your email address"
                     value={formState.email}
                     onChange={handleChange}
-                    className="bg-[#111] border-white/10 focus:border-pink-500 focus:ring-pink-500/20"
+                    required
                   />
                 </div>
                 <div className="space-y-2">
@@ -112,7 +136,7 @@ export default function ContactPage(): JSX.Element {
                     placeholder="What's this about?"
                     value={formState.subject}
                     onChange={handleChange}
-                    className="bg-[#111] border-white/10 focus:border-pink-500 focus:ring-pink-500/20"
+                    required
                   />
                 </div>
                 <div className="space-y-2">
@@ -126,12 +150,21 @@ export default function ContactPage(): JSX.Element {
                     rows={5}
                     value={formState.message}
                     onChange={handleChange}
-                    className="bg-[#111] border-white/10 focus:border-pink-500 focus:ring-pink-500/20"
+                    required
                   />
                 </div>
-                <Button type="submit" className="bg-pink-500 hover:bg-pink-600 text-white rounded-full w-full">
+                {feedbackMessage && (
+                  <div className="text-center text-sm text-pink-400 font-medium mb-4">
+                    {feedbackMessage}
+                  </div>
+                )}
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="bg-pink-500 hover:bg-pink-600 text-white rounded-full w-full disabled:opacity-50 disabled:cursor-not-allowed"
+                >
                   <Send className="h-4 w-4 mr-2" />
-                  Send Message
+                  {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </motion.div>
@@ -145,9 +178,9 @@ export default function ContactPage(): JSX.Element {
               <div className="bg-[#111] border border-white/10 rounded-xl p-6 space-y-6">
                 <h2 className="text-xl font-bold">Contact Information</h2>
                 <div className="space-y-4">
-                  <ContactItem icon={<Mail className="h-5 w-5" />} label="Email" value="hello@yourname.com" />
-                  <ContactItem icon={<Phone className="h-5 w-5" />} label="Phone" value="+1 (555) 123-4567" />
-                  <ContactItem icon={<MessageSquare className="h-5 w-5" />} label="WhatsApp" value="+1 (555) 123-4567" />
+                  <ContactItem icon={<Mail className="h-5 w-5" />} label="Email" value="chaymafarhat16@gmail.com" />
+                  <ContactItem icon={<Phone className="h-5 w-5" />} label="Phone" value="+216 208 385 07" />
+                  <ContactItem icon={<MessageSquare className="h-5 w-5" />} label="WhatsApp" value="+216 208 385 07" />
                 </div>
               </div>
 
@@ -158,15 +191,6 @@ export default function ContactPage(): JSX.Element {
                   <SocialLink href="https://linkedin.com" icon={<Linkedin className="h-6 w-6 text-pink-400" />} label="LinkedIn" />
                   <SocialLink href="https://instagram.com" icon={<Instagram className="h-6 w-6 text-pink-400" />} label="Instagram" />
                 </div>
-              </div>
-
-              <div className="bg-[#111] border border-white/10 rounded-xl p-6 space-y-4">
-                <h2 className="text-xl font-bold">Office Hours</h2>
-                <p className="text-gray-400">
-                  Monday - Friday: 9:00 AM - 6:00 PM (EST)
-                  <br />
-                  Weekend: By appointment only
-                </p>
               </div>
             </motion.div>
           </div>
