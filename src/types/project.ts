@@ -5,6 +5,6 @@ type Project = {
     image: string;
     tags: string[];
     category?: "web" | "api" | "mobile";
-    link: string;
-    github: string;
+    link?: string;
+    github?: string;
 }

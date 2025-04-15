@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, Instagram, Linkedin, Menu, X } from "lucide-react";
+import { Github, Linkedin, Menu, X } from "lucide-react";
 
 export function Header() {
   const pathname = usePathname();
@@ -71,7 +71,7 @@ export function Header() {
 
         <div className="hidden md:flex items-center gap-4">
           <Link
-            href="https://github.com"
+            href="https://github.com/h-chayma"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -84,20 +84,7 @@ export function Header() {
             </motion.div>
           </Link>
           <Link
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <motion.div
-              whileHover={{ y: -3, color: "#f472b6" }}
-              className="text-white hover:text-pink-400 transition-colors"
-            >
-              <Instagram className="h-5 w-5" />
-              <span className="sr-only">Instagram</span>
-            </motion.div>
-          </Link>
-          <Link
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/chayma-farhat"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -161,13 +148,6 @@ export function Header() {
                     rel="noopener noreferrer"
                   >
                     <Github className="h-6 w-6 text-white hover:text-pink-400 transition-colors" />
-                  </Link>
-                  <Link
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Instagram className="h-6 w-6 text-white hover:text-pink-400 transition-colors" />
                   </Link>
                   <Link
                     href="https://linkedin.com"

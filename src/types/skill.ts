@@ -1,4 +1,4 @@
 type Skill = {
     name: string;
-    category: "frontend" | "backend" | "creative";
+    category: "frontend" | "backend" | "programming" | "data" | "tools" | "deployment";
 };

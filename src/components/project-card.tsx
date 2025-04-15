@@ -6,10 +6,10 @@ import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Github } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import { ProjectDialog } from "@/components/project-dialog";
 
-export default function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [isHovered, setIsHovered] = useState(false);
@@ -72,17 +72,32 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                 >
                   View Details
                 </Button>
-                <Button
-                  asChild
-                  size="sm"
-                  variant="outline"
-                  className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full"
-                >
-                  <Link href={project.github} target="_blank" rel="noopener noreferrer">
-                    <Github className="h-4 w-4 mr-2" />
-                    View Code
-                  </Link>
-                </Button>
+                {project.github && (
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full"
+                  >
+                    <Link href={project.github} target="_blank" rel="noopener noreferrer">
+                      <Github className="h-4 w-4 mr-2" />
+                      View Code
+                    </Link>
+                  </Button>
+                )}
+                {project.link && (
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full"
+                  >
+                    <Link href={project.link} target="_blank" rel="noopener noreferrer">
+                      Visit
+                      <ArrowUpRight className="h-4 w-4 ml-2" />
+                    </Link>
+                  </Button>
+                )}
               </div>
             </div>
           </div>

@@ -1,46 +1,85 @@
 export const FeaturedProjects: Project[] = [
     {
         id: 1,
-        title: "Nebula",
-        description: "AI-powered design system with component generation and theme management",
-        image: "/images/nebula.jpg",
-        tags: ["Next.js", "TypeScript", "AI", "Design Systems"],
-        link: "https://example.com/nebula",
-        github: "https://github.com/yourusername/nebula",
+        title: "Play Hive",
+        description: "A gamified education platform where teachers create fun team quizzes and students earn stars. Learning has never been this fun!",
+        image: "https://res.cloudinary.com/chayma-farhat/image/upload/vYOUR_IMAGE_ID/play-hive.png",
+        tags: ["Next.js", "ShadCN", "Education", "Quiz", "Multiplayer"],
+        category: "web",
+        link: "https://co-bee.vercel.app",
+        github: "",
     },
     {
         id: 2,
-        title: "Pulse",
-        description: "Real-time analytics dashboard with customizable widgets and data visualization",
-        image: "/images/pulse.jpg",
-        tags: ["React", "D3.js", "WebSockets", "Firebase"],
-        link: "https://example.com/pulse",
-        github: "https://github.com/yourusername/pulse",
+        title: "Little Newton",
+        description: "A playful science platform where teachers, students, and parents team up. Science quizzes, messaging, and class management — all in one cool space.",
+        image: "https://res.cloudinary.com/chayma-farhat/image/upload/vYOUR_IMAGE_ID/little-newton.png",
+        tags: ["Next.js", "Science", "Education", "Quiz", "Parent-Teacher"],
+        category: "web",
+        link: "https://petit-newton.vercel.app",
+        github: "",
     },
     {
         id: 3,
-        title: "Quantum",
-        description: "Next-gen e-commerce platform with AR product previews and AI recommendations",
-        image: "/images/quantum.jpg",
-        tags: ["Next.js", "Three.js", "Stripe", "Prisma"],
-        link: "https://example.com/quantum",
-        github: "https://github.com/yourusername/quantum",
+        title: "First Parc",
+        description: "An app for managing parks — helpful for any city or organization that wants smart, clean, and easy park management.",
+        image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654328/project-11_agkdkw.png",
+        tags: ["Flutter", "Mobile", "Park Management"],
+        category: "mobile",
     },
 ];
 
 export const skills: Skill[] = [
-    { name: "React", category: "frontend" },
+    // Frontend
+    { name: "HTML", category: "frontend" },
+    { name: "CSS3", category: "frontend" },
+    { name: "Bootstrap", category: "frontend" },
+    { name: "Angular", category: "frontend" },
     { name: "Next.js", category: "frontend" },
-    { name: "TypeScript", category: "frontend" },
+    { name: "Flutter", category: "frontend" },
+    { name: "React", category: "frontend" },
     { name: "Tailwind CSS", category: "frontend" },
+
+    // Backend
     { name: "Node.js", category: "backend" },
-    { name: "Prisma", category: "backend" },
-    { name: "PostgreSQL", category: "backend" },
-    { name: "GraphQL", category: "backend" },
-    { name: "Three.js", category: "creative" },
-    { name: "GSAP", category: "creative" },
-    { name: "Framer Motion", category: "creative" },
-    { name: "WebGL", category: "creative" },
+    { name: "ASP.NET Core", category: "backend" },
+    { name: "Symfony", category: "backend" },
+    { name: "Spring Boot", category: "backend" },
+    { name: "REST API", category: "backend" },
+    { name: "SOAP API", category: "backend" },
+
+    // Programming Languages
+    { name: "C", category: "programming" },
+    { name: "C#", category: "programming" },
+    { name: "Java", category: "programming" },
+    { name: "Python", category: "programming" },
+    { name: "TypeScript", category: "programming" },
+    { name: "JavaScript", category: "programming" },
+    { name: "Dart", category: "programming" },
+    { name: "PHP", category: "programming" },
+
+    // Data & Databases
+    { name: "SQL", category: "data" },
+    { name: "PL/SQL", category: "data" },
+    { name: "MongoDB", category: "data" },
+    { name: "Redis", category: "data" },
+    { name: "Firebase", category: "data" },
+    { name: "Hadoop", category: "data" },
+
+    // Development Tools
+    { name: "Visual Studio", category: "tools" },
+    { name: "Visual Studio Code", category: "tools" },
+    { name: "Eclipse", category: "tools" },
+    { name: "Android Studio", category: "tools" },
+    { name: "IntelliJ IDEA", category: "tools" },
+    { name: "Google Colab", category: "tools" },
+    { name: "Power BI", category: "tools" },
+
+    // Deployment & Version Control
+    { name: "GitHub", category: "deployment" },
+    { name: "Vercel", category: "deployment" },
+    { name: "Netlify", category: "deployment" },
+    { name: "Cloudinary", category: "deployment" },
 ];
 
 export const experiences: Experience[] = [
@@ -70,7 +109,7 @@ export const projects: Project[] = [
     {
         id: 1,
         title: "Anime Detector",
-        description: "An image recognition app that identifies anime characters and scenes.",
+        description: "An awesome app that instantly tells you which anime character or scene is in a pic! Whether you're an otaku or just curious, it’s like magic for anime fans!",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654274/project-7_wc2nik.png",
         tags: ["Angular", "Image Recognition", "Anime"],
         category: "web",
@@ -80,7 +119,7 @@ export const projects: Project[] = [
     {
         id: 2,
         title: "Anime Empire",
-        description: "A comprehensive Java application designed for anime enthusiasts, offering tracking and personalized recommendations.",
+        description: "Built for die-hard anime lovers! Track what you’ve watched, get personalized anime recs, and rule your anime kingdom.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654336/project-4_fm2lja.png",
         tags: ["Java", "Anime", "Tracking"],
         category: "web",
@@ -90,7 +129,7 @@ export const projects: Project[] = [
     {
         id: 3,
         title: "Anime Library",
-        description: "A platform for discovering and sharing anime character art.",
+        description: "A cute lil' space where fans share and discover anime character art. A visual treat for any anime addict!",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654299/project-9_qzivjl.png",
         tags: ["Web", "Anime", "Art"],
         category: "web",
@@ -100,7 +139,7 @@ export const projects: Project[] = [
     {
         id: 4,
         title: "Anime Loop",
-        description: "A comprehensive database for anime series and movies.",
+        description: "Every BAC exam + its correction, all in one place! I made this for every Tunisian student needing help with revision. It’s basically your digital study buddy.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654343/project-8_sf7ory.png",
         tags: ["Angular", "Anime", "Database"],
         category: "web",
@@ -110,7 +149,7 @@ export const projects: Project[] = [
     {
         id: 5,
         title: "BTHub",
-        description: "A comprehensive educational platform offering all Tunisian BAC exam papers and their solutions.",
+        description: "Legendary anime quotes, all in one spot. Perfect for motivation or a nostalgic smile.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1731005180/project-14_ng9avz.png",
         tags: ["Angular", "Firebase", "Education"],
         category: "web",
@@ -130,7 +169,7 @@ export const projects: Project[] = [
     {
         id: 7,
         title: "Chayma Estate",
-        description: "A real estate management system for seamless property transactions.",
+        description: "A powerful real estate tool that helps manage property listings and transactions easily. Built for real estate pros who want simplicity without the mess.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654261/project-1_wrvmzd.png",
         tags: ["Symfony", "Real Estate", "Management"],
         category: "web",
@@ -140,7 +179,7 @@ export const projects: Project[] = [
     {
         id: 8,
         title: "Chouf Movies",
-        description: "A feature-rich movie app that brings the latest films, details, and genres right to your screen.",
+        description: "Get the latest movies, details, trailers, and more — all in one cool app. Just sit back & enjoy the show!",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1731005199/project-17_mxmscc.png",
         tags: ["Angular", "TMDB API", "Movies"],
         category: "web",
@@ -150,7 +189,7 @@ export const projects: Project[] = [
     {
         id: 9,
         title: "El Aroui Stories API",
-        description: "A RESTful API that provides easy access to the collection of Adbaziz Eleroui stories.",
+        description: "A cultural API that brings old Tunisian stories by Adbaziz Eleroui into the digital world. Perfect for cultural apps or educational tools.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1731005214/project-20_eqeff0.png",
         tags: ["API", "Stories", "Cultural"],
         category: "api",
@@ -160,7 +199,7 @@ export const projects: Project[] = [
     {
         id: 10,
         title: "Elaroui Tales",
-        description: "A website showcasing the traditional stories of Adbaziz Eleroui, bringing Tunisian tales to life for a digital audience.",
+        description: "Traditional Tunisian stories, told through a modern website. It’s culture, storytelling, and nostalgia — all wrapped in one.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1731005227/project-19_lkci3t.png",
         tags: ["Web", "Stories", "Cultural"],
         category: "web",
@@ -170,7 +209,7 @@ export const projects: Project[] = [
     {
         id: 11,
         title: "First Parc",
-        description: "A user-friendly Flutter application for efficient park management and visitor tracking.",
+        description: "An app for managing parks — helpful for any city or organization that wants smart, clean, and easy park management.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654328/project-11_agkdkw.png",
         tags: ["Flutter", "Mobile", "Park Management"],
         category: "mobile",
@@ -180,7 +219,7 @@ export const projects: Project[] = [
     {
         id: 12,
         title: "Repository Health Checker",
-        description: "An Angular application that evaluates GitHub repository health and metrics.",
+        description: "Wanna know if a GitHub repo is fire or trash? This app checks the health and stats of any repo, instantly.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1731005208/project-18_dclufb.png",
         tags: ["Angular", "GitHub API", "Metrics"],
         category: "web",
@@ -190,7 +229,7 @@ export const projects: Project[] = [
     {
         id: 13,
         title: "Horoscope",
-        description: "A Java-based application offering personalized daily horoscope readings.",
+        description: "A Java app that gives you personalized daily horoscopes based on your zodiac sign. Cute, fun, and freakily accurate.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654303/project-5_ay2ksy.png",
         tags: ["Java", "Horoscope", "Astrology"],
         category: "web",
@@ -200,7 +239,7 @@ export const projects: Project[] = [
     {
         id: 14,
         title: "ISET Sousse",
-        description: "An educational website for the Higher Institute of Technological Studies in Sousse.",
+        description: "An official educational platform made for the Higher Institute of Technological Studies in Sousse. Info, resources, and more for students & staff.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1731005153/project-13_gyflne.png",
         tags: ["PHP", "Education", "Institute"],
         category: "web",
@@ -210,7 +249,7 @@ export const projects: Project[] = [
     {
         id: 15,
         title: "LimitLess",
-        description: "An interactive educational quiz platform for users to take and create quizzes on various subjects.",
+        description: "Create and play quizzes across topics in a fun, interactive way. Great for students, teachers, or anyone who loves learning through play!",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654285/project-2_ppk3qy.png",
         tags: ["Symfony", "Quiz", "Education"],
         category: "web",
@@ -220,7 +259,7 @@ export const projects: Project[] = [
     {
         id: 16,
         title: "Maxim",
-        description: "A comprehensive real estate platform enabling users to explore and manage properties effortlessly.",
+        description: "Full-featured real estate platform that makes browsing and managing properties smooth and fast. User-friendly & efficient.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1731005198/project-12_gn6vq1.png",
         tags: ["Spring Boot", "Real Estate", "phpMyAdmin"],
         category: "web",
@@ -230,7 +269,7 @@ export const projects: Project[] = [
     {
         id: 17,
         title: "PFE Hub",
-        description: "An ASP.NET MVC application for managing student thesis presentations efficiently.",
+        description: "A smart system for managing student thesis projects. Makes planning and presentations easier for students AND teachers.",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654328/project-6_goub51.png",
         tags: ["ASP.NET", "MVC", "Thesis Management"],
         category: "web",
@@ -240,7 +279,7 @@ export const projects: Project[] = [
     {
         id: 18,
         title: "Ta9sna",
-        description: "A weather information website built with Angular, utilizing a Weather API.",
+        description: "Your go-to weather site with clean UI and real-time weather info. Never get caught in the rain again!",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1731005219/project-16_kadryl.png",
         tags: ["Angular", "Weather", "API"],
         category: "web",
@@ -250,7 +289,7 @@ export const projects: Project[] = [
     {
         id: 19,
         title: "Visitors Management",
-        description: "A PowerApps application for tracking and managing company visitors efficiently.",
+        description: "Built with PowerApps, this app helps companies track visitors easily and securely. Less paper, more productivity!",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1730654280/project-3_jglsgw.png",
         tags: ["PowerApps", "Visitor Management", "Tracking"],
         category: "mobile",
@@ -260,11 +299,31 @@ export const projects: Project[] = [
     {
         id: 20,
         title: "Yummy Dishes",
-        description: "A recipe discovery website built with Angular, using a Recipe API.",
+        description: "Craving something new? This site helps you discover recipes with ingredients you already have!",
         image: "https://res.cloudinary.com/chayma-farhat/image/upload/v1731005229/project-15_punydc.png",
         tags: ["Angular", "Recipes", "API"],
         category: "web",
         link: "https://yummy-dishes.netlify.app",
+        github: "",
+    },
+    {
+        id: 21,
+        title: "Play Hive",
+        description: "A gamified education platform where teachers create fun team quizzes and students earn stars. Learning has never been this fun!",
+        image: "https://res.cloudinary.com/chayma-farhat/image/upload/vYOUR_IMAGE_ID/play-hive.png",
+        tags: ["Next.js", "ShadCN", "Education", "Quiz", "Multiplayer"],
+        category: "web",
+        link: "https://co-bee.vercel.app",
+        github: "",
+    },
+    {
+        id: 22,
+        title: "Little Newton",
+        description: "A playful science platform where teachers, students, and parents team up. Science quizzes, messaging, and class management — all in one cool space.",
+        image: "https://res.cloudinary.com/chayma-farhat/image/upload/vYOUR_IMAGE_ID/little-newton.png",
+        tags: ["Next.js", "Science", "Education", "Quiz", "Parent-Teacher"],
+        category: "web",
+        link: "https://petit-newton.vercel.app",
         github: "",
     }
 ];

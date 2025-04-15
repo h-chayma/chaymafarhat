@@ -128,12 +128,14 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
-                    <Button asChild className="bg-pink-500 hover:bg-pink-600 text-white rounded-full">
-                        <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="h-4 w-4 mr-2" />
-                            Visit Project
-                        </Link>
-                    </Button>
+                    {project.link && (
+                        <Button asChild className="bg-pink-500 hover:bg-pink-600 text-white rounded-full">
+                            <Link href={project.link} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="h-4 w-4 mr-2" />
+                                Visit Project
+                            </Link>
+                        </Button>
+                    )}
                     {project.github && (
                         <Button
                             asChild

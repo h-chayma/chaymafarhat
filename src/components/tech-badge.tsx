@@ -5,18 +5,24 @@ import { cn } from "@/lib/utils";
 
 interface TechBadgeProps {
   name: string;
-  category: string;
+  category: "frontend" | "backend" | "programming" | "data" | "tools" | "deployment";
 }
 
-export default function TechBadge({ name, category }: TechBadgeProps) {
+export function TechBadge({ name, category }: TechBadgeProps) {
   const getCategoryColor = (category: string) => {
     switch (category) {
       case "frontend":
         return "from-pink-500/20 to-pink-500/5 border-pink-500/20 text-pink-400";
       case "backend":
         return "from-purple-500/20 to-purple-500/5 border-purple-500/20 text-purple-400";
-      case "creative":
+      case "programming":
         return "from-blue-500/20 to-blue-500/5 border-blue-500/20 text-blue-400";
+      case "data":
+        return "from-emerald-500/20 to-emerald-500/5 border-emerald-500/20 text-emerald-400";
+      case "tools":
+        return "from-amber-500/20 to-amber-500/5 border-amber-500/20 text-amber-400";
+      case "deployment":
+        return "from-indigo-500/20 to-indigo-500/5 border-indigo-500/20 text-indigo-400";
       default:
         return "from-gray-500/20 to-gray-500/5 border-gray-500/20 text-gray-400";
     }
