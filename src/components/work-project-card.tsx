@@ -29,6 +29,10 @@ export function WorkProjectCard({ project, index }: { project: Project, index: n
                             width={400}
                             height={300}
                             className="object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-110"
+                            onError={(e) => {
+                                const target = e.target as HTMLImageElement
+                                target.src = "/placeholder.svg?height=400&width=600"
+                            }}
                         />
                         <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
                             <div className="flex gap-4">

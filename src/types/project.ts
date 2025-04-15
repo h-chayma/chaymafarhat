@@ -4,7 +4,7 @@ type Project = {
     description: string;
     image: string;
     tags: string[];
-    category?: "web" | "creative" | "open-source";
+    category?: "web" | "api" | "mobile";
     link: string;
     github: string;
 }

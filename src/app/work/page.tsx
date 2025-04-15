@@ -9,7 +9,7 @@ import { projects } from "@/data/data";
 import { WorkProjectCard } from "@/components/work-project-card";
 
 export default function WorkPage(): JSX.Element {
-  const [filter, setFilter] = useState<"all" | "web" | "creative" | "open-source">("all");
+  const [filter, setFilter] = useState<"all" | "web" | "mobile" | "api">("all");
   const filteredProjects = filter === "all" ? projects : projects.filter((project) => project.category === filter);
 
   return (
@@ -38,14 +38,14 @@ export default function WorkPage(): JSX.Element {
 
           <div className="flex justify-center mb-12">
             <div className="flex flex-wrap gap-2 p-1 bg-[#111] rounded-full">
-              {(["all", "web", "creative", "open-source"] as const).map((category) => (
+              {(["all", "web", "mobile", "api"] as const).map((category) => (
                 <Button
                   key={category}
                   onClick={() => setFilter(category)}
                   variant="ghost"
                   className={`rounded-full capitalize ${filter === category
-                    ? "bg-pink-500 text-white hover:bg-pink-600"
-                    : "text-gray-400 hover:text-white hover:bg-[#222]"
+                      ? "bg-pink-500 text-white hover:bg-pink-600"
+                      : "text-gray-400 hover:text-white hover:bg-[#222]"
                     }`}
                 >
                   {category}

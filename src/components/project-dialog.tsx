@@ -29,9 +29,9 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
 
     const projectImages = [
         project.image,
-        "/placeholder.svg?height=600&width=800&text=Screenshot+1",
-        "/placeholder.svg?height=600&width=800&text=Screenshot+2",
-        "/placeholder.svg?height=600&width=800&text=Screenshot+3",
+        `/images/${project.title.toLowerCase()}-screenshot1.jpg`,
+        `/images/${project.title.toLowerCase()}-screenshot2.jpg`,
+        `/images/${project.title.toLowerCase()}-screenshot3.jpg`,
     ];
 
     const nextImage = () => {
@@ -60,6 +60,10 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                             fill
                             className="object-contain"
                             priority
+                            onError={(e) => {
+                                const target = e.target as HTMLImageElement
+                                target.src = "/placeholder.svg?height=600&width=800&text=Screenshot"
+                            }}
                         />
                     </motion.div>
                 </AnimatePresence>
@@ -131,7 +135,11 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                         </Link>
                     </Button>
                     {project.github && (
-                        <Button asChild variant="outline" className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full">
+                        <Button
+                            asChild
+                            variant="outline"
+                            className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full"
+                        >
                             <Link href={project.github} target="_blank" rel="noopener noreferrer">
                                 <Github className="h-4 w-4 mr-2" />
                                 View Code
