@@ -34,7 +34,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             <div className="relative overflow-hidden rounded-xl border border-white/10 aspect-video cursor-pointer">
               <div className="absolute inset-0 bg-gradient-to-tr from-pink-500/20 to-purple-500/20 z-10"></div>
               <Image
-                src={project.image || "/placeholder.svg"}
+                src={project.images[0] || "/placeholder.svg"}
                 alt={project.title}
                 width={800}
                 height={600}

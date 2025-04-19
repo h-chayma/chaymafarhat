@@ -24,7 +24,7 @@ export function WorkProjectCard({ project, index }: { project: Project, index: n
                     <div className="relative h-48 overflow-hidden">
                         <div className="absolute inset-0 bg-gradient-to-tr from-pink-500/20 to-purple-500/20 z-10"></div>
                         <Image
-                            src={project.image || "/placeholder.svg"}
+                            src={project.images[0] || "/placeholder.svg"}
                             alt={project.title}
                             width={400}
                             height={300}

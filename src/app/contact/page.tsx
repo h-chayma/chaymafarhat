@@ -187,9 +187,9 @@ export default function ContactPage(): JSX.Element {
               <div className="bg-[#111] border border-white/10 rounded-xl p-6 space-y-6">
                 <h2 className="text-xl font-bold">Connect With Me</h2>
                 <div className="grid grid-cols-3 gap-4">
-                  <SocialLink href="https://github.com" icon={<Github className="h-6 w-6 text-pink-400" />} label="GitHub" />
-                  <SocialLink href="https://linkedin.com" icon={<Linkedin className="h-6 w-6 text-pink-400" />} label="LinkedIn" />
-                  <SocialLink href="https://instagram.com" icon={<Instagram className="h-6 w-6 text-pink-400" />} label="Instagram" />
+                  <SocialLink href="https://github.com/h-chayma" icon={<Github className="h-6 w-6 text-pink-400" />} label="GitHub" />
+                  <SocialLink href="https://www.linkedin.com/in/chayma-farhat" icon={<Linkedin className="h-6 w-6 text-pink-400" />} label="LinkedIn" />
+                  <SocialLink href="https://instagram.com" disabled icon={<Instagram className="h-6 w-6 text-pink-400" />} label="Instagram" />
                 </div>
               </div>
             </motion.div>

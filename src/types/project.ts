@@ -2,9 +2,9 @@ type Project = {
     id: number;
     title: string;
     description: string;
-    image: string;
+    images: string[];
     tags: string[];
-    category?: "web" | "api" | "mobile";
+    category: string;
     link?: string;
     github?: string;
 }

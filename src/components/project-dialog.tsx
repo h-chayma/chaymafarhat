@@ -27,12 +27,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
 
     if (!project) return null;
 
-    const projectImages = [
-        project.image,
-        `/images/${project.title.toLowerCase()}-screenshot1.jpg`,
-        `/images/${project.title.toLowerCase()}-screenshot2.jpg`,
-        `/images/${project.title.toLowerCase()}-screenshot3.jpg`,
-    ];
+    const projectImages = project.images;
 
     const nextImage = () => {
         setCurrentImageIndex((prev) => (prev + 1) % projectImages.length);

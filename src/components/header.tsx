@@ -143,14 +143,14 @@ export function Header() {
                   className="flex items-center gap-6 mt-8"
                 >
                   <Link
-                    href="https://github.com"
+                    href="https://github.com/h-chayma"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <Github className="h-6 w-6 text-white hover:text-pink-400 transition-colors" />
                   </Link>
                   <Link
-                    href="https://linkedin.com"
+                    href="https://www.linkedin.com/in/chayma-farhat"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
