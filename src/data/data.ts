@@ -1,10 +1,11 @@
 export const FeaturedProjects: Project[] = [
     {
         id: 1,
-        title: "Play Hive",
+        title: "Co-Bee",
         description: "A gamified education platform where teachers create fun team quizzes and students earn stars. Learning has never been this fun!",
         images: [
-            "https://res.cloudinary.com/chayma-farhat/image/upload/vYOUR_IMAGE_ID/play-hive.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745105852/project-22_naecgs.png",
+
         ],
         tags: ["Next.js", "ShadCN", "Education", "Quiz", "Multiplayer"],
         category: "web",
@@ -16,7 +17,20 @@ export const FeaturedProjects: Project[] = [
         title: "Little Newton",
         description: "A playful science platform where teachers, students, and parents team up. Science quizzes, messaging, and class management — all in one cool space.",
         images: [
-            "https://res.cloudinary.com/chayma-farhat/image/upload/vYOUR_IMAGE_ID/little-newton.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745105849/project-21_fpecq0.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099645/pr250_wn8tzb.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099644/pr251_dnv9cq.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099641/pr252_lbw2wt.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099644/pr253_fk3avd.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099643/pr254_hzf3ja.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099644/pr255_bxco4z.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099647/pr256_aq0upe.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099648/pr257_fmdu7q.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099639/pr258_swqgyl.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099638/pr259_qvhqyn.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099643/pr260_cbsoni.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099638/pr261_iwlpzt.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099638/pr262_td2xpj.png"
         ],
         tags: ["Next.js", "Science", "Education", "Quiz", "Parent-Teacher"],
         category: "web",
@@ -499,26 +513,40 @@ export const projects: Project[] = [
     },
     {
         id: 21,
-        title: "Play Hive",
-        description: "A gamified education platform where teachers create fun team quizzes and students earn stars. Learning has never been this fun!",
-        images: [
-            "https://res.cloudinary.com/chayma-farhat/image/upload/vYOUR_IMAGE_ID/play-hive.png",
-        ],
-        tags: ["Next.js", "ShadCN", "Education", "Quiz", "Multiplayer"],
-        category: "web",
-        link: "https://co-bee.vercel.app",
-        github: "",
-    },
-    {
-        id: 22,
         title: "Little Newton",
         description: "A playful science platform where teachers, students, and parents team up. Science quizzes, messaging, and class management — all in one cool space.",
         images: [
-            "https://res.cloudinary.com/chayma-farhat/image/upload/vYOUR_IMAGE_ID/little-newton.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745105849/project-21_fpecq0.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099645/pr250_wn8tzb.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099644/pr251_dnv9cq.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099641/pr252_lbw2wt.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099644/pr253_fk3avd.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099643/pr254_hzf3ja.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099644/pr255_bxco4z.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099647/pr256_aq0upe.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099648/pr257_fmdu7q.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099639/pr258_swqgyl.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099638/pr259_qvhqyn.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099643/pr260_cbsoni.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099638/pr261_iwlpzt.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099638/pr262_td2xpj.png"
         ],
         tags: ["Next.js", "Science", "Education", "Quiz", "Parent-Teacher"],
         category: "web",
         link: "https://petit-newton.vercel.app",
+        github: "",
+    },
+    {
+        id: 22,
+        title: "Co-Bee",
+        description: "A gamified education platform where teachers create fun team quizzes and students earn stars. Learning has never been this fun!",
+        images: [
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745105852/project-22_naecgs.png",
+
+        ],
+        tags: ["Next.js", "ShadCN", "Education", "Quiz", "Multiplayer"],
+        category: "web",
+        link: "https://co-bee.vercel.app",
         github: "",
     }
 ];
