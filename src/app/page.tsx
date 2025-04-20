@@ -212,41 +212,19 @@ export default function Home(): JSX.Element {
             viewport={{ once: true }}
             className="flex flex-col gap-2 mb-16 text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold">What People Say</h2>
+            <h2 className="text-3xl md:text-4xl font-bold">Client Feedback</h2>
             <p className="text-gray-400 max-w-[600px] mx-auto">
-              Feedback from clients and collaborators I've worked with.
+              Testimonials from my professional collaborations
             </p>
           </motion.div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((i) => (
-              <GlowingStarsBackgroundCard key={i}>
-                <div className="flex flex-col gap-4">
-                  <div className="flex gap-0.5">
-                    {Array(5)
-                      .fill(null)
-                      .map((_, i) => (
-                        <svg
-                          key={i}
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="h-5 w-5 fill-pink-500"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                        >
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                      ))}
-                  </div>
-                  <p className="text-gray-300">
-                    "Working with this developer was an absolute pleasure. They delivered a stunning website that
-                    perfectly captured our brand and exceeded our expectations."
-                  </p>
-                  <div className="mt-4">
-                    <p className="font-semibold">Jane Smith</p>
-                    <p className="text-sm text-gray-400">CEO, TechStart</p>
-                  </div>
-                </div>
-              </GlowingStarsBackgroundCard>
-            ))}
+          <div className="flex justify-center">
+            <div className="max-w-2xl text-center p-8 rounded-xl border border-dashed border-pink-500/30">
+              <h3 className="text-xl font-medium mb-2">Testimonials Coming Soon</h3>
+              <p className="text-gray-400">
+                I'm currently collecting feedback from recent collaborations.
+                Check back soon or <Link href="/contact" className="text-pink-400 hover:underline">contact me</Link> to be one of my first featured testimonials!
+              </p>
+            </div>
           </div>
         </div>
       </section>
