@@ -159,7 +159,7 @@ export default function Home(): JSX.Element {
               <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 opacity-75 blur"></div>
               <div className="relative rounded-2xl overflow-hidden bg-[#0a0a0a] aspect-square">
                 <Image
-                  src="/image.webp"
+                  src="/images/image.webp"
                   alt="Profile"
                   width={600}
                   height={600}

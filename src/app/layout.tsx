@@ -1,16 +1,82 @@
-import type React from "react";
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-space-grotesk"
+});
+
+const baseUrl = "https://chaymafarhat.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Chayma Farhat  | Creative Developer",
-  description: "Full Stack Developer crafting digital experiences that stand out",
-  generator: "v0.dev",
+  metadataBase: new URL(baseUrl),
+  title: {
+    default: "Chayma Farhat | Creative Developer",
+    template: "%s | Chayma Farhat"
+  },
+  description: "Full Stack Developer crafting exceptional digital experiences with modern web technologies",
+  keywords: [
+    "Full Stack Developer",
+    "Creative Developer",
+    "Web Development",
+    "React",
+    "Next.js",
+    "Frontend Developer",
+    "Portfolio"
+  ],
+  authors: [{ name: "Chayma Farhat" }],
+  creator: "Chayma Farhat",
+  publisher: "Chayma Farhat",
+  openGraph: {
+    title: "Chayma Farhat | Creative Developer",
+    description: "Full Stack Developer crafting exceptional digital experiences with modern web technologies",
+    url: baseUrl,
+    siteName: "Chayma Farhat",
+    images: [
+      {
+        url: "/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Chayma Farhat - Creative Developer"
+      }
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon-16x16.png",
+    apple: "/apple-touch-icon.png",
+  },
+  alternates: {
+    canonical: baseUrl,
+  },
+  category: "technology",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0a0a",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -19,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="scroll-smooth">
       <body className={`${spaceGrotesk.className} bg-[#0a0a0a] text-white antialiased`}>
         <div className="flex min-h-screen flex-col">
           <Header />
@@ -28,6 +94,8 @@ export default function RootLayout({
           </main>
           <Footer />
         </div>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
