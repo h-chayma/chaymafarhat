@@ -147,14 +147,16 @@ export function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Github className="h-6 w-6 text-white hover:text-pink-400 transition-colors" />
+                    <Github className="hover:text-pink-400 transition-colors" />
+                    <span className="sr-only">GitHub</span>
                   </Link>
                   <Link
                     href="https://www.linkedin.com/in/chayma-farhat"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Linkedin className="h-6 w-6 text-white hover:text-pink-400 transition-colors" />
+                    <Linkedin className="hover:text-pink-400 transition-colors" />
+                    <span className="sr-only">LinkedIn</span>
                   </Link>
                 </motion.div>
               </div>

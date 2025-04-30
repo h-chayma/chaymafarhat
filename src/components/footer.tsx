@@ -19,21 +19,19 @@ export function Footer() {
 
           <div className="flex items-center gap-6">
             <Link
-              href="https://github.com"
+              href="https://github.com/h-chayma"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-pink-400 transition-colors"
             >
-              <Github className="h-5 w-5" />
+              <Github className="hover:text-pink-400 transition-colors" />
               <span className="sr-only">GitHub</span>
             </Link>
             <Link
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/chayma-farhat"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-pink-400 transition-colors"
             >
-              <Linkedin className="h-5 w-5" />
+              <Linkedin className="hover:text-pink-400 transition-colors" />
               <span className="sr-only">LinkedIn</span>
             </Link>
           </div>
