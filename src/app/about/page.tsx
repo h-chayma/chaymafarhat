@@ -76,7 +76,8 @@ export default function AboutPage(): JSX.Element {
                 </p>
               </div>
               <Button asChild className="bg-pink-500 hover:bg-pink-600 text-white rounded-full w-fit">
-                <Link href="/files/resume.pdf" download>
+                {/*<Link href="/files/resume.pdf" download>*/}
+                <Link href="#">
                   <Download className="h-4 w-4 mr-2" />
                   Download Resume
                 </Link>
