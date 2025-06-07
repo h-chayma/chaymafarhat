@@ -1,7 +1,6 @@
-import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
-import "./globals.css";
+import "../styles/globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Analytics } from "@vercel/analytics/react";
@@ -13,7 +12,7 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk"
 });
 
-const baseUrl = "https://chaymafarhat.vercel.app";
+const baseUrl = "https://chaymafarhat.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),

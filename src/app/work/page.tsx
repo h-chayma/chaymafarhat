@@ -10,7 +10,11 @@ import { WorkProjectCard } from "@/components/work-project-card";
 
 export default function WorkPage(): JSX.Element {
   const [filter, setFilter] = useState<"all" | "web" | "mobile" | "api">("all");
-  const filteredProjects = filter === "all" ? projects : projects.filter((project) => project.category === filter);
+
+  const filteredProjects = (filter === "all"
+    ? projects
+    : projects.filter((project) => project.category === filter)
+  ).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
     <div className="min-h-screen pt-24 pb-16 relative">
@@ -44,8 +48,8 @@ export default function WorkPage(): JSX.Element {
                   onClick={() => setFilter(category)}
                   variant="ghost"
                   className={`rounded-full capitalize ${filter === category
-                      ? "bg-pink-500 text-white hover:bg-pink-600"
-                      : "text-gray-400 hover:text-white hover:bg-[#222]"
+                    ? "bg-pink-500 text-white hover:bg-pink-600"
+                    : "text-gray-400 hover:text-white hover:bg-[#222]"
                     }`}
                 >
                   {category}

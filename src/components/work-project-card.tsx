@@ -24,14 +24,14 @@ export function WorkProjectCard({ project, index }: { project: Project, index: n
                     <div className="relative h-48 overflow-hidden">
                         <div className="absolute inset-0 bg-gradient-to-tr from-pink-500/20 to-purple-500/20 z-10"></div>
                         <Image
-                            src={project.images[0] || "/placeholder.svg"}
+                            src={project.images[0] || "/images/placeholder.svg"}
                             alt={project.title}
                             width={400}
                             height={300}
                             className="object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-110"
                             onError={(e) => {
                                 const target = e.target as HTMLImageElement
-                                target.src = "/placeholder.svg?height=400&width=600"
+                                target.src = "/images/placeholder.svg"
                             }}
                         />
                         <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">

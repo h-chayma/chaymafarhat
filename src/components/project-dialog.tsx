@@ -50,14 +50,14 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                         className="absolute inset-0"
                     >
                         <Image
-                            src={projectImages[currentImageIndex] || "/placeholder.svg"}
+                            src={projectImages[currentImageIndex] || "/images/placeholder.svg"}
                             alt={`${project.title} screenshot ${currentImageIndex + 1}`}
                             fill
                             className="object-contain"
                             priority
                             onError={(e) => {
                                 const target = e.target as HTMLImageElement
-                                target.src = "/placeholder.svg?height=600&width=800&text=Screenshot"
+                                target.src = "/images/placeholder.svg"
                             }}
                         />
                     </motion.div>

@@ -7,4 +7,5 @@ type Project = {
     category: string;
     link?: string;
     github?: string;
+    date: string;
 }

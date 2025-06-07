@@ -5,12 +5,11 @@ export const FeaturedProjects: Project[] = [
         description: "A gamified education platform where teachers create fun team quizzes and students earn stars. Learning has never been this fun!",
         images: [
             "https://res.cloudinary.com/chayma-farhat/image/upload/v1745105852/project-22_naecgs.png",
-
         ],
         tags: ["Next.js", "ShadCN", "Education", "Quiz", "Multiplayer"],
         category: "web",
         link: "https://co-bee.vercel.app",
-        github: "",
+        date: "2025-05-04"
     },
     {
         id: 2,
@@ -35,7 +34,7 @@ export const FeaturedProjects: Project[] = [
         tags: ["Next.js", "Science", "Education", "Quiz", "Parent-Teacher"],
         category: "web",
         link: "https://petit-newton.vercel.app",
-        github: "",
+        date: "2025-04-17"
     },
     {
         id: 3,
@@ -52,7 +51,8 @@ export const FeaturedProjects: Project[] = [
         ],
         tags: ["Flutter", "Mobile", "Park Management"],
         category: "mobile",
-    },
+        date: "2024-06-10"
+    }
 ];
 
 export const skills: Skill[] = [
@@ -146,7 +146,7 @@ export const projects: Project[] = [
         tags: ["Angular", "Image Recognition", "Anime"],
         category: "web",
         link: "https://animedetector.netlify.app",
-        github: "",
+        date: "2024-02-10"
     },
     {
         id: 2,
@@ -172,8 +172,7 @@ export const projects: Project[] = [
         ],
         tags: ["Java", "Anime", "Tracking"],
         category: "web",
-        link: "",
-        github: "",
+        date: "2024-04-22"
     },
     {
         id: 3,
@@ -192,7 +191,7 @@ export const projects: Project[] = [
         tags: ["Web", "Anime", "Art"],
         category: "web",
         link: "https://library-anime.netlify.app",
-        github: "",
+        date: "2024-01-15"
     },
     {
         id: 4,
@@ -210,7 +209,7 @@ export const projects: Project[] = [
         tags: ["Angular", "Anime", "Database"],
         category: "web",
         link: "https://animelooop.netlify.app",
-        github: "",
+        date: "2024-01-31"
     },
     {
         id: 5,
@@ -235,7 +234,7 @@ export const projects: Project[] = [
         tags: ["Angular", "Firebase", "Education"],
         category: "web",
         link: "https://bthub.netlify.app",
-        github: "",
+        date: "2024-02-06"
     },
     {
         id: 6,
@@ -249,7 +248,7 @@ export const projects: Project[] = [
         tags: ["Web", "Anime", "Quotes"],
         category: "web",
         link: "https://chan-once-said.netlify.app",
-        github: "",
+        date: "2024-01-09"
     },
     {
         id: 7,
@@ -263,8 +262,7 @@ export const projects: Project[] = [
         ],
         tags: ["Symfony", "Real Estate", "Management"],
         category: "web",
-        link: "",
-        github: "",
+        date: "2023-05-02"
     },
     {
         id: 8,
@@ -282,7 +280,7 @@ export const projects: Project[] = [
         tags: ["Angular", "TMDB API", "Movies"],
         category: "web",
         link: "https://choufmovies.netlify.app",
-        github: "",
+        date: "2024-10-01"
     },
     {
         id: 9,
@@ -298,7 +296,7 @@ export const projects: Project[] = [
         tags: ["API", "Stories", "Cultural"],
         category: "api",
         link: "https://elaroui-stories-api.vercel.app",
-        github: "",
+        date: "2024-11-04"
     },
     {
         id: 10,
@@ -314,7 +312,7 @@ export const projects: Project[] = [
         tags: ["Web", "Stories", "Cultural"],
         category: "web",
         link: "https://elarouitales.netlify.app",
-        github: "",
+        date: "2024-11-02"
     },
     {
         id: 11,
@@ -341,8 +339,7 @@ export const projects: Project[] = [
         ],
         tags: ["Flutter", "Mobile", "Park Management"],
         category: "mobile",
-        link: "",
-        github: "",
+        date: "2024-06-10"
     },
     {
         id: 12,
@@ -356,7 +353,7 @@ export const projects: Project[] = [
         tags: ["Angular", "GitHub API", "Metrics"],
         category: "web",
         link: "https://githubhealthchecker.netlify.app",
-        github: "",
+        date: "2024-10-20"
     },
     {
         id: 13,
@@ -379,8 +376,7 @@ export const projects: Project[] = [
         ],
         tags: ["Java", "Horoscope", "Astrology"],
         category: "web",
-        link: "",
-        github: "",
+        date: "2024-03-23"
     },
     {
         id: 14,
@@ -408,8 +404,7 @@ export const projects: Project[] = [
         ],
         tags: ["PHP", "Education", "Institute"],
         category: "web",
-        link: "",
-        github: "",
+        date: "2024-04-18"
     },
     {
         id: 15,
@@ -423,8 +418,7 @@ export const projects: Project[] = [
         ],
         tags: ["Symfony", "Quiz", "Education"],
         category: "web",
-        link: "",
-        github: "",
+        date: "2023-05-14"
     },
     {
         id: 16,
@@ -442,8 +436,7 @@ export const projects: Project[] = [
         ],
         tags: ["Spring Boot", "Real Estate", "phpMyAdmin"],
         category: "web",
-        link: "",
-        github: "",
+        date: "2023-04-28"
     },
     {
         id: 17,
@@ -463,8 +456,7 @@ export const projects: Project[] = [
         ],
         tags: ["ASP.NET", "MVC", "Thesis Management"],
         category: "web",
-        link: "",
-        github: "",
+        date: "2024-04-10"
     },
     {
         id: 18,
@@ -477,7 +469,7 @@ export const projects: Project[] = [
         tags: ["Angular", "Weather", "API"],
         category: "web",
         link: "https://ta9sna.netlify.app",
-        github: "",
+        date: "2023-11-04"
     },
     {
         id: 19,
@@ -494,8 +486,7 @@ export const projects: Project[] = [
         ],
         tags: ["PowerApps", "Visitor Management", "Tracking"],
         category: "mobile",
-        link: "",
-        github: "",
+        date: "2023-02-05"
     },
     {
         id: 20,
@@ -509,7 +500,7 @@ export const projects: Project[] = [
         tags: ["Angular", "Recipes", "API"],
         category: "web",
         link: "https://yummy-dishes.netlify.app",
-        github: "",
+        date: "2023-11-06"
     },
     {
         id: 21,
@@ -534,7 +525,7 @@ export const projects: Project[] = [
         tags: ["Next.js", "Science", "Education", "Quiz", "Parent-Teacher"],
         category: "web",
         link: "https://petit-newton.vercel.app",
-        github: "",
+        date: "2025-04-17"
     },
     {
         id: 22,
@@ -547,6 +538,6 @@ export const projects: Project[] = [
         tags: ["Next.js", "ShadCN", "Education", "Quiz", "Multiplayer"],
         category: "web",
         link: "https://co-bee.vercel.app",
-        github: "",
+        date: "2025-05-04"
     }
 ];
