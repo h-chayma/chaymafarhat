@@ -353,6 +353,7 @@ export const projects: Project[] = [
         tags: ["Angular", "GitHub API", "Metrics"],
         category: "web",
         link: "https://githubhealthchecker.netlify.app",
+        github: "https://github.com/h-chayma/abdelaziz-elaroui-stories-api",
         date: "2024-10-20"
     },
     {

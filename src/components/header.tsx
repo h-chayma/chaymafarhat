@@ -42,9 +42,9 @@ export function Header() {
             transition={{ duration: 0.5 }}
             className="text-2xl font-bold flex items-center"
           >
-            <span className="text-pink-400">C</span>
+            <span className="text-accent">C</span>
             <span>F</span>
-            <span className="ml-2 h-2 w-2 rounded-full bg-pink-400" />
+            <span className="ml-2 h-2 w-2 rounded-full bg-accent" />
           </motion.div>
         </Link>
 
@@ -54,14 +54,14 @@ export function Header() {
               key={route.path}
               href={route.path}
               className={cn(
-                "text-sm uppercase tracking-wider transition-colors hover:text-pink-400 relative",
-                pathname === route.path ? "text-pink-400" : "text-white",
+                "text-sm uppercase tracking-wider transition-colors hover:text-accent relative",
+                pathname === route.path ? "text-accent" : "text-white",
               )}
             >
               {pathname === route.path && (
                 <motion.span
                   layoutId="underline"
-                  className="absolute left-0 top-full block h-[2px] w-full bg-pink-400"
+                  className="absolute left-0 top-full block h-[2px] w-full bg-accent"
                 />
               )}
               {route.name}
@@ -77,7 +77,7 @@ export function Header() {
           >
             <motion.div
               whileHover={{ y: -3, color: "#f472b6" }}
-              className="text-white hover:text-pink-400 transition-colors"
+              className="text-white hover:text-accent transition-colors"
             >
               <Github className="h-5 w-5" />
               <span className="sr-only">GitHub</span>
@@ -90,7 +90,7 @@ export function Header() {
           >
             <motion.div
               whileHover={{ y: -3, color: "#f472b6" }}
-              className="text-white hover:text-pink-400 transition-colors"
+              className="text-white hover:text-accent transition-colors"
             >
               <Linkedin className="h-5 w-5" />
               <span className="sr-only">LinkedIn</span>
@@ -100,7 +100,7 @@ export function Header() {
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden relative z-50 text-white hover:text-pink-400 transition-colors"
+          className="md:hidden relative z-50 text-white hover:text-accent transition-colors"
           aria-label={isOpen ? "Close menu" : "Open menu"}
         >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -127,8 +127,8 @@ export function Header() {
                       href={route.path}
                       onClick={() => setIsOpen(false)}
                       className={cn(
-                        "text-2xl font-bold transition-colors hover:text-pink-400",
-                        pathname === route.path ? "text-pink-400" : "text-white",
+                        "text-2xl font-bold transition-colors hover:text-accent",
+                        pathname === route.path ? "text-accent" : "text-white",
                       )}
                     >
                       {route.name}
@@ -147,7 +147,7 @@ export function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Github className="hover:text-pink-400 transition-colors" />
+                    <Github className="hover:text-accent transition-colors" />
                     <span className="sr-only">GitHub</span>
                   </Link>
                   <Link
@@ -155,7 +155,7 @@ export function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Linkedin className="hover:text-pink-400 transition-colors" />
+                    <Linkedin className="hover:text-accent transition-colors" />
                     <span className="sr-only">LinkedIn</span>
                   </Link>
                 </motion.div>

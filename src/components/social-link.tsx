@@ -14,7 +14,7 @@ export const SocialLink = ({ href, icon, label, disabled = false }: SocialLinkPr
         rel="noopener noreferrer"
         className={`flex flex-col items-center gap-2 p-4 rounded-lg transition-colors ${disabled
                 ? "bg-gray-700 cursor-not-allowed opacity-50"
-                : "bg-[#0a0a0a] hover:bg-pink-500/10"
+                : "bg-[#0a0a0a] hover:bg-primary/10"
             }`}
         onClick={(e) => {
             if (disabled) {

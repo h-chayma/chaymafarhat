@@ -88,7 +88,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                     {projectImages.map((_, index) => (
                         <button
                             key={index}
-                            className={`h-1.5 rounded-full transition-all ${index === currentImageIndex ? "w-6 bg-pink-500" : "w-1.5 bg-white/50"}`}
+                            className={`h-1.5 rounded-full transition-all ${index === currentImageIndex ? "w-6 bg-primary" : "w-1.5 bg-white/50"}`}
                             onClick={() => setCurrentImageIndex(index)}
                             aria-label={`Go to image ${index + 1}`}
                         />
@@ -116,7 +116,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
 
                 <div className="flex flex-wrap gap-2 mb-6">
                     {project.tags.map((tag) => (
-                        <Badge key={tag} className="bg-pink-500/10 text-pink-400 hover:bg-pink-500/20 border-none">
+                        <Badge key={tag}>
                             {tag}
                         </Badge>
                     ))}
@@ -124,9 +124,9 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     {project.link && (
-                        <Button asChild className="bg-pink-500 hover:bg-pink-600 text-white rounded-full">
+                        <Button asChild>
                             <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                                <ExternalLink className="h-4 w-4 mr-2" />
+                                <ExternalLink />
                                 Visit Project
                             </Link>
                         </Button>
@@ -135,10 +135,9 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                         <Button
                             asChild
                             variant="outline"
-                            className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full"
                         >
                             <Link href={project.github} target="_blank" rel="noopener noreferrer">
-                                <Github className="h-4 w-4 mr-2" />
+                                <Github />
                                 View Code
                             </Link>
                         </Button>

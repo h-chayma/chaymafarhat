@@ -32,7 +32,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             onClick={() => setIsDialogOpen(true)}
           >
             <div className="relative overflow-hidden rounded-xl border border-white/10 aspect-video cursor-pointer">
-              <div className="absolute inset-0 bg-gradient-to-tr from-pink-500/20 to-purple-500/20 z-10"></div>
+              <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-purple-500/20 z-10"></div>
               <Image
                 src={project.images[0] || "/images/placeholder.svg"}
                 alt={project.title}
@@ -45,7 +45,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
               />
               <div className="absolute inset-0 bg-black/50 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
                 <div className="flex gap-4">
-                  <Button size="sm" className="bg-pink-500 hover:bg-pink-600 text-white rounded-full">
+                  <Button>
                     View Details
                   </Button>
                 </div>
@@ -59,7 +59,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
               <p className="text-gray-300">{project.description}</p>
               <div className="flex flex-wrap gap-2 mt-2">
                 {project.tags.map((tag) => (
-                  <Badge key={tag} className="bg-pink-500/10 text-pink-400 hover:bg-pink-500/20 border-none">
+                  <Badge key={tag}>
                     {tag}
                   </Badge>
                 ))}
@@ -67,7 +67,6 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
               <div className="flex gap-4 mt-4">
                 <Button
                   size="sm"
-                  className="bg-pink-500 hover:bg-pink-600 text-white rounded-full"
                   onClick={() => setIsDialogOpen(true)}
                 >
                   View Details
@@ -77,10 +76,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                     asChild
                     size="sm"
                     variant="outline"
-                    className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full"
                   >
                     <Link href={project.github} target="_blank" rel="noopener noreferrer">
-                      <Github className="h-4 w-4 mr-2" />
+                      <Github />
                       View Code
                     </Link>
                   </Button>
@@ -90,11 +88,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                     asChild
                     size="sm"
                     variant="outline"
-                    className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full"
                   >
                     <Link href={project.link} target="_blank" rel="noopener noreferrer">
                       Visit
-                      <ArrowUpRight className="h-4 w-4 ml-2" />
+                      <ArrowUpRight/>
                     </Link>
                   </Button>
                 )}

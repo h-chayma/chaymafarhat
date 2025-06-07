@@ -12,7 +12,7 @@ export function TechBadge({ name, category }: TechBadgeProps) {
   const getCategoryColor = (category: string) => {
     switch (category) {
       case "frontend":
-        return "from-pink-500/20 to-pink-500/5 border-pink-500/20 text-pink-400";
+        return "from-primary/20 to-primary/5 border-primary/20 text-pink-400";
       case "backend":
         return "from-purple-500/20 to-purple-500/5 border-purple-500/20 text-purple-400";
       case "programming":

@@ -29,7 +29,7 @@ export function TextGenerateEffect({ words, className = "" }: { words: string; c
           <motion.span
             animate={{ opacity: [0, 1, 0] }}
             transition={{ repeat: Number.POSITIVE_INFINITY, duration: 0.8 }}
-            className="inline-block ml-1 h-4 w-1 bg-pink-400"
+            className="inline-block ml-1 h-4 w-1 bg-accent"
           />
         )}
       </p>

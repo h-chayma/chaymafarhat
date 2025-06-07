@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { Download } from "lucide-react";
+import { Download, RefreshCw } from "lucide-react";
 
 import { Spotlight } from "@/components/ui/spotlight";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
@@ -75,11 +75,13 @@ export default function AboutPage(): JSX.Element {
                   I specialize in building modern web applications using React, Next.js, Node.js, and other cutting-edge technologies. My approach combines technical expertise with a keen eye for design and user experience.
                 </p>
               </div>
-              <Button asChild className="bg-pink-500 hover:bg-pink-600 text-white rounded-full w-fit">
-                {/*<Link href="/files/resume.pdf" download>*/}
+              <Button
+                asChild
+                className="bg-pink-500 hover:bg-pink-600 text-white rounded-full w-fit pointer-events-none opacity-60 cursor-not-allowed"
+              >
                 <Link href="#">
-                  <Download className="h-4 w-4 mr-2" />
-                  Download Resume
+                  <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+                  Resume Under Updates
                 </Link>
               </Button>
             </motion.div>

@@ -8,9 +8,9 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex flex-col items-center md:items-start gap-2">
             <Link href="/" className="text-2xl font-bold flex items-center">
-              <span className="text-pink-400">C</span>
+              <span className="text-accent">C</span>
               <span>F</span>
-              <span className="ml-2 h-2 w-2 rounded-full bg-pink-400" />
+              <span className="ml-2 h-2 w-2 rounded-full bg-accent" />
             </Link>
             <p className="text-sm text-gray-400 text-center md:text-left">
               © {new Date().getFullYear()} Chayma Farhat. All rights reserved.
@@ -23,7 +23,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Github className="hover:text-pink-400 transition-colors" />
+              <Github className="hover:text-accent transition-colors" />
               <span className="sr-only">GitHub</span>
             </Link>
             <Link
@@ -31,7 +31,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Linkedin className="hover:text-pink-400 transition-colors" />
+              <Linkedin className="hover:text-accent transition-colors" />
               <span className="sr-only">LinkedIn</span>
             </Link>
           </div>

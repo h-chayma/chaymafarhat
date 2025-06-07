@@ -84,8 +84,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="scroll-smooth">
-      <body className={`${spaceGrotesk.className} bg-[#0a0a0a] text-white antialiased`}>
+    <html lang="en" className="scroll-smooth">
+      <body className={`${spaceGrotesk.className} antialiased`}>
         <div className="flex min-h-screen flex-col">
           <Header />
           <main className="flex-1">
