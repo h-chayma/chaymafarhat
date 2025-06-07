@@ -1,6 +1,25 @@
 export const FeaturedProjects: Project[] = [
     {
         id: 1,
+        title: "CreativAize",
+        description: "Unleash your creativity without breaking the bank! This AI tool lets you generate stunning images completely free - no subscriptions, no paywalls, just pure creative freedom.",
+        images: [
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749330952/project-25_ggvx5q.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332082/pr290_wddfsq.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332034/pr291_i1irzr.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332041/pr292_ntpnsu.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332073/pr293_remmhf.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332096/pr294_mb6qfy.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332068/pr295_vs5tyk.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332080/pr296_xkrueu.png"
+        ],
+        tags: ["Next.js", "AI", "Image Generation", "Creative Tool"],
+        category: "web",
+        link: "https://creativaize.vercel.app",
+        date: "2025-05-01"
+    },
+    {
+        id: 2,
         title: "Co-Bee",
         description: "A gamified education platform where teachers create fun team quizzes and students earn stars. Learning has never been this fun!",
         images: [
@@ -9,32 +28,7 @@ export const FeaturedProjects: Project[] = [
         tags: ["Next.js", "ShadCN", "Education", "Quiz", "Multiplayer"],
         category: "web",
         link: "https://co-bee.vercel.app",
-        date: "2025-05-04"
-    },
-    {
-        id: 2,
-        title: "Little Newton",
-        description: "A playful science platform where teachers, students, and parents team up. Science quizzes, messaging, and class management — all in one cool space.",
-        images: [
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745105849/project-21_fpecq0.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099645/pr250_wn8tzb.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099644/pr251_dnv9cq.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099641/pr252_lbw2wt.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099644/pr253_fk3avd.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099643/pr254_hzf3ja.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099644/pr255_bxco4z.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099647/pr256_aq0upe.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099648/pr257_fmdu7q.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099639/pr258_swqgyl.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099638/pr259_qvhqyn.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099643/pr260_cbsoni.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099638/pr261_iwlpzt.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1745099638/pr262_td2xpj.png"
-        ],
-        tags: ["Next.js", "Science", "Education", "Quiz", "Parent-Teacher"],
-        category: "web",
-        link: "https://petit-newton.vercel.app",
-        date: "2025-04-17"
+        date: "2025-04-29"
     },
     {
         id: 3,
@@ -549,6 +543,57 @@ export const projects: Project[] = [
         tags: ["Next.js", "ShadCN", "Education", "Quiz", "Multiplayer"],
         category: "web",
         link: "https://co-bee.vercel.app",
-        date: "2025-05-04"
+        date: "2025-04-29"
+    },
+    {
+        id: 23,
+        title: "Chouflihal Quiz",
+        description: "Think you know Tunisia's most iconic TV series? Test your knowledge with this fun quiz about Choufli Hal! Perfect for fans who want to relive the laughs and drama of this Tunisian classic.",
+        images: [
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749330991/project-23_tuhlsz.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332022/pr270_b4hi93.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332033/pr271_kikz0x.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332026/pr272_vswlu5.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332089/pr273_td1svl.png"
+        ],
+        tags: ["Next.js", "Quiz", "Tunisian TV", "Entertainment"],
+        category: "web",
+        link: "https://choufli-quiz.vercel.app",
+        date: "2024-12-06"
+    },
+    {
+        id: 24,
+        title: "SoftFlowz",
+        description: "A sleek, modern landing page for a digital agency that flows as smoothly as its name. Showcases their web dev, design, and branding services with style that converts visitors into clients.",
+        images: [
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749330986/project-24_rvgi4n.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332068/pr280_ejpkej.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332027/pr281_w7pjza.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332027/pr281_w7pjza.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332038/pr282_yd2ici.png"
+        ],
+        tags: ["Next.js", "Agency", "Landing Page", "Digital Services"],
+        category: "web",
+        link: "https://softflowz.vercel.app",
+        date: "2025-04-08"
+    },
+    {
+        id: 25,
+        title: "CreativAize",
+        description: "Unleash your creativity without breaking the bank! This AI tool lets you generate stunning images completely free - no subscriptions, no paywalls, just pure creative freedom.",
+        images: [
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749330952/project-25_ggvx5q.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332082/pr290_wddfsq.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332034/pr291_i1irzr.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332041/pr292_ntpnsu.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332073/pr293_remmhf.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332096/pr294_mb6qfy.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332068/pr295_vs5tyk.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1749332080/pr296_xkrueu.png"
+        ],
+        tags: ["Next.js", "AI", "Image Generation", "Creative Tool"],
+        category: "web",
+        link: "https://creativaize.vercel.app",
+        date: "2025-05-01"
     }
 ];
