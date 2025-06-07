@@ -146,6 +146,7 @@ export const projects: Project[] = [
         tags: ["Angular", "Image Recognition", "Anime"],
         category: "web",
         link: "https://animedetector.netlify.app",
+        github: "https://github.com/h-chayma/anime-detector",
         date: "2024-02-10"
     },
     {
@@ -191,6 +192,7 @@ export const projects: Project[] = [
         tags: ["Web", "Anime", "Art"],
         category: "web",
         link: "https://library-anime.netlify.app",
+        github: "https://github.com/h-chayma/AnimeLibrary",
         date: "2024-01-15"
     },
     {
@@ -209,6 +211,7 @@ export const projects: Project[] = [
         tags: ["Angular", "Anime", "Database"],
         category: "web",
         link: "https://animelooop.netlify.app",
+        github: "https://github.com/h-chayma/AnimeLoop",
         date: "2024-01-31"
     },
     {
@@ -234,6 +237,7 @@ export const projects: Project[] = [
         tags: ["Angular", "Firebase", "Education"],
         category: "web",
         link: "https://bthub.netlify.app",
+        github: "https://github.com/h-chayma/BTHub",
         date: "2024-02-06"
     },
     {
@@ -248,6 +252,7 @@ export const projects: Project[] = [
         tags: ["Web", "Anime", "Quotes"],
         category: "web",
         link: "https://chan-once-said.netlify.app",
+        github: "https://github.com/h-chayma/chanOnceSaid",
         date: "2024-01-09"
     },
     {
@@ -280,6 +285,7 @@ export const projects: Project[] = [
         tags: ["Angular", "TMDB API", "Movies"],
         category: "web",
         link: "https://choufmovies.netlify.app",
+        github: "https://github.com/h-chayma/choufMovies",
         date: "2024-10-01"
     },
     {
@@ -296,6 +302,7 @@ export const projects: Project[] = [
         tags: ["API", "Stories", "Cultural"],
         category: "api",
         link: "https://elaroui-stories-api.vercel.app",
+        github: "https://github.com/h-chayma/abdelaziz-elaroui-stories-api",
         date: "2024-11-04"
     },
     {
@@ -312,6 +319,7 @@ export const projects: Project[] = [
         tags: ["Web", "Stories", "Cultural"],
         category: "web",
         link: "https://elarouitales.netlify.app",
+        github: "https://github.com/h-chayma/elaroui-tales",
         date: "2024-11-02"
     },
     {
@@ -353,7 +361,7 @@ export const projects: Project[] = [
         tags: ["Angular", "GitHub API", "Metrics"],
         category: "web",
         link: "https://githubhealthchecker.netlify.app",
-        github: "https://github.com/h-chayma/abdelaziz-elaroui-stories-api",
+        github: "https://github.com/h-chayma/github-health-checker",
         date: "2024-10-20"
     },
     {
@@ -470,6 +478,7 @@ export const projects: Project[] = [
         tags: ["Angular", "Weather", "API"],
         category: "web",
         link: "https://ta9sna.netlify.app",
+        github: "https://github.com/h-chayma/ta9sna",
         date: "2023-11-04"
     },
     {
@@ -501,6 +510,7 @@ export const projects: Project[] = [
         tags: ["Angular", "Recipes", "API"],
         category: "web",
         link: "https://yummy-dishes.netlify.app",
+        github: "https://github.com/h-chayma/yummy",
         date: "2023-11-06"
     },
     {
