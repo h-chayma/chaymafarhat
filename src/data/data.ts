@@ -595,6 +595,29 @@ export const projects: Project[] = [
         category: "web",
         link: "https://creativaize.vercel.app",
         date: "2025-05-01"
+    },
+    {
+        id: 26,
+        title: "Track It",
+        description: "An application designed to track products in both test and production environments, streamlining business operations. The app delivers smooth, reliable performance and meets specific business needs.",
+        images: [
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062539/project-26_wrjlsd.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062493/pr300_hsyffc.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062493/pr301_ogwocn.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062478/pr302_oiyh67.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062483/pr304_gzjdpd.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062483/pr305_hj02qi.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062482/pr306_psudop.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062494/pr307_xftwek.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062490/pr308_uvcdzr.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062495/pr309_s7xnwq.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062489/pr310_zjs0ol.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062489/pr311_hmwyis.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062493/pr312_na7dzj.png"
+        ],
+        tags: ["React", "Node.js", "Inventory Management", "Business Tool"],
+        category: "web",
+        date: "2025-06-21"
     }
 ];
 
