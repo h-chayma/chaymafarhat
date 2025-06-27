@@ -1,23 +1,32 @@
 "use client";
-import { JSX, useRef } from "react";
+import { type JSX, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { TechBadge } from "@/components/tech-badge";
 import { Spotlight } from "@/components/ui/spotlight";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { SparklesCore } from "@/components/ui/sparkles";
 import { GlowingStarsBackgroundCard } from "@/components/ui/glowing-stars";
-import { FeaturedProjects, skills } from "@/data/data";
+import { FeaturedProjects, skills, Testimonials } from "@/data/data";
 
 export default function Home(): JSX.Element {
   const ref = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(ref, { once: true });
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+
+  const renderStars = (rating: number) => {
+    return Array.from({ length: 5 }, (_, index) => (
+      <Star
+        key={index}
+        className={`h-4 w-4 ${index < rating ? "fill-pink-500 text-pink-500" : "fill-gray-600 text-gray-600"}`}
+      />
+    ))
+  }
 
   return (
     <div className="flex flex-col">
@@ -71,7 +80,7 @@ export default function Home(): JSX.Element {
         <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2">
           <motion.div
             animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
+            transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2 }}
             className="flex flex-col items-center gap-2"
           >
             <div className="text-sm text-gray-400">Scroll Down</div>
@@ -126,9 +135,7 @@ export default function Home(): JSX.Element {
             className="flex flex-col gap-2 mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-bold">My Toolkit</h2>
-            <p className="text-gray-400 max-w-[600px]">
-              Technologies and frameworks I use to bring ideas to life.
-            </p>
+            <p className="text-gray-400 max-w-[600px]">Technologies and frameworks I use to bring ideas to life.</p>
           </motion.div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {skills.map((skill, index) => (
@@ -177,13 +184,18 @@ export default function Home(): JSX.Element {
               <h2 className="text-3xl md:text-4xl font-bold">About Me</h2>
               <div className="space-y-4 text-gray-300">
                 <p>
-                  I am a full-stack developer passionate about creating impactful web and mobile applications. I recently completed my degree in Applied Information Technology, and I'm excited to dive into projects that push my skills forward.
+                  I am a full-stack developer passionate about creating impactful web and mobile applications. I
+                  recently completed my degree in Applied Information Technology, and I'm excited to dive into projects
+                  that push my skills forward.
                 </p>
                 <p>
-                  My journey in tech started with a fascination for creating things that live on the internet. Fast forward to today, and I've had the privilege of working with agencies, startups, and established companies.
+                  My journey in tech started with a fascination for creating things that live on the internet. Fast
+                  forward to today, and I've had the privilege of working with agencies, startups, and established
+                  companies.
                 </p>
                 <p>
-                  When I'm not coding, you'll find me exploring new technologies, blogging about my experiences, or enhancing my skills through courses like my recent certification in digital marketing.
+                  When I'm not coding, you'll find me exploring new technologies, blogging about my experiences, or
+                  enhancing my skills through courses like my recent certification in digital marketing.
                 </p>
               </div>
               <div className="flex gap-4 mt-4">
@@ -193,7 +205,7 @@ export default function Home(): JSX.Element {
                 <Button
                   asChild
                   variant="outline"
-                  className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full"
+                  className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full bg-transparent"
                 >
                   <Link href="/contact">Get In Touch</Link>
                 </Button>
@@ -213,18 +225,75 @@ export default function Home(): JSX.Element {
             className="flex flex-col gap-2 mb-16 text-center"
           >
             <h2 className="text-3xl md:text-4xl font-bold">Client Feedback</h2>
-            <p className="text-gray-400 max-w-[600px] mx-auto">
-              Testimonials from my professional collaborations
-            </p>
+            <p className="text-gray-400 max-w-[600px] mx-auto">What my clients say about working with me</p>
           </motion.div>
-          <div className="flex justify-center">
-            <div className="max-w-2xl text-center p-8 rounded-xl border border-dashed border-pink-500/30">
-              <h3 className="text-xl font-medium mb-2">Testimonials Coming Soon</h3>
-              <p className="text-gray-400">
-                I'm currently collecting feedback from recent collaborations.
-                Check back soon or <Link href="/contact" className="text-pink-400 hover:underline">contact me</Link> to be one of my first featured testimonials!
-              </p>
-            </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {Testimonials.map((testimonial, index) => (
+              <motion.div
+                key={testimonial.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+              >
+                <GlowingStarsBackgroundCard>
+                  <div className="flex flex-col gap-4 p-6">
+                    <div className="flex gap-1">{renderStars(testimonial.rating)}</div>
+                    <blockquote className="text-gray-300 leading-relaxed">"{testimonial.testimonial}"</blockquote>
+                    <div className="bg-pink-500/10 rounded-lg p-3 border border-pink-500/20">
+                      <p className="text-pink-300 text-xs font-medium mb-1">Project:</p>
+                      <p className="text-gray-300 text-sm">{testimonial.project}</p>
+                    </div>
+                    <div className="flex items-center gap-3 pt-3 border-t border-gray-700">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 flex items-center justify-center text-white font-bold">
+                        {testimonial.name.charAt(0)}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-white text-sm">{testimonial.name}</p>
+                        <p className="text-xs text-gray-400">Client</p>
+                      </div>
+                    </div>
+                  </div>
+                </GlowingStarsBackgroundCard>
+              </motion.div>
+            ))}
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <GlowingStarsBackgroundCard>
+                <div className="flex flex-col gap-6 p-6 text-center h-full justify-center">
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 flex items-center justify-center text-white text-2xl font-bold mx-auto">
+                    ?
+                  </div>
+
+                  <div className="space-y-3">
+                    <h3 className="text-xl font-bold text-white">Your Project Could Be Next!</h3>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      Ready to join these satisfied clients? Let's create something amazing together and make your
+                      project the next success story.
+                    </p>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-pink-500/20 to-purple-500/20 rounded-lg p-4 border border-pink-500/30">
+                    <p className="text-pink-300 text-sm font-medium mb-2">What You'll Get:</p>
+                    <ul className="text-gray-300 text-xs space-y-1 text-left">
+                      <li>• Professional development</li>
+                      <li>• Responsive communication</li>
+                      <li>• Quality results on time</li>
+                    </ul>
+                  </div>
+
+                  <Button asChild className="bg-pink-500 hover:bg-pink-600 text-white rounded-full w-full">
+                    <Link href="/contact">Start Your Project</Link>
+                  </Button>
+                </div>
+              </GlowingStarsBackgroundCard>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -253,7 +322,7 @@ export default function Home(): JSX.Element {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full px-8"
+                  className="border-pink-500/20 text-white hover:bg-pink-500/10 rounded-full px-8 bg-transparent"
                 >
                   <Link href="/work">View My Work</Link>
                 </Button>
