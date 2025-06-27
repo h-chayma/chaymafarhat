@@ -97,23 +97,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
             </div>
 
             <div className="p-6 bg-[#0a0a0a]">
-                <div className="flex justify-between items-start mb-4">
-                    <h2 className="text-2xl font-bold">{project.title}</h2>
-                    {!isMobile && (
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            className="text-gray-400 hover:text-white -mt-2 -mr-2"
-                            onClick={onClose}
-                        >
-                            <X className="h-5 w-5" />
-                            <span className="sr-only">Close</span>
-                        </Button>
-                    )}
-                </div>
-
                 <p className="text-gray-300 mb-6">{project.description}</p>
-
                 <div className="flex flex-wrap gap-2 mb-6">
                     {project.tags.map((tag) => (
                         <Badge key={tag}>
