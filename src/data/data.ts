@@ -615,8 +615,8 @@ export const projects: Project[] = [
             "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062489/pr311_hmwyis.png",
             "https://res.cloudinary.com/chayma-farhat/image/upload/v1751062493/pr312_na7dzj.png"
         ],
-        tags: ["React", "Node.js", "Inventory Management", "Business Tool"],
-        category: "web",
+        tags: ["Flutter", "Firebase", "Cloudinary", "Inventory Management", "Business Tool"],
+        category: "mobile",
         date: "2025-06-21"
     }
 ];
