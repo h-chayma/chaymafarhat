@@ -109,7 +109,7 @@ export default function AboutPage(): JSX.Element {
                       </div>
                     </div>
                     <div className="md:col-span-4">
-                      <Card className="bg-muted-foreground/10 border border-foreground/10">
+                      <Card className="bg-muted-foreground/10 border-border">
                         <CardContent>
                           <h3 className="font-bold mb-2">{exp.company}</h3>
                           <p className="text-muted">{exp.description}</p>
@@ -134,7 +134,7 @@ export default function AboutPage(): JSX.Element {
               Education & Certifications
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <Card className="bg-muted-foreground/10 border border-white/10">
+              <Card className="bg-muted-foreground/10">
                 <CardHeader>
                   <CardTitle>
                     Bachelor of Science in Applied Information Technology
@@ -149,7 +149,7 @@ export default function AboutPage(): JSX.Element {
                 </CardContent>
               </Card>
 
-              <Card className="bg-muted-foreground/10 border border-white/10">
+              <Card className="bg-muted-foreground/10">
                 <CardHeader>
                   <CardTitle>Digital Marketing Course</CardTitle>
                   <CardDescription>

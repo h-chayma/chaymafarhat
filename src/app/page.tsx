@@ -242,7 +242,7 @@ export default function Home() {
                       "{testimonial.testimonial}"
                     </blockquote>
 
-                    <div className="bg-primary/10 rounded-lg p-3 border border-primary/20">
+                    <div className="bg-primary/10 rounded-lg p-3">
                       <p className="text-accent text-xs font-medium mb-1">Project:</p>
                       <p className="text-muted text-sm">{testimonial.project}</p>
                     </div>
@@ -279,7 +279,7 @@ export default function Home() {
                     </p>
                   </div>
 
-                  <Card className="mb-4 bg-gradient-to-r from-primary/20 to-secondary/20 border-primary/20">
+                  <Card className="mb-4 bg-gradient-to-r from-primary/20 to-secondary/20">
                     <CardContent>
                       <p className="text-accent text-sm font-medium mb-2">What You'll Get:</p>
                       <ul className="text-muted text-sm space-y-1 text-left">

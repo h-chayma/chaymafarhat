@@ -19,7 +19,7 @@ export function WorkProjectCard({ project, index }: { project: Project; index: n
                 transition={{ duration: 0.5, delay: index * 0.1 }}
             >
                 <Card
-                    className="p-0 gap-0 group relative bg-muted-foreground/10 border border-foreground/10 overflow-hidden h-full flex flex-col cursor-pointer"
+                    className="p-0 gap-0 group relative bg-muted-foreground/10 overflow-hidden h-full flex flex-col cursor-pointer"
                     onClick={() => setIsDialogOpen(true)}
                 >
                     <div className="relative h-48 overflow-hidden">
