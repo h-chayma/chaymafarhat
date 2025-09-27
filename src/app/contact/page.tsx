@@ -13,6 +13,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { Label } from "@/components/ui/label";
+import { validateForm } from "@/lib/utils";
 
 export default function ContactPage(): JSX.Element {
   const [formState, setFormState] = useState<FormState>({
@@ -23,23 +24,37 @@ export default function ContactPage(): JSX.Element {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedbackMessage, setFeedbackMessage] = useState("");
+  const [errors, setErrors] = useState<string[]>([]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ): void => {
+    const { name, value } = e.target;
     setFormState({
       ...formState,
-      [e.target.name]: e.target.value,
+      [name]: value,
     });
+
+    if (errors.length > 0) {
+      setErrors([]);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
+
+    const validationErrors = validateForm(formState);
+    if (validationErrors.length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
     setIsSubmitting(true);
     setFeedbackMessage("");
+    setErrors([]);
 
     try {
-      const response = await fetch("https://usebasin.com/f/d30d28826c34", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -47,14 +62,16 @@ export default function ContactPage(): JSX.Element {
         body: JSON.stringify(formState),
       });
 
+      const result = await response.json();
+
       if (response.ok) {
-        setFeedbackMessage("Message sent successfully!");
+        setFeedbackMessage("Message sent successfully! I'll get back to you soon.");
         setFormState({ name: "", email: "", subject: "", message: "" });
       } else {
-        throw new Error("Failed to send message.");
+        throw new Error(result.error || "Failed to send message.");
       }
     } catch (error) {
-      setFeedbackMessage("Oops! Failed to send. Please try again");
+      setFeedbackMessage("Oops! Something went wrong. Please try again or email me directly at contact@chaymafarhat.com");
     } finally {
       setIsSubmitting(false);
     }
@@ -90,19 +107,32 @@ export default function ContactPage(): JSX.Element {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <form onSubmit={handleSubmit} className="space-y-6">
+                {errors.length > 0 && (
+                  <Card className="p-4 bg-destructive/20">
+                    <ul className="text-sm text-destructive-foreground space-y-1">
+                      {errors.map((error, index) => (
+                        <li key={index}>• {error}</li>
+                      ))}
+                    </ul>
+                  </Card>
+                )}
+
                 <div className="space-y-3">
-                  <Label>Name</Label>
+                  <Label htmlFor="name">Name *</Label>
                   <Input
+                    id="name"
                     name="name"
                     placeholder="Your name"
                     value={formState.name}
                     onChange={handleChange}
                     required
+                    minLength={2}
                   />
                 </div>
                 <div className="space-y-3">
-                  <Label>Email</Label>
+                  <Label htmlFor="email">Email *</Label>
                   <Input
+                    id="email"
                     name="email"
                     type="email"
                     placeholder="Your email address"
@@ -112,31 +142,38 @@ export default function ContactPage(): JSX.Element {
                   />
                 </div>
                 <div className="space-y-3">
-                  <Label>Subject</Label>
+                  <Label htmlFor="subject">Subject *</Label>
                   <Input
+                    id="subject"
                     name="subject"
                     placeholder="What's this about?"
                     value={formState.subject}
                     onChange={handleChange}
                     required
+                    minLength={5}
                   />
                 </div>
                 <div className="space-y-3">
-                  <Label>Message</Label>
+                  <Label htmlFor="message">Message *</Label>
                   <Textarea
+                    id="message"
                     name="message"
                     placeholder="Your message"
                     rows={5}
                     value={formState.message}
                     onChange={handleChange}
                     required
+                    minLength={10}
                     className="min-h-[100px] resize-none"
                   />
                 </div>
                 {feedbackMessage && (
-                  <div className="text-center text-sm text-primary font-medium mb-4">
+                  <Card className={`text-center text-sm p-3 rounded-md ${feedbackMessage.includes("successfully")
+                    ? "bg-green-400/20 text-green-300"
+                    : "bg-destructive/20 text-destructive-foreground"
+                    }`}>
                     {feedbackMessage}
-                  </div>
+                  </Card>
                 )}
                 <Button
                   type="submit"
@@ -162,8 +199,8 @@ export default function ContactPage(): JSX.Element {
                 <CardContent className="space-y-4">
                   <ContactItem
                     icon={<Mail className="h-5 w-5" />}
-                    label="Email"
-                    value="chaymafarhat16@gmail.com"
+                    label="Professional Email"
+                    value="contact@chaymafarhat.com"
                   />
                   <ContactItem
                     icon={<Phone className="h-5 w-5" />}
