@@ -1,29 +1,29 @@
-import { JSX } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
 
-type SocialLinkProps = {
-    href: string;
-    icon: React.ReactNode;
-    label: string;
-    disabled?: boolean;
-};
-
-export const SocialLink = ({ href, icon, label, disabled = false }: SocialLinkProps): JSX.Element => (
-    <a
-        href={disabled ? undefined : href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`flex flex-col items-center gap-2 p-4 rounded-lg transition-colors ${disabled
-                ? "bg-gray-700 cursor-not-allowed opacity-50"
-                : "bg-[#0a0a0a] hover:bg-primary/10"
-            }`}
-        onClick={(e) => {
-            if (disabled) {
-                e.preventDefault();
-            }
-        }}
-        aria-disabled={disabled} 
-    >
-        {icon}
-        <span className="text-sm">{label}</span>
-    </a>
+export const SocialLink = ({ href, icon, label, disabled = false }: SocialLinkProps) => (
+    <Card className={cn(
+        "transition-colors",
+        disabled
+            ? "opacity-50 cursor-not-allowed bg-muted-foreground/40"
+            : "hover:bg-primary/10 bg-card cursor-pointer"
+    )}>
+        <CardContent>
+            <Link
+                href={disabled ? "#" : href}
+                target={disabled ? "_self" : "_blank"}
+                rel="noopener noreferrer"
+                className={cn(
+                    "flex flex-col items-center gap-2",
+                    disabled && "cursor-not-allowed pointer-events-none"
+                )}
+                onClick={(e) => disabled && e.preventDefault()}
+                aria-disabled={disabled}
+            >
+                {icon}
+                <span className="text-sm">{label}</span>
+            </Link>
+        </CardContent>
+    </Card>
 );

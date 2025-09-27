@@ -31,7 +31,9 @@ export function Header() {
     <header
       className={cn(
         "fixed top-0 z-50 w-full transition-all duration-300",
-        scrolled ? "backdrop-blur-xl bg-black/30 py-4" : "py-6",
+        scrolled
+          ? "backdrop-blur-xl bg-background/50 py-4"
+          : "py-6"
       )}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
@@ -55,7 +57,7 @@ export function Header() {
               href={route.path}
               className={cn(
                 "text-sm uppercase tracking-wider transition-colors hover:text-accent relative",
-                pathname === route.path ? "text-accent" : "text-white",
+                pathname === route.path ? "text-accent" : "text-foreground",
               )}
             >
               {pathname === route.path && (
@@ -76,10 +78,9 @@ export function Header() {
             rel="noopener noreferrer"
           >
             <motion.div
-              whileHover={{ y: -3, color: "#f472b6" }}
-              className="text-white hover:text-accent transition-colors"
+              whileHover={{ y: -3 }}
             >
-              <Github className="h-5 w-5" />
+              <Github className="h-5 w-5 hover:text-accent transition-colors" />
               <span className="sr-only">GitHub</span>
             </motion.div>
           </Link>
@@ -89,10 +90,9 @@ export function Header() {
             rel="noopener noreferrer"
           >
             <motion.div
-              whileHover={{ y: -3, color: "#f472b6" }}
-              className="text-white hover:text-accent transition-colors"
+              whileHover={{ y: -3 }}
             >
-              <Linkedin className="h-5 w-5" />
+              <Linkedin className="h-5 w-5 hover:text-accent transition-colors" />
               <span className="sr-only">LinkedIn</span>
             </motion.div>
           </Link>
@@ -100,7 +100,7 @@ export function Header() {
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden relative z-50 text-white hover:text-accent transition-colors"
+          className="md:hidden relative z-50 text-foreground"
           aria-label={isOpen ? "Close menu" : "Open menu"}
         >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -113,7 +113,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-black flex flex-col items-center justify-center z-40"
+              className="fixed inset-0 bg-background flex flex-col items-center justify-center z-40"
             >
               <div className="flex flex-col items-center gap-8">
                 {routes.map((route, index) => (
@@ -128,7 +128,7 @@ export function Header() {
                       onClick={() => setIsOpen(false)}
                       className={cn(
                         "text-2xl font-bold transition-colors hover:text-accent",
-                        pathname === route.path ? "text-accent" : "text-white",
+                        pathname === route.path ? "text-accent" : "text-foreground",
                       )}
                     >
                       {route.name}

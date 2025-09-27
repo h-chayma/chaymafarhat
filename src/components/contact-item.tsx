@@ -1,19 +1,11 @@
-import { JSX } from "react";
-
-type ContactItemProps = {
-    icon: React.ReactNode;
-    label: string;
-    value: string;
-};
-
-export const ContactItem = ({ icon, label, value }: ContactItemProps): JSX.Element => (
+export const ContactItem = ({ icon, label, value }: ContactItemProps) => (
     <div className="flex items-center gap-4">
         <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-accent">
             {icon}
         </div>
         <div>
             <h3 className="font-medium">{label}</h3>
-            <p className="text-sm text-gray-400">{value}</p>
+            <p className="text-muted-foreground text-sm">{value}</p>
         </div>
     </div>
 );

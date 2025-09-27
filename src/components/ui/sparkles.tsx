@@ -22,7 +22,7 @@ export const SparklesCore = ({
   minSize = 0.4,
   maxSize = 1,
   speed = 1,
-  particleColor = "#FFF",
+  particleColor = "#f472b6",
   particleDensity = 100,
 }: SparklesProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -86,7 +86,6 @@ export const SparklesCore = ({
           this.y = canvasSize.current.h
         }
 
-        // Interaction with mouse
         const dx = mouse.current.x - this.x
         const dy = mouse.current.y - this.y
         const distance = Math.sqrt(dx * dx + dy * dy)
@@ -109,7 +108,7 @@ export const SparklesCore = ({
       }
     }
 
-    const particleCount = Math.min(particleDensity, 500) // Cap at 500 for performance
+    const particleCount = Math.min(particleDensity, 500)
     for (let i = 0; i < particleCount; i++) {
       particles.push(new Particle())
     }

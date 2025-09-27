@@ -23,7 +23,7 @@ export function TextGenerateEffect({ words, className = "" }: { words: string; c
 
   return (
     <div className={className}>
-      <p>
+      <p className="text-muted-foreground">
         {renderedText}
         {!isComplete && (
           <motion.span

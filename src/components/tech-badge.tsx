@@ -12,9 +12,9 @@ export function TechBadge({ name, category }: TechBadgeProps) {
   const getCategoryColor = (category: string) => {
     switch (category) {
       case "frontend":
-        return "from-primary/20 to-primary/5 border-primary/20 text-pink-400";
+        return "from-primary/20 to-primary/5 border-primary/20 text-accent";
       case "backend":
-        return "from-purple-500/20 to-purple-500/5 border-purple-500/20 text-purple-400";
+        return "from-secondary/20 to-secondary/5 border-secondary/20 text-secondary-foreground";
       case "programming":
         return "from-blue-500/20 to-blue-500/5 border-blue-500/20 text-blue-400";
       case "data":
@@ -38,7 +38,7 @@ export function TechBadge({ name, category }: TechBadgeProps) {
     >
       <div className="relative z-10">
         <p className="font-medium">{name}</p>
-        <p className="text-xs opacity-60 capitalize">{category}</p>
+        <p className="text-xs opacity-80 capitalize">{category}</p>
       </div>
     </motion.div>
   );

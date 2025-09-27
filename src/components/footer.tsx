@@ -3,7 +3,7 @@ import { Github, Linkedin } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="py-12 border-t border-white/10">
+    <footer className="py-12 border-t border-card-foreground/10">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex flex-col items-center md:items-start gap-2">
@@ -12,7 +12,7 @@ export function Footer() {
               <span>F</span>
               <span className="ml-2 h-2 w-2 rounded-full bg-accent" />
             </Link>
-            <p className="text-sm text-gray-400 text-center md:text-left">
+            <p className="text-sm text-muted-foreground text-center md:text-left">
               © {new Date().getFullYear()} Chayma Farhat. All rights reserved.
             </p>
           </div>

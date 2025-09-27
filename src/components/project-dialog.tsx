@@ -39,7 +39,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
 
     const dialogContent = (
         <>
-            <div className="relative overflow-hidden rounded-t-lg aspect-video bg-black">
+            <div className="relative overflow-hidden rounded-t-lg aspect-video">
                 <AnimatePresence initial={false} custom={currentImageIndex}>
                     <motion.div
                         key={currentImageIndex}
@@ -67,28 +67,28 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                     <Button
                         variant="ghost"
                         size="icon"
-                        className="rounded-full bg-black/30 text-white hover:bg-black/50"
+                        className="rounded-full bg-background/30 text-foreground"
                         onClick={prevImage}
                     >
-                        <ChevronLeft className="h-6 w-6" />
+                        <ChevronLeft />
                         <span className="sr-only">Previous</span>
                     </Button>
                     <Button
                         variant="ghost"
                         size="icon"
-                        className="rounded-full bg-black/30 text-white hover:bg-black/50"
+                        className="rounded-full bg-background/30 text-foreground"
                         onClick={nextImage}
                     >
-                        <ChevronRight className="h-6 w-6" />
+                        <ChevronRight />
                         <span className="sr-only">Next</span>
                     </Button>
                 </div>
 
-                <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5">
+                <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1">
                     {projectImages.map((_, index) => (
                         <button
                             key={index}
-                            className={`h-1.5 rounded-full transition-all ${index === currentImageIndex ? "w-6 bg-primary" : "w-1.5 bg-white/50"}`}
+                            className={`h-1.5 rounded-full cursor-pointer transition-all ${index === currentImageIndex ? "w-6 bg-primary" : "w-1.5 bg-muted-foreground/50"}`}
                             onClick={() => setCurrentImageIndex(index)}
                             aria-label={`Go to image ${index + 1}`}
                         />
@@ -96,23 +96,10 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                 </div>
             </div>
 
-            <div className="p-6 bg-[#0a0a0a]">
-                <div className="flex justify-between items-start mb-4">
-                    <h2 className="text-2xl font-bold">{project.title}</h2>
-                    {!isMobile && (
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            className="text-gray-400 hover:text-white -mt-2 -mr-2"
-                            onClick={onClose}
-                        >
-                            <X className="h-5 w-5" />
-                            <span className="sr-only">Close</span>
-                        </Button>
-                    )}
-                </div>
-                <p className="text-gray-300 mb-6">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-6">
+            <div className="p-6 bg-card space-y-6">
+                <h2 className="text-2xl font-bold">{project.title}</h2>
+                <p className="text-muted">{project.description}</p>
+                <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                         <Badge key={tag}>
                             {tag}
@@ -124,18 +111,15 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                     {project.link && (
                         <Button asChild>
                             <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                                <ExternalLink />
+                                <ExternalLink className="mr-2" />
                                 Visit Project
                             </Link>
                         </Button>
                     )}
                     {project.github && (
-                        <Button
-                            asChild
-                            variant="outline"
-                        >
+                        <Button variant="outline" asChild>
                             <Link href={project.github} target="_blank" rel="noopener noreferrer">
-                                <Github />
+                                <Github className="mr-2" />
                                 View Code
                             </Link>
                         </Button>
@@ -147,7 +131,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
 
     return isMobile ? (
         <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
-            <SheetContent side="bottom" className="p-0 bg-[#0a0a0a] border-t border-white/10 max-h-[90vh] overflow-auto">
+            <SheetContent side="bottom" className="p-0 max-h-[90vh] overflow-auto">
                 <SheetHeader className="sr-only">
                     <SheetTitle>{project.title}</SheetTitle>
                 </SheetHeader>
@@ -156,7 +140,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
         </Sheet>
     ) : (
         <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-            <DialogContent className="p-0 bg-[#0a0a0a] border border-white/10 max-w-3xl overflow-hidden">
+            <DialogContent className="p-0 max-w-3xl overflow-hidden">
                 <DialogHeader className="sr-only">
                     <DialogTitle>{project.title}</DialogTitle>
                 </DialogHeader>
