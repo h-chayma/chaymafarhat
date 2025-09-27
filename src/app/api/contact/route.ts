@@ -6,7 +6,7 @@ const createTransporter = () => {
     return nodemailer.createTransport({
         host: 'smtp.ionos.fr',
         port: 465,
-        secure: true,
+        secure: false,
         auth: {
             user: process.env.IONOS_EMAIL,
             pass: process.env.IONOS_EMAIL_PASSWORD,
@@ -136,7 +136,7 @@ export async function POST(request: NextRequest) {
                 }
                 
                 .email-content {
-                    padding: 40px 30px;
+                    padding: 30px;
                 }
                 
                 .sender-info {
