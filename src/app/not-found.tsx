@@ -17,7 +17,7 @@ export default function NotFound() {
                 />
             </div>
 
-            <div className="relative z-10 flex flex-col items-center justify-center text-center">
+            <div className="container relative z-10 px-4 md:px-6 flex flex-col items-center text-center">
                 <h1 className="text-9xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-b from-accent to-primary">
                     404
                 </h1>
