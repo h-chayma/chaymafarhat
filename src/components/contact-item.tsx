@@ -3,7 +3,7 @@ export const ContactItem = ({ icon, label, value }: ContactItemProps) => (
         <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-accent">
             {icon}
         </div>
-        <div>
+        <div className="space-y-1">
             <h3 className="font-medium">{label}</h3>
             <p className="text-muted-foreground text-sm">{value}</p>
         </div>

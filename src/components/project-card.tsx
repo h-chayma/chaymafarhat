@@ -53,17 +53,15 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           </div>
 
           <div className={`order-1 ${index % 2 === 1 ? "md:order-2" : "md:order-1"}`}>
-            <div className="flex flex-col gap-4">
+            <div className="space-y-4">
               <h3 className="text-2xl font-bold">{project.title}</h3>
               <p className="text-muted">{project.description}</p>
-              <div className="flex flex-wrap gap-2 mt-2">
+              <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
-                  <Badge key={tag}>
-                    {tag}
-                  </Badge>
+                  <Badge key={tag}>{tag}</Badge>
                 ))}
               </div>
-              <div className="flex gap-4 mt-4">
+              <div className="flex gap-4">
                 <Button size="sm" onClick={() => setIsDialogOpen(true)}>
                   View Details
                 </Button>

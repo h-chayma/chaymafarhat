@@ -19,7 +19,7 @@ export function WorkProjectCard({ project, index }: { project: Project; index: n
                 transition={{ duration: 0.5, delay: index * 0.1 }}
             >
                 <Card
-                    className="p-0 gap-0 group relative bg-muted-foreground/10 overflow-hidden h-full flex flex-col cursor-pointer"
+                    className="p-0 gap-0 bg-muted-foreground/10 overflow-hidden h-full flex flex-col cursor-pointer"
                     onClick={() => setIsDialogOpen(true)}
                 >
                     <div className="relative h-48 overflow-hidden">
@@ -39,16 +39,14 @@ export function WorkProjectCard({ project, index }: { project: Project; index: n
                         </div>
                     </div>
 
-                    <CardContent className="p-6 flex flex-col flex-grow">
+                    <CardContent className="p-6 flex flex-col flex-grow space-y-4">
                         <CardHeader className="p-0">
                             <CardTitle className="text-xl">{project.title}</CardTitle>
                         </CardHeader>
-                        <p className="text-muted-foreground mb-4 flex-grow">{project.description}</p>
+                        <p className="text-muted-foreground flex-grow">{project.description}</p>
                         <div className="flex flex-wrap gap-2">
                             {project.tags.map((tag) => (
-                                <Badge key={tag}>
-                                    {tag}
-                                </Badge>
+                                <Badge key={tag}>{tag}</Badge>
                             ))}
                         </div>
                     </CardContent>
