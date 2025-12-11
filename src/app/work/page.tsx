@@ -4,9 +4,9 @@ import { type JSX, useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
-import { projects } from "@/data/data";
 import { WorkProjectCard } from "@/components/work-project-card";
 import { Badge } from "@/components/ui/badge";
+import { projects } from "@/data/projects";
 
 export default function WorkPage(): JSX.Element {
   const [filter, setFilter] = useState<"all" | "web" | "mobile" | "api">("all");

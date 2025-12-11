@@ -1,8 +1,8 @@
 "use client";
-import { useRef } from "react";
+
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,15 +10,12 @@ import { ArrowRight, Star } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { TechBadge } from "@/components/tech-badge";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
-import { FeaturedProjects, skills, Testimonials } from "@/data/data";
 import { SparklesCore } from "@/components/ui/sparkles";
+import { testimonials } from "@/data/testimonials";
+import { skills } from "@/data/skills";
+import { featuredProjects } from "@/data/projects";
 
 export default function Home() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const isInView = useInView(ref, { once: true });
-  const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, index) => (
       <Star
@@ -104,7 +101,7 @@ export default function Home() {
           </div>
 
           <div className="grid gap-12">
-            {FeaturedProjects.map((project, index) => (
+            {featuredProjects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </div>
@@ -226,7 +223,7 @@ export default function Home() {
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Testimonials.map((testimonial, index) => (
+            {testimonials.map((testimonial, index) => (
               <motion.div
                 key={testimonial.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -239,7 +236,7 @@ export default function Home() {
                     <div className="flex gap-1">{renderStars(testimonial.rating)}</div>
 
                     <blockquote className="text-muted leading-relaxed">
-                      "{testimonial.testimonial}"
+                      "{testimonial.content}"
                     </blockquote>
 
                     <div className="bg-primary/10 rounded-lg p-3">

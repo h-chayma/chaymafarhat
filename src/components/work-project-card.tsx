@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProjectDialog } from "@/components/project-dialog";
+import { Project } from "@/types/project";
 
 export function WorkProjectCard({ project, index }: { project: Project; index: number }) {
     const [isDialogOpen, setIsDialogOpen] = useState(false);

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowUpRight, Github } from "lucide-react";
 import { ProjectDialog } from "@/components/project-dialog";
+import { Project } from "@/types/project";
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef(null);

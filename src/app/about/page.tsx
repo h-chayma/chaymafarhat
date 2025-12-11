@@ -8,8 +8,8 @@ import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { JSX } from "react";
-import { experiences } from "@/data/data";
 import { Badge } from "@/components/ui/badge";
+import { experiences } from "@/data/experiences";
 
 export default function AboutPage(): JSX.Element {
   return (

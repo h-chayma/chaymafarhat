@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { Label } from "@/components/ui/label";
 import { validateForm } from "@/lib/utils";
+import { FormState } from "@/types/form-state";
 
 export default function ContactPage(): JSX.Element {
   const [formState, setFormState] = useState<FormState>({

@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { SocialLinkProps } from "@/types/social-link";
 import Link from "next/link";
 
 export const SocialLink = ({ href, icon, label, disabled = false }: SocialLinkProps) => (

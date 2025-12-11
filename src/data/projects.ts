@@ -1,4 +1,4 @@
-export const FeaturedProjects: Project[] = [
+export const featuredProjects: Project[] = [
     {
         id: 1,
         title: "CreativAize",
@@ -47,82 +47,6 @@ export const FeaturedProjects: Project[] = [
         category: "mobile",
         date: "2024-06-10"
     }
-];
-
-export const skills: Skill[] = [
-    // Frontend
-    { name: "HTML", category: "frontend" },
-    { name: "CSS3", category: "frontend" },
-    { name: "Bootstrap", category: "frontend" },
-    { name: "Angular", category: "frontend" },
-    { name: "Next.js", category: "frontend" },
-    { name: "Flutter", category: "frontend" },
-    { name: "React", category: "frontend" },
-    { name: "Tailwind CSS", category: "frontend" },
-
-    // Backend
-    { name: "Node.js", category: "backend" },
-    { name: "ASP.NET Core", category: "backend" },
-    { name: "Symfony", category: "backend" },
-    { name: "Spring Boot", category: "backend" },
-    { name: "REST API", category: "backend" },
-    { name: "SOAP API", category: "backend" },
-
-    // Programming Languages
-    { name: "C", category: "programming" },
-    { name: "C#", category: "programming" },
-    { name: "Java", category: "programming" },
-    { name: "Python", category: "programming" },
-    { name: "TypeScript", category: "programming" },
-    { name: "JavaScript", category: "programming" },
-    { name: "Dart", category: "programming" },
-    { name: "PHP", category: "programming" },
-
-    // Data & Databases
-    { name: "SQL", category: "data" },
-    { name: "PL/SQL", category: "data" },
-    { name: "MongoDB", category: "data" },
-    { name: "Redis", category: "data" },
-    { name: "Firebase", category: "data" },
-    { name: "Hadoop", category: "data" },
-
-    // Development Tools
-    { name: "Visual Studio", category: "tools" },
-    { name: "Visual Studio Code", category: "tools" },
-    { name: "Eclipse", category: "tools" },
-    { name: "Android Studio", category: "tools" },
-    { name: "IntelliJ IDEA", category: "tools" },
-    { name: "Google Colab", category: "tools" },
-    { name: "Power BI", category: "tools" },
-
-    // Deployment & Version Control
-    { name: "GitHub", category: "deployment" },
-    { name: "Vercel", category: "deployment" },
-    { name: "Netlify", category: "deployment" },
-    { name: "Cloudinary", category: "deployment" },
-];
-
-export const experiences: Experience[] = [
-    {
-        company: "Simesoft Technologies",
-        role: "End of Studies Internship",
-        period: "Feb 2024 - May 2024",
-        description:
-            "Developed and implemented a mobile application for managing a vehicle fleet using Flutter for the frontend and ASP.NET Web API for the backend.",
-    },
-    {
-        company: "Dräximaler Group",
-        role: "Advanced Training Internship",
-        period: "Jan 2023 - Feb 2023",
-        description: "Developed and implemented a visitor management application using PowerApps.",
-    },
-    {
-        company: "Tunisia Telecom",
-        role: "Initiation Internship",
-        period: "Jan 2022 - Feb 2022",
-        description:
-            "Conducted in-depth observation of Tunisia Telecom operations to gain a better understanding of telecommunications.",
-    },
 ];
 
 export const projects: Project[] = [
@@ -619,21 +543,4 @@ export const projects: Project[] = [
         category: "mobile",
         date: "2025-06-21"
     }
-];
-
-export const Testimonials = [
-    {
-        id: 1,
-        name: "Nermine Haj Ahmed",
-        project: "COBEE : I like the final result it's cool and children will love working on it , just the way we planned ",
-        rating: 4,
-        testimonial: "Creative hard working person"
-    },
-    {
-        id: 2,
-        name: "Elkamel Rami",
-        project: "App called track it which track all my products in test and in prod  that will make my business way easier ",
-        rating: 5,
-        testimonial: "The app perfectly does the job — smooth, reliable, and exactly what I needed. Chayma is super easy to work with: responsive, understanding, and professional. Highly recommended!"
-    },
 ];
