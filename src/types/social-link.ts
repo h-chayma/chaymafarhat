@@ -1,6 +1,6 @@
 export interface SocialLinkProps {
     href: string;
-    icon: React.ReactNode;
+    icon: React.ComponentType<any>;
     label: string;
     disabled?: boolean;
 }

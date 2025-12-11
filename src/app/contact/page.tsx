@@ -1,12 +1,10 @@
 "use client";
 
-import type React from "react";
-import { JSX, useState } from "react";
+import { useState, ChangeEvent, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MessageSquare, Github, Linkedin, Instagram, Send } from "lucide-react";
 import { SocialLink } from "@/components/social-link";
 import { ContactItem } from "@/components/contact-item";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -15,33 +13,33 @@ import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { Label } from "@/components/ui/label";
 import { validateForm } from "@/lib/utils";
 import { FormState } from "@/types/form-state";
+import { FORM_INITIAL_STATE } from "@/constants/form-initial-state";
+import { formFields } from "@/constants/form-fields";
+import { Send } from "lucide-react";
+import { contactItems } from "@/constants/contact-items";
+import { socialLinks } from "@/constants/social-links";
 
-export default function ContactPage(): JSX.Element {
-  const [formState, setFormState] = useState<FormState>({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+export default function ContactPage() {
+  const [formState, setFormState] = useState<FormState>(FORM_INITIAL_STATE);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedbackMessage, setFeedbackMessage] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ): void => {
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
-    setFormState({
-      ...formState,
+    setFormState(prev => ({
+      ...prev,
       [name]: value,
-    });
+    }));
 
     if (errors.length > 0) {
       setErrors([]);
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent): Promise<void> => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     const validationErrors = validateForm(formState);
@@ -67,16 +65,21 @@ export default function ContactPage(): JSX.Element {
 
       if (response.ok) {
         setFeedbackMessage("Message sent successfully! I'll get back to you soon.");
-        setFormState({ name: "", email: "", subject: "", message: "" });
+        setFormState(FORM_INITIAL_STATE);
       } else {
         throw new Error(result.error || "Failed to send message.");
       }
     } catch (error) {
-      setFeedbackMessage("Oops! Something went wrong. Please try again or email me directly at contact@chaymafarhat.com");
+      setFeedbackMessage(
+        "Oops! Something went wrong. Please try again or email me directly at contact@chaymafarhat.com"
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
+
+
+
 
   return (
     <div className="min-h-screen pt-24 pb-16 relative">
@@ -118,56 +121,36 @@ export default function ContactPage(): JSX.Element {
                   </Card>
                 )}
 
-                <div className="space-y-3">
-                  <Label htmlFor="name">Name *</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    placeholder="Your name"
-                    value={formState.name}
-                    onChange={handleChange}
-                    required
-                    minLength={2}
-                  />
-                </div>
-                <div className="space-y-3">
-                  <Label htmlFor="email">Email *</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="Your email address"
-                    value={formState.email}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-                <div className="space-y-3">
-                  <Label htmlFor="subject">Subject *</Label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    placeholder="What's this about?"
-                    value={formState.subject}
-                    onChange={handleChange}
-                    required
-                    minLength={5}
-                  />
-                </div>
-                <div className="space-y-3">
-                  <Label htmlFor="message">Message *</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    placeholder="Your message"
-                    rows={5}
-                    value={formState.message}
-                    onChange={handleChange}
-                    required
-                    minLength={10}
-                    className="min-h-[100px] resize-none"
-                  />
-                </div>
+                {formFields.map((field) => (
+                  <div key={field.id} className="space-y-3">
+                    <Label htmlFor={field.id}>{field.label}</Label>
+                    {field.type === "textarea" ? (
+                      <Textarea
+                        id={field.id}
+                        name={field.name}
+                        placeholder={field.placeholder}
+                        rows={field.rows}
+                        value={formState[field.name as keyof FormState]}
+                        onChange={handleChange}
+                        required
+                        minLength={field.minLength}
+                        className="min-h-[100px] resize-none"
+                      />
+                    ) : (
+                      <Input
+                        id={field.id}
+                        name={field.name}
+                        type={field.type}
+                        placeholder={field.placeholder}
+                        value={formState[field.name as keyof FormState]}
+                        onChange={handleChange}
+                        required
+                        minLength={field.minLength}
+                      />
+                    )}
+                  </div>
+                ))}
+
                 {feedbackMessage && (
                   <Card className={`text-center text-sm p-3 rounded-md ${feedbackMessage.includes("successfully")
                     ? "bg-green-400/20 text-green-300"
@@ -176,6 +159,7 @@ export default function ContactPage(): JSX.Element {
                     {feedbackMessage}
                   </Card>
                 )}
+
                 <Button
                   type="submit"
                   disabled={isSubmitting}
@@ -198,21 +182,9 @@ export default function ContactPage(): JSX.Element {
                   <CardTitle>Contact Information</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <ContactItem
-                    icon={<Mail className="h-5 w-5" />}
-                    label="Professional Email"
-                    value="contact@chaymafarhat.com"
-                  />
-                  <ContactItem
-                    icon={<Phone className="h-5 w-5" />}
-                    label="Phone"
-                    value="+216 208 385 07"
-                  />
-                  <ContactItem
-                    icon={<MessageSquare className="h-5 w-5" />}
-                    label="WhatsApp"
-                    value="+216 208 385 07"
-                  />
+                  {contactItems.map((item) => (
+                    <ContactItem key={item.label} {...item} />
+                  ))}
                 </CardContent>
               </Card>
 
@@ -222,22 +194,9 @@ export default function ContactPage(): JSX.Element {
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-3 gap-4">
-                    <SocialLink
-                      href="https://github.com/h-chayma"
-                      icon={<Github className="h-6 w-6 text-accent" />}
-                      label="GitHub"
-                    />
-                    <SocialLink
-                      href="https://www.linkedin.com/in/chayma-farhat"
-                      icon={<Linkedin className="h-6 w-6 text-accent" />}
-                      label="LinkedIn"
-                    />
-                    <SocialLink
-                      href="https://instagram.com"
-                      disabled
-                      icon={<Instagram className="h-6 w-6 text-accent" />}
-                      label="Instagram"
-                    />
+                    {socialLinks.map((link) => (
+                      <SocialLink key={link.label} {...link} />
+                    ))}
                   </div>
                 </CardContent>
               </Card>

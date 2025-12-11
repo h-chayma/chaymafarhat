@@ -7,8 +7,7 @@ import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { WorkProjectCard } from "@/components/work-project-card";
 import { Badge } from "@/components/ui/badge";
 import { projects } from "@/data/projects";
-
-const CATEGORIES = ["all", "web", "mobile", "api"] as const;
+import { CATEGORIES } from "@/constants/categories";
 
 export default function WorkPage() {
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>("all");

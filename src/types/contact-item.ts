@@ -1,5 +1,5 @@
 export interface ContactItemProps {
-    icon: React.ReactNode;
+    icon: React.ComponentType<any>;
     label: string;
     value: string;
 }

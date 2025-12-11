@@ -7,11 +7,10 @@ import { RefreshCw } from "lucide-react";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { JSX } from "react";
 import { Badge } from "@/components/ui/badge";
 import { experiences } from "@/data/experiences";
 
-export default function AboutPage(): JSX.Element {
+export default function AboutPage() {
   return (
     <div className="min-h-screen pt-24 pb-16 relative">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -42,14 +41,13 @@ export default function AboutPage(): JSX.Element {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="relative"
             >
-              <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-primary to-secondary opacity-75 blur"></div>
+              <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-primary to-secondary opacity-75 blur" />
               <div className="relative rounded-xl overflow-hidden aspect-square">
                 <Image
                   src="/images/image.webp"
                   alt="Profile"
-                  width={600}
-                  height={600}
-                  className="object-cover"
+                  fill
+                  className="object-cover object-top"
                 />
               </div>
             </motion.div>
@@ -117,8 +115,8 @@ export default function AboutPage(): JSX.Element {
                       </Card>
                     </div>
                   </div>
-                  {index < experiences.length && (
-                    <div className="absolute left-3 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary to-primary/0 h-full md:hidden"></div>
+                  {index < experiences.length - 1 && (
+                    <div className="absolute left-3 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary to-primary/0 h-full md:hidden" />
                   )}
                 </div>
               ))}

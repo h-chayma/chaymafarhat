@@ -5,16 +5,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowUp } from "lucide-react";
 
+const SCROLL_THRESHOLD = 500;
+
 export function BackToTop() {
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
         const toggleVisibility = () => {
-            if (window.pageYOffset > 500) {
-                setIsVisible(true);
-            } else {
-                setIsVisible(false);
-            }
+            setIsVisible(window.scrollY > SCROLL_THRESHOLD);
         };
 
         window.addEventListener("scroll", toggleVisibility);
@@ -42,7 +40,7 @@ export function BackToTop() {
                     <Button
                         onClick={scrollToTop}
                         size="icon"
-                        className="w-12 h-12"
+                        className="w-12 h-12 rounded-full"
                         aria-label="Back to top"
                     >
                         <ArrowUp className="h-5 w-5" />

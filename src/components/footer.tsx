@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Github, Linkedin } from "lucide-react";
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export function Footer() {
   return (
     <footer className="py-12 border-t border-card-foreground/10">
@@ -13,27 +15,29 @@ export function Footer() {
               <span className="ml-2 h-2 w-2 rounded-full bg-accent" />
             </Link>
             <p className="text-sm text-muted-foreground text-center md:text-left">
-              © {new Date().getFullYear()} Chayma Farhat. All rights reserved.
+              © {CURRENT_YEAR} Chayma Farhat. All rights reserved.
             </p>
           </div>
 
           <div className="flex items-center space-x-6">
-            <Link
+            <a
               href="https://github.com/h-chayma"
               target="_blank"
               rel="noopener noreferrer"
+              className="hover:text-accent transition-colors"
             >
-              <Github className="hover:text-accent transition-colors" />
+              <Github />
               <span className="sr-only">GitHub</span>
-            </Link>
-            <Link
+            </a>
+            <a
               href="https://www.linkedin.com/in/chayma-farhat"
               target="_blank"
               rel="noopener noreferrer"
+              className="hover:text-accent transition-colors"
             >
-              <Linkedin className="hover:text-accent transition-colors" />
+              <Linkedin />
               <span className="sr-only">LinkedIn</span>
-            </Link>
+            </a>
           </div>
         </div>
       </div>

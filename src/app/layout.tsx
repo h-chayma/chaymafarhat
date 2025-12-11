@@ -13,10 +13,10 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk"
 });
 
-const baseUrl = "https://chaymafarhat.com";
+const SITE_URL = "https://chaymafarhat.com";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Chayma Farhat | Creative Developer",
     template: "%s | Chayma Farhat"
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Chayma Farhat | Creative Developer",
     description: "Full Stack Developer crafting exceptional digital experiences with modern web technologies",
-    url: baseUrl,
+    url: SITE_URL,
     siteName: "Chayma Farhat",
     images: [
       {
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   alternates: {
-    canonical: baseUrl,
+    canonical: SITE_URL,
   },
   category: "technology",
 };
