@@ -1,5 +1,6 @@
 "use client";
 
+import { MousePosition } from "@/types/mouse-position";
 import { useState, useEffect } from "react";
 
 export function useMousePosition() {
