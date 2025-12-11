@@ -551,7 +551,13 @@ export const projects: Project[] = [
         description: "An interactive Arabic-language music education platform for teachers featuring musical rhythm lessons, instrument identification, and poetry recitation with audio playback.",
         images: [
             "https://res.cloudinary.com/chayma-farhat/image/upload/project-27_ebwzel.png",
-      
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765472957/pr320_ynq56u.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765473015/pr321_z7v1yi.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765473018/pr322_bygdtj.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765472996/pr323_y7pjjz.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765472966/pr324_znqtlw.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765472988/pr325_pkarxs.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765472992/pr326_d3zgm6.png"
         ],
         tags: ["Next.js", "TypeScript", "ShadCN UI", "Arabic RTL", "Interactive Learning", "Education"],
         category: "web",
