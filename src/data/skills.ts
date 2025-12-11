@@ -1,3 +1,5 @@
+import { Skill } from "@/types/skill";
+
 export const skills: Skill[] = [
     // Frontend
     { name: "HTML", category: "frontend" },

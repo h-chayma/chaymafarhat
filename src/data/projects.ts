@@ -1,3 +1,5 @@
+import { Project } from "@/types/project";
+
 export const featuredProjects: Project[] = [
     {
         id: 1,
