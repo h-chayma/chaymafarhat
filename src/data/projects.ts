@@ -551,17 +551,35 @@ export const projects: Project[] = [
         description: "An interactive Arabic-language music education platform for teachers featuring musical rhythm lessons, instrument identification, and poetry recitation with audio playback.",
         images: [
             "https://res.cloudinary.com/chayma-farhat/image/upload/project-27_ebwzel.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765472957/pr320_ynq56u.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765473015/pr321_z7v1yi.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765473018/pr322_bygdtj.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765472996/pr323_y7pjjz.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765472966/pr324_znqtlw.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765472988/pr325_pkarxs.png",
-            "https://res.cloudinary.com/chayma-farhat/image/upload/v1765472992/pr326_d3zgm6.png"
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr320_ynq56u.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr321_z7v1yi.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr322_bygdtj.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr323_y7pjjz.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr324_znqtlw.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr325_pkarxs.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr326_d3zgm6.png"
         ],
         tags: ["Next.js", "TypeScript", "ShadCN UI", "Arabic RTL", "Interactive Learning", "Education"],
         category: "web",
         link: "https://do-re-mi-teacher.vercel.app",
         date: "2025-11-25",
+    },
+    {
+        id: 28,
+        title: "Nostalgiat - Tunisian Drama Archive",
+        description: "A comprehensive platform aggregating and organizing classic Tunisian television dramas. Features curated collections, detailed metadata, season/episode management, and advanced search functionality for preserving and accessing cultural content.",
+        images: [
+            "https://res.cloudinary.com/chayma-farhat/image/upload/project-28_xkryxl.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr330_n755wo.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr331_u8nvcf.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr332_slb4vi.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr333_gfgegv.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr334_odvzq0.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/pr335_wyzn0e.png"
+        ],
+        tags: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS", "Cultural Archive", "Video Management"],
+        category: "web",
+        link: "https://nostalgiat.vercel.app",
+        date: "2025-12-01",
     },
 ];
