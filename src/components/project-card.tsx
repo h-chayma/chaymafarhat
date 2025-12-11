@@ -16,6 +16,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const [isHovered, setIsHovered] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
+  const layoutClass = index % 2 === 1 ? "md:flex-row-reverse" : "";
+  const imageOrder = index % 2 === 1 ? "md:order-1" : "md:order-2";
+  const contentOrder = index % 2 === 1 ? "md:order-2" : "md:order-1";
+
   return (
     <>
       <motion.div
@@ -25,9 +29,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         transition={{ duration: 0.5, delay: index * 0.1 }}
         className="relative"
       >
-        <div className={`grid md:grid-cols-2 gap-8 items-center ${index % 2 === 1 ? "md:flex-row-reverse" : ""}`}>
+        <div className={`grid md:grid-cols-2 gap-8 items-center ${layoutClass}`}>
           <div
-            className={`order-2 ${index % 2 === 1 ? "md:order-1" : "md:order-2"}`}
+            className={`order-2 ${imageOrder}`}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             onClick={() => setIsDialogOpen(true)}
@@ -44,16 +48,12 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                 }}
               />
               <div className="absolute inset-0 bg-background/50 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-                <div className="flex gap-4">
-                  <Button>
-                    View Details
-                  </Button>
-                </div>
+                <Button>View Details</Button>
               </div>
             </div>
           </div>
 
-          <div className={`order-1 ${index % 2 === 1 ? "md:order-2" : "md:order-1"}`}>
+          <div className={`order-1 ${contentOrder}`}>
             <div className="space-y-4">
               <h3 className="text-2xl font-bold">{project.title}</h3>
               <p className="text-muted">{project.description}</p>
@@ -88,7 +88,11 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         </div>
       </motion.div>
 
-      <ProjectDialog project={project} isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} />
+      <ProjectDialog
+        project={project}
+        isOpen={isDialogOpen}
+        onClose={() => setIsDialogOpen(false)}
+      />
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { type JSX, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
@@ -8,8 +8,10 @@ import { WorkProjectCard } from "@/components/work-project-card";
 import { Badge } from "@/components/ui/badge";
 import { projects } from "@/data/projects";
 
-export default function WorkPage(): JSX.Element {
-  const [filter, setFilter] = useState<"all" | "web" | "mobile" | "api">("all");
+const CATEGORIES = ["all", "web", "mobile", "api"] as const;
+
+export default function WorkPage() {
+  const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>("all");
 
   const filteredProjects = (filter === "all"
     ? projects
@@ -41,11 +43,11 @@ export default function WorkPage(): JSX.Element {
 
           <div className="flex justify-center mb-12">
             <div className="flex flex-wrap gap-2 p-1 text-muted-foreground bg-muted-foreground/10 rounded-full">
-              {(["all", "web", "mobile", "api"] as const).map((category) => (
+              {CATEGORIES.map((category) => (
                 <Button
                   key={category}
                   onClick={() => setFilter(category)}
-                  variant={`${filter === category ? "default" : "ghost"}`}
+                  variant={filter === category ? "default" : "ghost"}
                   className="capitalize"
                 >
                   {category}
