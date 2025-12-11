@@ -10,25 +10,32 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { Project } from "@/types/project";
-
-interface ProjectDialogProps {
-    project: Project | null;
-    isOpen: boolean;
-    onClose: () => void;
-}
+import { ProjectDialogProps } from "@/types/project-dialog";
 
 export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
     const isMobile = useMediaQuery("(max-width: 768px)");
 
     useEffect(() => {
         setCurrentImageIndex(0);
+        setImageErrors(new Set());
     }, [project]);
 
     if (!project) return null;
 
     const projectImages = project.images;
+
+    const handleImageError = (index: number) => {
+        setImageErrors(prev => new Set(prev).add(index));
+    };
+
+    const getImageSrc = (index: number) => {
+        if (imageErrors.has(index)) {
+            return "/images/not-found.webp";
+        }
+        return projectImages[index] || "/images/not-found.webp";
+    };
 
     const nextImage = () => {
         setCurrentImageIndex((prev) => (prev + 1) % projectImages.length);
@@ -51,15 +58,12 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                         className="absolute inset-0"
                     >
                         <Image
-                            src={projectImages[currentImageIndex] || "/images/placeholder.svg"}
+                            src={getImageSrc(currentImageIndex)}
                             alt={`${project.title} screenshot ${currentImageIndex + 1}`}
                             fill
                             className="object-contain"
                             priority
-                            onError={(e) => {
-                                const target = e.target as HTMLImageElement
-                                target.src = "/images/placeholder.svg"
-                            }}
+                            onError={() => handleImageError(currentImageIndex)}
                         />
                     </motion.div>
                 </AnimatePresence>
@@ -70,6 +74,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                         size="icon"
                         className="rounded-full bg-background/30 text-foreground"
                         onClick={prevImage}
+                        disabled={projectImages.length <= 1}
                     >
                         <ChevronLeft />
                         <span className="sr-only">Previous</span>
@@ -79,22 +84,25 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                         size="icon"
                         className="rounded-full bg-background/30 text-foreground"
                         onClick={nextImage}
+                        disabled={projectImages.length <= 1}
                     >
                         <ChevronRight />
                         <span className="sr-only">Next</span>
                     </Button>
                 </div>
 
-                <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1">
-                    {projectImages.map((_, index) => (
-                        <button
-                            key={index}
-                            className={`h-1.5 rounded-full cursor-pointer transition-all ${index === currentImageIndex ? "w-6 bg-primary" : "w-1.5 bg-muted-foreground/50"}`}
-                            onClick={() => setCurrentImageIndex(index)}
-                            aria-label={`Go to image ${index + 1}`}
-                        />
-                    ))}
-                </div>
+                {projectImages.length > 1 && (
+                    <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1">
+                        {projectImages.map((_, index) => (
+                            <button
+                                key={index}
+                                className={`h-1.5 rounded-full cursor-pointer transition-all ${index === currentImageIndex ? "w-6 bg-primary" : "w-1.5 bg-muted-foreground/50"}`}
+                                onClick={() => setCurrentImageIndex(index)}
+                                aria-label={`Go to image ${index + 1}`}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
 
             <div className="p-6 bg-card space-y-6">

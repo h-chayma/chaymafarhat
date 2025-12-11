@@ -2,11 +2,7 @@
 
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-
-interface TechBadgeProps {
-  name: string;
-  category: "frontend" | "backend" | "programming" | "data" | "tools" | "deployment";
-}
+import { TechBadgeProps } from "@/types/tech-badge";
 
 export function TechBadge({ name, category }: TechBadgeProps) {
   const getCategoryColor = (category: string) => {

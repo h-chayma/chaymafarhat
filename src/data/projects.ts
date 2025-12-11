@@ -544,5 +544,20 @@ export const projects: Project[] = [
         tags: ["Flutter", "Firebase", "Cloudinary", "Inventory Management", "Business Tool"],
         category: "mobile",
         date: "2025-06-21"
-    }
+    },
+    {
+        id: 27,
+        title: "Music Teacher's Guide (Do Re Mi Teacher)",
+        description: "An interactive Arabic-language music education platform for teachers featuring musical rhythm lessons, instrument identification, and poetry recitation with audio playback.",
+        images: [
+            "https://res.cloudinary.com/chayma-farhat/image/upload/.../music-teacher-1.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/.../music-teacher-2.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/.../music-teacher-3.png",
+            "https://res.cloudinary.com/chayma-farhat/image/upload/.../music-teacher-4.png"
+        ],
+        tags: ["Next.js", "TypeScript", "ShadCN UI", "Arabic RTL", "Interactive Learning", "Education"],
+        category: "web",
+        link: "https://do-re-mi-teacher.vercel.app",
+        date: "2025-11-25",
+    },
 ];
