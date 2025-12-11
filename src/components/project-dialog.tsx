@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, ExternalLink, Github, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Github, Loader2, ZoomIn, ZoomOut } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
             setIsLoading(true);
             setZoomLevel(1);
             setImagePosition({ x: 0, y: 0 });
-            
+
             project.images.forEach((src, index) => {
                 const img = new window.Image();
                 img.src = src;
@@ -116,9 +116,9 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
         if (zoomLevel > 1) {
             setIsDragging(true);
             const touch = e.touches[0];
-            setDragStart({ 
-                x: touch.clientX - imagePosition.x, 
-                y: touch.clientY - imagePosition.y 
+            setDragStart({
+                x: touch.clientX - imagePosition.x,
+                y: touch.clientY - imagePosition.y
             });
         }
     };
@@ -146,7 +146,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
 
     const dialogContent = (
         <>
-            <div 
+            <div
                 className="relative overflow-hidden rounded-t-lg aspect-video bg-black"
                 onMouseDown={handleMouseDown}
                 onMouseMove={handleMouseMove}
@@ -160,10 +160,10 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
             >
                 {isLoading && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/50 z-30">
-                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                        <Loader2 className="h-12 w-12 animate-spin text-primary" />
                     </div>
                 )}
-                
+
                 <AnimatePresence initial={false} custom={currentImageIndex}>
                     <motion.div
                         key={currentImageIndex}
@@ -200,7 +200,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                         <ChevronLeft />
                         <span className="sr-only">Previous</span>
                     </Button>
-                    
+
                     <div className="flex items-center gap-1 bg-background/80 rounded-full px-1">
                         <Button
                             variant="ghost"
@@ -212,7 +212,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                             <ZoomOut className="h-4 w-4" />
                             <span className="sr-only">Zoom Out</span>
                         </Button>
-                        
+
                         <Button
                             variant="ghost"
                             size="sm"
@@ -221,7 +221,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                         >
                             {Math.round(zoomLevel * 100)}%
                         </Button>
-                        
+
                         <Button
                             variant="ghost"
                             size="icon"
@@ -233,7 +233,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                             <span className="sr-only">Zoom In</span>
                         </Button>
                     </div>
-                    
+
                     <Button
                         variant="ghost"
                         size="icon"
@@ -241,7 +241,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                         onClick={nextImage}
                         disabled={projectImages.length <= 1}
                     >
-                        <ChevronRight className="h-5 w-5" />
+                        <ChevronRight />
                         <span className="sr-only">Next</span>
                     </Button>
                 </div>
