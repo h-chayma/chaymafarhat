@@ -64,7 +64,7 @@ export default function ContactPage() {
       const result = await response.json();
 
       if (response.ok) {
-        setFeedbackMessage("Message sent successfully! I'll get back to you soon.");
+        setFeedbackMessage("Message sent successfully! I'll review your project and get back to you within 24 hours.");
         setFormState(FORM_INITIAL_STATE);
       } else {
         throw new Error(result.error || "Failed to send message.");
@@ -81,7 +81,7 @@ export default function ContactPage() {
   return (
     <PageWrapper>
       <PageHeader
-        badge="Get in Touch"
+        badge="Let's Collaborate"
         title="Let's Create Something Amazing Together"
         subtitle="Have a project in mind or just want to say hello? I'd love to hear from you. Fill out the form below or reach out through any of the contact methods."
       />
@@ -116,7 +116,7 @@ export default function ContactPage() {
                     onChange={handleChange}
                     required
                     minLength={field.minLength}
-                    className="min-h-[100px] resize-none"
+                    className="min-h-[120px] resize-none"
                   />
                 ) : (
                   <Input
@@ -133,6 +133,14 @@ export default function ContactPage() {
               </div>
             ))}
 
+            <Card className="p-4 bg-primary/5 border-primary/20">
+              <p className="text-sm text-muted-foreground">
+                <strong>What happens next?</strong> I'll review your project details,
+                provide initial thoughts within 24 hours, and schedule a call to discuss
+                how we can achieve your goals together.
+              </p>
+            </Card>
+
             {feedbackMessage && (
               <Card className={`text-center text-sm p-3 rounded-md ${feedbackMessage.includes("successfully")
                 ? "bg-green-400/20 text-green-300"
@@ -148,7 +156,7 @@ export default function ContactPage() {
               className="w-full disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Send className="mr-2" />
-              {isSubmitting ? "Sending..." : "Send Message"}
+              {isSubmitting ? "Sending Your Message..." : "Send Project Details"}
             </Button>
           </form>
         </motion.div>
@@ -159,6 +167,37 @@ export default function ContactPage() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="space-y-8"
         >
+          <Card className="bg-muted-foreground/10">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <span>Why Work With Me?</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <h4 className="font-medium text-accent">Technical + Strategic</h4>
+                <p className="text-sm text-muted-foreground">
+                  Get both expert development AND strategic thinking in one package.
+                  I build with business goals and user needs in mind from day one.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h4 className="font-medium text-accent">28+ Projects Delivered</h4>
+                <p className="text-sm text-muted-foreground">
+                  Proven experience across web, mobile, and API development.
+                  I've successfully delivered everything from AI tools to cultural archives.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h4 className="font-medium text-accent">Clear Communication</h4>
+                <p className="text-sm text-muted-foreground">
+                  Regular updates, transparent process, and collaborative approach.
+                  You'll always know exactly where your project stands.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
           <Card className="bg-muted-foreground/10">
             <CardHeader>
               <CardTitle>Contact Information</CardTitle>
@@ -172,7 +211,7 @@ export default function ContactPage() {
 
           <Card className="bg-muted-foreground/10">
             <CardHeader>
-              <CardTitle>Connect With Me</CardTitle>
+              <CardTitle>Connect & Explore</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-3 gap-4">
@@ -180,6 +219,10 @@ export default function ContactPage() {
                   <SocialLink key={link.label} {...link} />
                 ))}
               </div>
+              <p className="text-sm text-muted-foreground mt-4">
+                Follow for project updates, technical insights, and thoughts on
+                combining development with strategic thinking.
+              </p>
             </CardContent>
           </Card>
         </motion.div>
