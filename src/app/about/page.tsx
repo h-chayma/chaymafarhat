@@ -64,11 +64,9 @@ export default function AboutPage() {
               design and user experience.
             </p>
           </div>
-          <Button asChild className="pointer-events-none opacity-60 cursor-not-allowed">
-            <Link href="#">
-              <RefreshCw className="mr-2 animate-spin" />
-              Resume Under Updates
-            </Link>
+          <Button className="pointer-events-none opacity-60 cursor-not-allowed">
+            <RefreshCw className="mr-2 animate-spin" />
+            Resume Under Updates
           </Button>
         </motion.div>
       </div>
