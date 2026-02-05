@@ -8,8 +8,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { SocialLink } from "@/components/social-link";
 import { ContactItem } from "@/components/contact-item";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { Label } from "@/components/ui/label";
 import { validateForm } from "@/lib/utils";
 import { FormState } from "@/types/form-state";
@@ -19,6 +17,7 @@ import { Send } from "lucide-react";
 import { contactItems } from "@/constants/contact-items";
 import { socialLinks } from "@/constants/social-links";
 import { PageWrapper } from "@/components/page-wrapper";
+import { PageHeader } from "@/components/page-header";
 
 export default function ContactPage() {
   const [formState, setFormState] = useState<FormState>(FORM_INITIAL_STATE);
@@ -81,24 +80,11 @@ export default function ContactPage() {
 
   return (
     <PageWrapper>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col items-center text-center space-y-4 mb-12"
-      >
-        <Badge className="px-3 py-1 mb-4 text-sm">
-          Get In Touch
-        </Badge>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
-          Let's Create Something Amazing
-        </h1>
-        <div className="max-w-[600px]">
-          <TextGenerateEffect
-            words="Have a project in mind or just want to say hello? I'd love to hear from you. Fill out the form below or reach out through any of the contact methods."
-          />
-        </div>
-      </motion.div>
+      <PageHeader
+        badge="Get in Touch"
+        title="Let's Create Something Amazing Together"
+        subtitle="Have a project in mind or just want to say hello? I'd love to hear from you. Fill out the form below or reach out through any of the contact methods."
+      />
 
       <div className="grid md:grid-cols-2 gap-12 mt-16">
         <motion.div

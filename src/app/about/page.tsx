@@ -1,37 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { RefreshCw } from "lucide-react";
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { experiences } from "@/data/experiences";
 import { PageWrapper } from "@/components/page-wrapper";
+import { PageHeader } from "@/components/page-header";
 
 export default function AboutPage() {
   return (
     <PageWrapper>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col items-center text-center space-y-4 mb-12"
-      >
-        <Badge className="px-3 py-1 mb-4 text-sm">
-          About Me
-        </Badge>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
-          My Journey
-        </h1>
-        <div className="max-w-[600px]">
-          <TextGenerateEffect
-            words="A passionate full-stack developer with a love for creating impactful web and mobile applications."
-          />
-        </div>
-      </motion.div>
+      <PageHeader
+        badge="About Me"
+        title="My Journey"
+        subtitle="A passionate full-stack developer with a love for creating impactful web and mobile applications."
+      />
 
       <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
         <motion.div
