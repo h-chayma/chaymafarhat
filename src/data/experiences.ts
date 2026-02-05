@@ -2,6 +2,13 @@ import { Experience } from "@/types/experience";
 
 export const experiences: Experience[] = [
     {
+        company: "Dar Al Koftan Al Assil Jemmel",
+        role: "Digital Marketing Specialist",
+        period: "May 2025 - Sep 2025",
+        description:
+            "Managed social media presence (Facebook, Instagram), including content creation and scheduling. Created visual content using Canva and Photoshop, designed promotional materials, produced video montages, and designed invitation cards for the opening of a new branch.",
+    },
+    {
         company: "Simesoft Technologies",
         role: "End of Studies Internship",
         period: "Feb 2024 - May 2024",
