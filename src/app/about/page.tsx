@@ -24,10 +24,10 @@ export default function AboutPage() {
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="relative"
+          className="relative h-full"
         >
           <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-primary to-secondary opacity-75 blur" />
-          <div className="relative rounded-xl overflow-hidden aspect-square">
+          <div className="relative rounded-xl overflow-hidden h-full">
             <Image
               src="/images/image.webp"
               alt="Profile"
@@ -41,10 +41,10 @@ export default function AboutPage() {
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-col gap-6"
+          className="flex flex-col gap-6 h-full"
         >
           <h2 className="text-2xl font-bold">Hello, I'm Chayma Farhat</h2>
-          <div className="space-y-4 text-muted">
+          <div className="space-y-4 text-muted flex-1">
             <p>
               I'm a full-stack developer with a unique perspective: I understand not just
               <strong> how to build applications</strong>, but also <strong>how to make them successful in the market</strong>.
@@ -64,7 +64,7 @@ export default function AboutPage() {
               accessible educational tools, I believe code should serve people first.
             </p>
           </div>
-            <div className="flex flex-row gap-4">
+          <div className="flex flex-row gap-4">
             <Button asChild className="w-full">
               <Link href="/work">View My Projects</Link>
             </Button>
@@ -72,7 +72,7 @@ export default function AboutPage() {
               <RefreshCw className="mr-2 animate-spin" />
               Resume Updating
             </Button>
-            </div>
+          </div>
         </motion.div>
       </div>
 
