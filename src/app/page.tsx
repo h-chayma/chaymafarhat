@@ -58,7 +58,7 @@ const HeroSection = () => (
           Code Meets Strategy
         </h1>
 
-        <div className="max-w-[700px] mb-8">
+        <div className="max-w-[600px] mb-8">
           <TextGenerateEffect
             words="I build technically excellent applications with market-ready user experiences. With expertise in both development and digital marketing, I create products that are not just functional, but strategically designed for success."
             className="text-lg md:text-xl text-muted-foreground"
