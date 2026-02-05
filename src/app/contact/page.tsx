@@ -18,6 +18,7 @@ import { formFields } from "@/constants/form-fields";
 import { Send } from "lucide-react";
 import { contactItems } from "@/constants/contact-items";
 import { socialLinks } from "@/constants/social-links";
+import { PageWrapper } from "@/components/page-wrapper";
 
 export default function ContactPage() {
   const [formState, setFormState] = useState<FormState>(FORM_INITIAL_STATE);
@@ -78,132 +79,125 @@ export default function ContactPage() {
     }
   };
 
-
-
-
   return (
-    <div className="min-h-screen pt-24 pb-16 relative">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col items-center text-center space-y-4 mb-12"
-          >
-            <Badge className="px-3 py-1 mb-4 text-sm">
-              Get In Touch
-            </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
-              Let's Create Something Amazing
-            </h1>
-            <div className="max-w-[600px]">
-              <TextGenerateEffect
-                words="Have a project in mind or just want to say hello? I'd love to hear from you. Fill out the form below or reach out through any of the contact methods."
-              />
-            </div>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-12 mt-16">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {errors.length > 0 && (
-                  <Card className="p-4 bg-destructive/20">
-                    <ul className="text-sm text-destructive-foreground space-y-1">
-                      {errors.map((error, index) => (
-                        <li key={index}>• {error}</li>
-                      ))}
-                    </ul>
-                  </Card>
-                )}
-
-                {formFields.map((field) => (
-                  <div key={field.id} className="space-y-3">
-                    <Label htmlFor={field.id}>{field.label}</Label>
-                    {field.type === "textarea" ? (
-                      <Textarea
-                        id={field.id}
-                        name={field.name}
-                        placeholder={field.placeholder}
-                        rows={field.rows}
-                        value={formState[field.name as keyof FormState]}
-                        onChange={handleChange}
-                        required
-                        minLength={field.minLength}
-                        className="min-h-[100px] resize-none"
-                      />
-                    ) : (
-                      <Input
-                        id={field.id}
-                        name={field.name}
-                        type={field.type}
-                        placeholder={field.placeholder}
-                        value={formState[field.name as keyof FormState]}
-                        onChange={handleChange}
-                        required
-                        minLength={field.minLength}
-                      />
-                    )}
-                  </div>
-                ))}
-
-                {feedbackMessage && (
-                  <Card className={`text-center text-sm p-3 rounded-md ${feedbackMessage.includes("successfully")
-                    ? "bg-green-400/20 text-green-300"
-                    : "bg-destructive/20 text-destructive-foreground"
-                    }`}>
-                    {feedbackMessage}
-                  </Card>
-                )}
-
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <Send className="mr-2" />
-                  {isSubmitting ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="space-y-8"
-            >
-              <Card className="bg-muted-foreground/10">
-                <CardHeader>
-                  <CardTitle>Contact Information</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {contactItems.map((item) => (
-                    <ContactItem key={item.label} {...item} />
-                  ))}
-                </CardContent>
-              </Card>
-
-              <Card className="bg-muted-foreground/10">
-                <CardHeader>
-                  <CardTitle>Connect With Me</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-3 gap-4">
-                    {socialLinks.map((link) => (
-                      <SocialLink key={link.label} {...link} />
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          </div>
+    <PageWrapper>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="flex flex-col items-center text-center space-y-4 mb-12"
+      >
+        <Badge className="px-3 py-1 mb-4 text-sm">
+          Get In Touch
+        </Badge>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
+          Let's Create Something Amazing
+        </h1>
+        <div className="max-w-[600px]">
+          <TextGenerateEffect
+            words="Have a project in mind or just want to say hello? I'd love to hear from you. Fill out the form below or reach out through any of the contact methods."
+          />
         </div>
+      </motion.div>
+
+      <div className="grid md:grid-cols-2 gap-12 mt-16">
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {errors.length > 0 && (
+              <Card className="p-4 bg-destructive/20">
+                <ul className="text-sm text-destructive-foreground space-y-1">
+                  {errors.map((error, index) => (
+                    <li key={index}>• {error}</li>
+                  ))}
+                </ul>
+              </Card>
+            )}
+
+            {formFields.map((field) => (
+              <div key={field.id} className="space-y-3">
+                <Label htmlFor={field.id}>{field.label}</Label>
+                {field.type === "textarea" ? (
+                  <Textarea
+                    id={field.id}
+                    name={field.name}
+                    placeholder={field.placeholder}
+                    rows={field.rows}
+                    value={formState[field.name as keyof FormState]}
+                    onChange={handleChange}
+                    required
+                    minLength={field.minLength}
+                    className="min-h-[100px] resize-none"
+                  />
+                ) : (
+                  <Input
+                    id={field.id}
+                    name={field.name}
+                    type={field.type}
+                    placeholder={field.placeholder}
+                    value={formState[field.name as keyof FormState]}
+                    onChange={handleChange}
+                    required
+                    minLength={field.minLength}
+                  />
+                )}
+              </div>
+            ))}
+
+            {feedbackMessage && (
+              <Card className={`text-center text-sm p-3 rounded-md ${feedbackMessage.includes("successfully")
+                ? "bg-green-400/20 text-green-300"
+                : "bg-destructive/20 text-destructive-foreground"
+                }`}>
+                {feedbackMessage}
+              </Card>
+            )}
+
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Send className="mr-2" />
+              {isSubmitting ? "Sending..." : "Send Message"}
+            </Button>
+          </form>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="space-y-8"
+        >
+          <Card className="bg-muted-foreground/10">
+            <CardHeader>
+              <CardTitle>Contact Information</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {contactItems.map((item) => (
+                <ContactItem key={item.label} {...item} />
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card className="bg-muted-foreground/10">
+            <CardHeader>
+              <CardTitle>Connect With Me</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-3 gap-4">
+                {socialLinks.map((link) => (
+                  <SocialLink key={link.label} {...link} />
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
       </div>
-    </div>
+    </PageWrapper>
   );
 }
