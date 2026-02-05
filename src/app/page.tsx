@@ -43,19 +43,24 @@ const HeroSection = () => (
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="flex flex-col items-center gap-4"
+        className="flex flex-col items-center gap-4 mb-16"
       >
-        <Badge className="px-3 py-1 mb-4 text-sm">
-          Full Stack Developer
-        </Badge>
+        <div className="flex gap-2 mb-4">
+          <Badge className="px-3 py-1 text-sm bg-primary/20 text-primary">
+            Full-Stack Developer
+          </Badge>
+          <Badge className="px-3 py-1 text-sm bg-secondary/20 text-secondary">
+            Digital Strategist
+          </Badge>
+        </div>
 
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
-          Crafting Digital Experiences
+          Code Meets Strategy
         </h1>
 
-        <div className="max-w-[600px] mb-8">
+        <div className="max-w-[700px] mb-8">
           <TextGenerateEffect
-            words="I build innovative web applications with cutting-edge technologies, focusing on performance, accessibility, and stunning user experiences."
+            words="I build technically excellent applications with market-ready user experiences. With expertise in both development and digital marketing, I create products that are not just functional, but strategically designed for success."
             className="text-lg md:text-xl text-muted-foreground"
           />
         </div>
@@ -65,8 +70,28 @@ const HeroSection = () => (
             <Link href="/work">View My Work</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="rounded-full">
-            <Link href="/contact">Get In Touch</Link>
+            <Link href="/contact">Start a Project</Link>
           </Button>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8, duration: 0.5 }}
+        className="grid grid-cols-3 gap-8 text-center max-w-2xl"
+      >
+        <div>
+          <div className="text-2xl font-bold text-primary">28+</div>
+          <div className="text-sm text-muted-foreground">Projects Built</div>
+        </div>
+        <div>
+          <div className="text-2xl font-bold text-primary">Full-Stack</div>
+          <div className="text-sm text-muted-foreground">Web & Mobile</div>
+        </div>
+        <div>
+          <div className="text-2xl font-bold text-primary">Marketing</div>
+          <div className="text-sm text-muted-foreground">+ Development</div>
         </div>
       </motion.div>
     </div>
@@ -97,7 +122,7 @@ const ProjectsSection = () => (
         >
           <h2 className="text-3xl md:text-4xl font-bold">Featured Projects</h2>
           <p className="text-muted-foreground max-w-[600px]">
-            A selection of my recent work. Each project represents a unique challenge and solution.
+            Selected projects that demonstrate my unique combination of technical development and user-focused strategy.
           </p>
         </motion.div>
       </div>
@@ -111,7 +136,7 @@ const ProjectsSection = () => (
       <div className="mt-16 flex justify-center">
         <Button asChild variant="outline" className="group rounded-full">
           <Link href="/work" className="flex items-center gap-2">
-            View All Projects
+            Explore All 28 Projects
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </Button>
@@ -130,9 +155,9 @@ const SkillsSection = () => (
         viewport={{ once: true }}
         className="flex flex-col gap-2 mb-16"
       >
-        <h2 className="text-3xl md:text-4xl font-bold">My Toolkit</h2>
+        <h2 className="text-3xl md:text-4xl font-bold">Technical & Strategic Toolkit</h2>
         <p className="text-muted-foreground max-w-[600px]">
-          Technologies and frameworks I use to bring ideas to life.
+          Combining cutting-edge development technologies with strategic marketing insights for comprehensive solutions.
         </p>
       </motion.div>
 
@@ -168,7 +193,7 @@ const AboutSection = () => (
           <div className="relative rounded-xl overflow-hidden aspect-square">
             <Image
               src="/images/image.webp"
-              alt="Profile"
+              alt="Chayma Farhat - Full-Stack Developer"
               fill
               className="object-cover object-top"
             />
@@ -182,29 +207,24 @@ const AboutSection = () => (
           viewport={{ once: true }}
           className="flex flex-col gap-6"
         >
-          <h2 className="text-3xl md:text-4xl font-bold">About Me</h2>
+          <h2 className="text-3xl md:text-4xl font-bold">My Dual Perspective</h2>
           <div className="space-y-4 text-muted-foreground">
             <p>
-              I am a full-stack developer passionate about creating impactful web and mobile applications.
-              I recently completed my degree in Applied Information Technology, and I'm excited to dive into
-              projects that push my skills forward.
+              I'm a full-stack developer with a unique advantage: <strong>I understand both how to build applications AND how to make them successful in the market.</strong>
             </p>
             <p>
-              My journey in tech started with a fascination for creating things that live on the internet.
-              Fast forward to today, and I've had the privilege of working with agencies, startups, and
-              established companies.
+              With 25+ projects spanning web, mobile, and API development, I've honed my ability to transform complex requirements into elegant, user-friendly solutions. My recent digital marketing certification adds a crucial strategic layer to my technical work.
             </p>
             <p>
-              When I'm not coding, you'll find me exploring new technologies, blogging about my experiences,
-              or enhancing my skills through courses like my recent certification in digital marketing.
+              This dual perspective means I approach development with questions like: "Will users actually engage with this feature?" and "How does this design impact business goals?" The result: products that are technically robust <em>and</em> commercially viable.
             </p>
           </div>
           <div className="flex gap-4 mt-4">
             <Button asChild className="rounded-full">
-              <Link href="/about">More About Me</Link>
+              <Link href="/about">Learn My Story</Link>
             </Button>
             <Button asChild variant="outline" className="rounded-full">
-              <Link href="/contact">Get In Touch</Link>
+              <Link href="/work">See My Work</Link>
             </Button>
           </div>
         </motion.div>
@@ -256,25 +276,25 @@ const CTACard = () => (
     transition={{ duration: 0.5, delay: 0.2 }}
     viewport={{ once: true }}
   >
-    <Card className="h-full w-full">
+    <Card className="h-full w-full bg-gradient-to-br from-primary/10 to-secondary/10 border-primary/20">
       <CardContent className="p-6 text-center h-full flex flex-col justify-center">
         <div className="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-primary-foreground text-2xl font-bold mx-auto mb-4">
           ?
         </div>
         <div className="space-y-3 mb-4">
           <h3 className="text-xl font-bold">Your Project Could Be Next!</h3>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            Ready to join these satisfied clients? Let's create something amazing together.
+          <p className="text-muted text-sm leading-relaxed">
+            Get both technical excellence AND strategic thinking in one package. Let's create something amazing together.
           </p>
         </div>
 
-        <Card className="mb-4 bg-gradient-to-r from-primary/20 to-secondary/20">
+        <Card className="mb-4 bg-background/80">
           <CardContent>
-            <p className="text-accent text-sm font-medium mb-2">What You'll Get:</p>
+            <p className="text-accent text-sm font-medium mb-2">What Makes My Approach Different:</p>
             <ul className="text-muted text-sm space-y-1 text-left">
-              <li>• Professional development</li>
-              <li>• Responsive communication</li>
-              <li>• Quality results on time</li>
+              <li>• Technical development + market strategy</li>
+              <li>• User-focused design from day one</li>
+              <li>• Measurable business impact</li>
             </ul>
           </CardContent>
         </Card>
@@ -299,7 +319,7 @@ const TestimonialsSection = () => (
       >
         <h2 className="text-3xl md:text-4xl font-bold">Client Feedback</h2>
         <p className="text-muted-foreground max-w-[600px] mx-auto">
-          What my clients say about working with me
+          What clients say about working with a developer who understands both technology AND strategy.
         </p>
       </motion.div>
 
@@ -329,17 +349,18 @@ const ContactSection = () => (
           viewport={{ once: true }}
           className="flex flex-col gap-6"
         >
-          <h2 className="text-3xl md:text-4xl font-bold">Ready to bring your ideas to life?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold">Ready to Build Something Meaningful?</h2>
           <p className="text-muted">
-            I'm currently available for freelance projects, collaborations, and full-time opportunities.
-            Let's create something amazing together.
+            Whether you need a complete application built from scratch, strategic improvements to an existing product,
+            or a technical partner who understands business goals - I'm here to help. Let's combine technical excellence
+            with strategic thinking for exceptional results.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
             <Button asChild size="lg" className="rounded-full">
-              <Link href="/contact">Get In Touch</Link>
+              <Link href="/contact">Start a Conversation</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full">
-              <Link href="/work">View My Work</Link>
+              <Link href="/work">See Proof of Work</Link>
             </Button>
           </div>
         </motion.div>

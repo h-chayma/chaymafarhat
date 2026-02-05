@@ -18,33 +18,36 @@ const SITE_URL = "https://chaymafarhat.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Chayma Farhat | Creative Developer",
+    default: "Chayma Farhat | Full-Stack Developer & Digital Strategist",
     template: "%s | Chayma Farhat"
   },
-  description: "Full Stack Developer crafting exceptional digital experiences with modern web technologies",
+  description: "Full-Stack Developer building technically excellent applications with market-ready user experiences.",
   keywords: [
     "Full Stack Developer",
-    "Creative Developer",
+    "Digital Strategist",
+    "Technical Marketer",
+    "Next.js Developer",
+    "ASP.NET Developer",
+    "Flutter Developer",
     "Web Development",
-    "React",
-    "Next.js",
-    "Frontend Developer",
-    "Portfolio"
+    "Mobile Development",
+    "User Experience Design",
+    "Tunisian Developer"
   ],
   authors: [{ name: "Chayma Farhat" }],
   creator: "Chayma Farhat",
   publisher: "Chayma Farhat",
   openGraph: {
-    title: "Chayma Farhat | Creative Developer",
-    description: "Full Stack Developer crafting exceptional digital experiences with modern web technologies",
+    title: "Chayma Farhat | Full-Stack Developer & Digital Strategist",
+    description: "Building technically excellent applications with market-ready user experiences.",
     url: SITE_URL,
-    siteName: "Chayma Farhat",
+    siteName: "Chayma Farhat Portfolio",
     images: [
       {
         url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Chayma Farhat - Creative Developer"
+        alt: "Chayma Farhat - Full-Stack Developer & Digital Strategist"
       }
     ],
     locale: "en_US",
@@ -79,11 +82,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode; }>) {
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${spaceGrotesk.className} antialiased`}>

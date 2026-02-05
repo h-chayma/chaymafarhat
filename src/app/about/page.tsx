@@ -16,7 +16,7 @@ export default function AboutPage() {
       <PageHeader
         badge="About Me"
         title="My Journey"
-        subtitle="Building technically excellent applications with market-ready user experiences. I combine coding expertise with marketing insight to create products that users love and businesses need."
+        subtitle="Building technically excellent applications with market-ready user experiences."
       />
 
       <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
