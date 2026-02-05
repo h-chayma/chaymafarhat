@@ -43,7 +43,7 @@ const HeroSection = () => (
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="flex flex-col items-center gap-4 mb-16"
+        className="flex flex-col items-center gap-4"
       >
         <div className="flex gap-2 mb-4">
           <Badge className="px-3 py-1 text-sm bg-primary/20 text-primary-foreground">
@@ -72,26 +72,6 @@ const HeroSection = () => (
           <Button asChild size="lg" variant="outline" className="rounded-full">
             <Link href="/contact">Start a Project</Link>
           </Button>
-        </div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8, duration: 0.5 }}
-        className="grid grid-cols-3 gap-8 text-center max-w-2xl"
-      >
-        <div>
-          <div className="text-2xl font-bold text-primary">28+</div>
-          <div className="text-sm text-muted-foreground">Projects Built</div>
-        </div>
-        <div>
-          <div className="text-2xl font-bold text-primary">Full-Stack</div>
-          <div className="text-sm text-muted-foreground">Web & Mobile</div>
-        </div>
-        <div>
-          <div className="text-2xl font-bold text-primary">Marketing</div>
-          <div className="text-sm text-muted-foreground">+ Development</div>
         </div>
       </motion.div>
     </div>
