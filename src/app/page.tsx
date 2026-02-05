@@ -46,10 +46,10 @@ const HeroSection = () => (
         className="flex flex-col items-center gap-4 mb-16"
       >
         <div className="flex gap-2 mb-4">
-          <Badge className="px-3 py-1 text-sm bg-primary/20 text-primary">
+          <Badge className="px-3 py-1 text-sm bg-primary/20 text-primary-foreground">
             Full-Stack Developer
           </Badge>
-          <Badge className="px-3 py-1 text-sm bg-secondary/20 text-secondary">
+          <Badge className="px-3 py-1 text-sm bg-secondary/20 text-secondary-foreground">
             Digital Strategist
           </Badge>
         </div>
@@ -136,7 +136,7 @@ const ProjectsSection = () => (
       <div className="mt-16 flex justify-center">
         <Button asChild variant="outline" className="group rounded-full">
           <Link href="/work" className="flex items-center gap-2">
-            Explore All 28 Projects
+            View All Projects
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </Button>
