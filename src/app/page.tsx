@@ -237,11 +237,30 @@ const TestimonialCard = ({ testimonial, index }: { testimonial: typeof testimoni
       </CardContent>
 
       <CardFooter className="flex items-center gap-3 pt-3 border-t border-muted-foreground/30">
-        <div className="w-10 h-10 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-foreground font-bold">
-          {testimonial.name.charAt(0)}
+        <div className="w-10 h-10 rounded-full p-[2px] bg-gradient-to-r from-primary to-secondary">
+          <div className="w-full h-full rounded-full overflow-hidden bg-background flex items-center justify-center text-foreground font-bold">
+            {testimonial.image ? (
+              <Image
+                src={testimonial.image}
+                alt={testimonial.name}
+                width={40}
+                height={40}
+                className="object-cover w-full h-full"
+              />
+            ) : (
+              testimonial.name
+                .split(" ")
+                .map((n) => n[0])
+                .join("")
+                .slice(0, 2)
+            )}
+          </div>
         </div>
+
         <div>
-          <p className="font-semibold text-foreground text-sm">{testimonial.name}</p>
+          <p className="font-semibold text-foreground text-sm">
+            {testimonial.name}
+          </p>
           <p className="text-xs text-muted-foreground">Client</p>
         </div>
       </CardFooter>
@@ -258,7 +277,7 @@ const CTACard = () => (
   >
     <Card className="h-full w-full bg-gradient-to-br from-primary/10 to-secondary/10 border-primary/20">
       <CardContent className="p-6 text-center h-full flex flex-col justify-center">
-        <div className="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-primary-foreground text-2xl font-bold mx-auto mb-4">
+        <div className="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-2xl font-bold mx-auto mb-4">
           ?
         </div>
         <div className="space-y-3 mb-4">

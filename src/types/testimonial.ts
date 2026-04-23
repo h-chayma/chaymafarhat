@@ -4,4 +4,5 @@ export interface Testimonial {
     project: string;
     rating: number;
     content: string;
+    image?: string;
 }
