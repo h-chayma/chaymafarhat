@@ -1,6 +1,6 @@
 import { Testimonial } from "@/types/testimonial";
 
-export const testimonials : Testimonial[] = [
+export const testimonials: Testimonial[] = [
     {
         id: 1,
         name: "Nermine Haj Ahmed",
@@ -22,5 +22,12 @@ export const testimonials : Testimonial[] = [
         rating: 4,
         content: "I really like the final result—it turned out great, and kids will definitely enjoy using it, just as we envisioned.",
         image: "/testimonials/nour.png"
+    },
+    {
+        id: 4,
+        name: "Lotfi Sakouhi",
+        project: "Développement site web",
+        rating: 5,
+        content: "Service rapide et professionnel",
     }
 ];
