@@ -27,8 +27,6 @@ export function WorkProjectCard({ project, index }: { project: Project; index: n
                 >
                 <Card className="p-0 gap-0 bg-muted overflow-hidden h-full flex flex-col cursor-pointer group">
                     <div className="relative h-48 overflow-hidden">
-                        <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 z-10" />
-
                         <Image
                             src={project.images[0] || "/images/not-found.webp"}
                             alt={project.title}

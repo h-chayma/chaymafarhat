@@ -24,8 +24,7 @@ export default function AboutPage() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="relative h-full"
         >
-          <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-primary to-secondary opacity-75 blur" />
-          <div className="relative rounded-xl overflow-hidden h-full">
+          <div className="relative h-full overflow-hidden rounded-xl border border-border bg-muted">
             <Image
               src="/images/image.webp"
               alt="Profile"
@@ -102,7 +101,7 @@ export default function AboutPage() {
                 </div>
               </div>
               {index < experiences.length - 1 && (
-                <div className="absolute left-3 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary to-primary/0 h-full md:hidden" />
+                <div className="absolute bottom-0 left-3 top-0 h-full w-px bg-border md:hidden" />
               )}
             </div>
           ))}
@@ -153,7 +152,7 @@ export default function AboutPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 1.0 }}
-        className="mt-20 p-8 rounded-2xl bg-gradient-to-br from-primary/10 to-secondary/10 border border-primary/20"
+        className="mt-20 rounded-2xl border border-border bg-card p-8"
       >
         <h2 className="text-2xl font-bold mb-6 text-center">My Development Philosophy</h2>
         <div className="grid md:grid-cols-3 gap-6">

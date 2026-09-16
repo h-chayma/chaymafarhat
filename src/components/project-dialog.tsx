@@ -137,7 +137,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                             key={index}
                             className={`h-1.5 rounded-full cursor-pointer transition-all ${index === currentImageIndex
                                     ? "w-6 bg-primary"
-                                    : "w-1.5 bg-muted-foreground/50"
+                                    : "w-1.5 bg-muted"
                                 }`}
                             onClick={() => {
                                 setIsLoading(true);

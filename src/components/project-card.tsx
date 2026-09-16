@@ -37,7 +37,6 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             onClick={() => setIsDialogOpen(true)}
           >
             <div className="relative overflow-hidden rounded-xl aspect-video cursor-pointer">
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary-foreground/20 z-10" />
               <Image
                 src={project.images[0] || "/images/placeholder.svg"}
                 alt={project.title}

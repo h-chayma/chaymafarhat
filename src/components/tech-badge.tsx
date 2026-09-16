@@ -12,7 +12,7 @@ export function TechBadge({ name, category }: TechBadgeProps) {
     <motion.div
       whileHover={{ scale: 1.05 }}
       className={cn(
-        "relative p-4 rounded-lg border bg-gradient-to-b overflow-hidden",
+        "relative overflow-hidden rounded-lg border bg-card p-4",
         categoryColor
       )}
     >

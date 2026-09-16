@@ -133,7 +133,7 @@ export default function ContactPage() {
               </div>
             ))}
 
-            <Card className="p-4 bg-primary/5 border-primary/20">
+            <Card className="border-border bg-muted p-4">
               <p className="text-sm text-muted-foreground">
                 <strong>What happens next?</strong> I'll review your project details,
                 provide initial thoughts within 24 hours, and schedule a call to discuss
@@ -143,8 +143,8 @@ export default function ContactPage() {
 
             {feedbackMessage && (
               <Card className={`text-center text-sm p-3 rounded-md ${feedbackMessage.includes("successfully")
-                ? "bg-green-400/20 text-green-300"
-                : "bg-destructive/20 text-destructive-foreground"
+                ? "border-primary/40 bg-primary/10 text-primary"
+                : "bg-destructive/15 text-destructive-foreground"
                 }`}>
                 {feedbackMessage}
               </Card>

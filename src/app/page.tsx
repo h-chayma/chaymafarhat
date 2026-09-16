@@ -8,6 +8,7 @@ import { Reveal } from "@/components/reveal";
 import { Section, SectionHeading } from "@/components/section";
 import { featuredProjects } from "@/data/projects";
 import { skills } from "@/data/skills";
+import { testimonials } from "@/data/testimonials";
 
 const strengths = ["Product-minded engineering", "Clear, accessible interfaces", "Reliable delivery"];
 const process = [
@@ -24,7 +25,7 @@ export default function Home() {
           <Reveal>
             <Badge variant="outline" className="mb-7">Independent developer · Tunisia</Badge>
             <h1 className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl lg:text-8xl">
-              Digital products that feel <span className="text-primary">obvious</span> to use.
+              Digital products that feel <span className="text-primary underline decoration-primary/30 underline-offset-8">obvious</span> to use.
             </h1>
           </Reveal>
           <Reveal delay={0.12} className="max-w-md lg:justify-self-end">
@@ -62,6 +63,32 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <Reveal className="relative aspect-square max-w-md overflow-hidden rounded-2xl bg-muted"><Image src="/images/image.webp" alt="Chayma Farhat, full-stack developer" fill className="object-cover object-top" /></Reveal>
           <Reveal delay={0.1}><p className="eyebrow">A little context</p><h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-tight md:text-5xl">I care about the space where engineering meets judgment.</h2><p className="mt-6 max-w-xl leading-8 text-muted-foreground">My background in development and digital marketing helps me think beyond the feature list. I care about what gets built, why it matters, and how the finished experience makes people feel.</p><Button asChild className="mt-8" variant="outline"><Link href="/about">More about me <ArrowUpRight data-icon="inline-end" /></Link></Button></Reveal>
+        </div>
+      </Section>
+
+      <Section className="border-y border-border bg-card/30">
+        <SectionHeading eyebrow="Capabilities" title="A practical toolkit, chosen for the problem." description="I work across the stack, keeping the technology quiet so the product can do the talking." />
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {["frontend", "backend", "programming", "data"].map((category) => (
+            <div key={category} className="rounded-xl border border-border bg-background p-5">
+              <h3 className="capitalize font-medium">{category === "data" ? "Data & databases" : category}</h3>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {skills.filter((skill) => skill.category === category).map((skill) => <Badge key={skill.name} variant="secondary">{skill.name}</Badge>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <SectionHeading eyebrow="Client perspective" title="Good work should make the next conversation easier." description="A few words from people I have built with." />
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {testimonials.map((testimonial) => (
+            <figure key={testimonial.id} className="rounded-xl border border-border bg-card p-6">
+              <blockquote className="text-lg leading-8">“{testimonial.content}”</blockquote>
+              <figcaption className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground"><span className="font-medium text-foreground">{testimonial.name}</span><span className="mx-2 text-primary">/</span>{testimonial.project}</figcaption>
+            </figure>
+          ))}
         </div>
       </Section>
 
