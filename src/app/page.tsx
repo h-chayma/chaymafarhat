@@ -1,382 +1,77 @@
-"use client";
-
-import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Star } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
-import { TechBadge } from "@/components/tech-badge";
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
-import { SparklesCore } from "@/components/ui/sparkles";
-import { testimonials } from "@/data/testimonials";
-import { skills } from "@/data/skills";
+import { Reveal } from "@/components/reveal";
+import { Section, SectionHeading } from "@/components/section";
 import { featuredProjects } from "@/data/projects";
+import { skills } from "@/data/skills";
 
-const StarRating = ({ rating }: { rating: number }) => {
-  return Array.from({ length: 5 }, (_, index) => (
-    <Star
-      key={index}
-      className={`h-4 w-4 ${index < rating ? "fill-primary text-primary" : "fill-muted text-muted-foreground"
-        }`}
-    />
-  ));
-};
-
-const HeroSection = () => (
-  <section className="relative h-screen flex items-center justify-center overflow-hidden">
-    <div className="absolute inset-0 w-full h-full">
-      <SparklesCore
-        id="tsparticlesfullpage"
-        background="transparent"
-        minSize={0.6}
-        maxSize={1.4}
-        particleDensity={100}
-        className="w-full h-full"
-      />
-    </div>
-
-    <div className="container relative z-10 px-4 md:px-6 flex flex-col items-center text-center">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col items-center gap-4"
-      >
-        <div className="flex gap-2 mb-4">
-          <Badge className="px-3 py-1 text-sm bg-primary/20 text-primary-foreground">
-            Full-Stack Developer
-          </Badge>
-          <Badge className="px-3 py-1 text-sm bg-secondary/20 text-secondary-foreground">
-            Digital Strategist
-          </Badge>
-        </div>
-
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
-          Code Meets Strategy
-        </h1>
-
-        <div className="max-w-[600px] mb-8">
-          <TextGenerateEffect
-            words="I build technically excellent applications with market-ready user experiences. With expertise in both development and digital marketing, I create products that are not just functional, but strategically designed for success."
-            className="text-lg md:text-xl text-muted-foreground-foreground"
-          />
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-4">
-          <Button asChild size="lg" className="rounded-full">
-            <Link href="/work">View My Work</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="rounded-full">
-            <Link href="/contact">Start a Project</Link>
-          </Button>
-        </div>
-      </motion.div>
-    </div>
-
-    <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2">
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        className="flex flex-col items-center gap-2"
-      >
-        <div className="text-sm text-muted-foreground-foreground">Scroll Down</div>
-        <div className="h-10 w-[1px] bg-gradient-to-b from-primary to-transparent" />
-      </motion.div>
-    </div>
-  </section>
-);
-
-const ProjectsSection = () => (
-  <section className="py-20 md:py-32">
-    <div className="container mx-auto px-4 md:px-6">
-      <div className="flex flex-col gap-4 mb-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="flex flex-col gap-2"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold">Featured Projects</h2>
-          <p className="text-muted-foreground-foreground max-w-[600px]">
-            Selected projects that demonstrate my unique combination of technical development and user-focused strategy.
-          </p>
-        </motion.div>
-      </div>
-
-      <div className="grid gap-12">
-        {featuredProjects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
-        ))}
-      </div>
-
-      <div className="mt-16 flex justify-center">
-        <Button asChild variant="outline" className="group rounded-full">
-          <Link href="/work" className="flex items-center gap-2">
-            View All Projects
-            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </Button>
-      </div>
-    </div>
-  </section>
-);
-
-const SkillsSection = () => (
-  <section className="py-20 md:py-32 bg-[#0f0f0f]">
-    <div className="container mx-auto px-4 md:px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        viewport={{ once: true }}
-        className="flex flex-col gap-2 mb-16"
-      >
-        <h2 className="text-3xl md:text-4xl font-bold">Technical & Strategic Toolkit</h2>
-        <p className="text-muted-foreground-foreground max-w-[600px]">
-          Combining cutting-edge development technologies with strategic marketing insights for comprehensive solutions.
-        </p>
-      </motion.div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-        {skills.map((skill, index) => (
-          <motion.div
-            key={skill.name}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: index * 0.05 }}
-            viewport={{ once: true }}
-          >
-            <TechBadge name={skill.name} category={skill.category} />
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-const AboutSection = () => (
-  <section className="py-20 md:py-32">
-    <div className="container mx-auto px-4 md:px-6">
-      <div className="grid md:grid-cols-2 gap-12 items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="relative"
-        >
-          <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-primary to-secondary opacity-75 blur" />
-          <div className="relative rounded-xl overflow-hidden aspect-square">
-            <Image
-              src="/images/image.webp"
-              alt="Chayma Farhat - Full-Stack Developer"
-              fill
-              className="object-cover object-top"
-            />
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="flex flex-col gap-6"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold">My Dual Perspective</h2>
-          <div className="space-y-4 text-muted-foreground-foreground">
-            <p>
-              I'm a full-stack developer with a unique advantage: <strong>I understand both how to build applications AND how to make them successful in the market.</strong>
-            </p>
-            <p>
-              With 25+ projects spanning web, mobile, and API development, I've honed my ability to transform complex requirements into elegant, user-friendly solutions. My recent digital marketing certification adds a crucial strategic layer to my technical work.
-            </p>
-            <p>
-              This dual perspective means I approach development with questions like: "Will users actually engage with this feature?" and "How does this design impact business goals?" The result: products that are technically robust <em>and</em> commercially viable.
-            </p>
-          </div>
-          <div className="flex gap-4 mt-4">
-            <Button asChild className="rounded-full">
-              <Link href="/about">Learn My Story</Link>
-            </Button>
-            <Button asChild variant="outline" className="rounded-full">
-              <Link href="/work">See My Work</Link>
-            </Button>
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  </section>
-);
-
-const TestimonialCard = ({ testimonial, index }: { testimonial: typeof testimonials[0]; index: number }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, delay: index * 0.1 }}
-    viewport={{ once: true }}
-  >
-    <Card className="h-full w-full">
-      <CardContent className="flex flex-col flex-grow gap-4">
-        <div className="flex gap-1">
-          <StarRating rating={testimonial.rating} />
-        </div>
-
-        <blockquote className="text-muted-foreground leading-relaxed">
-          "{testimonial.content}"
-        </blockquote>
-
-        <div className="bg-primary/10 rounded-lg p-3">
-          <p className="text-accent text-xs font-medium mb-1">Project:</p>
-          <p className="text-muted-foreground text-sm">{testimonial.project}</p>
-        </div>
-      </CardContent>
-
-      <CardFooter className="flex items-center gap-3 pt-3 border-t border-muted-foreground/30">
-        <div className="w-10 h-10 rounded-full p-[2px] bg-gradient-to-r from-primary to-secondary">
-          <div className="w-full h-full rounded-full overflow-hidden bg-background flex items-center justify-center text-foreground font-bold">
-            {testimonial.image ? (
-              <Image
-                src={testimonial.image}
-                alt={testimonial.name}
-                width={40}
-                height={40}
-                className="object-cover w-full h-full"
-              />
-            ) : (
-              testimonial.name
-                .split(" ")
-                .map((n) => n[0])
-                .join("")
-                .slice(0, 2)
-            )}
-          </div>
-        </div>
-
-        <div>
-          <p className="font-semibold text-foreground text-sm">
-            {testimonial.name}
-          </p>
-          <p className="text-xs text-muted-foreground-foreground">Client</p>
-        </div>
-      </CardFooter>
-    </Card>
-  </motion.div>
-);
-
-const CTACard = () => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, delay: 0.2 }}
-    viewport={{ once: true }}
-  >
-    <Card className="h-full w-full bg-gradient-to-br from-primary/10 to-secondary/10 border-primary/20">
-      <CardContent className="p-6 text-center h-full flex flex-col justify-center">
-        <div className="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-          ?
-        </div>
-        <div className="space-y-3 mb-4">
-          <h3 className="text-xl font-bold">Your Project Could Be Next!</h3>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            Get both technical excellence AND strategic thinking in one package. Let's create something amazing together.
-          </p>
-        </div>
-
-        <Card className="mb-4 bg-background/80">
-          <CardContent>
-            <p className="text-accent text-sm font-medium mb-2">What Makes My Approach Different:</p>
-            <ul className="text-muted-foreground text-sm space-y-1 text-left">
-              <li>• Technical development + market strategy</li>
-              <li>• User-focused design from day one</li>
-              <li>• Measurable business impact</li>
-            </ul>
-          </CardContent>
-        </Card>
-
-        <Button asChild className="rounded-full w-full">
-          <Link href="/contact">Start Your Project</Link>
-        </Button>
-      </CardContent>
-    </Card>
-  </motion.div>
-);
-
-const TestimonialsSection = () => (
-  <section className="py-20 md:py-32 bg-[#0f0f0f]">
-    <div className="container mx-auto px-4 md:px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        viewport={{ once: true }}
-        className="flex flex-col gap-2 mb-16 text-center"
-      >
-        <h2 className="text-3xl md:text-4xl font-bold">Client Feedback</h2>
-        <p className="text-muted-foreground-foreground max-w-[600px] mx-auto">
-          What clients say about working with a developer who understands both technology AND strategy.
-        </p>
-      </motion.div>
-
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {testimonials.map((testimonial, index) => (
-          <TestimonialCard
-            key={testimonial.id}
-            testimonial={testimonial}
-            index={index}
-          />
-        ))}
-        <CTACard />
-      </div>
-    </div>
-  </section>
-);
-
-const ContactSection = () => (
-  <section className="py-20 md:py-32 relative overflow-hidden">
-    <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-50" />
-    <div className="container mx-auto px-4 md:px-6 relative z-10">
-      <div className="max-w-3xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="flex flex-col gap-6"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold">Ready to Build Something Meaningful?</h2>
-          <p className="text-muted-foreground">
-            Whether you need a complete application built from scratch, strategic improvements to an existing product,
-            or a technical partner who understands business goals - I'm here to help. Let's combine technical excellence
-            with strategic thinking for exceptional results.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
-            <Button asChild size="lg" className="rounded-full">
-              <Link href="/contact">Start a Conversation</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full">
-              <Link href="/work">See Proof of Work</Link>
-            </Button>
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  </section>
-);
+const strengths = ["Product-minded engineering", "Clear, accessible interfaces", "Reliable delivery"];
+const process = [
+  ["01", "Understand", "We define the real problem, audience, and outcome before choosing a stack."],
+  ["02", "Build", "I turn the direction into a focused, responsive product with clean foundations."],
+  ["03", "Refine", "We test the details, remove friction, and ship something you can be proud of."],
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col">
-      <HeroSection />
-      <ProjectsSection />
-      <SkillsSection />
-      <AboutSection />
-      <TestimonialsSection />
-      <ContactSection />
+    <div>
+      <section className="border-b border-border pt-36 pb-24 md:pt-48 md:pb-32">
+        <div className="container-shell grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+          <Reveal>
+            <Badge variant="outline" className="mb-7">Independent developer · Tunisia</Badge>
+            <h1 className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl lg:text-8xl">
+              Digital products that feel <span className="text-primary">obvious</span> to use.
+            </h1>
+          </Reveal>
+          <Reveal delay={0.12} className="max-w-md lg:justify-self-end">
+            <p className="text-lg leading-8 text-muted-foreground">
+              I help ambitious teams turn complex ideas into clear, dependable web and mobile experiences.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg"><Link href="/work">See selected work <ArrowUpRight data-icon="inline-end" /></Link></Button>
+              <Button asChild size="lg" variant="outline"><Link href="/contact">Start a conversation</Link></Button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <Section className="border-b border-border py-8 md:py-10">
+        <div className="grid gap-4 md:grid-cols-3">
+          {strengths.map((strength) => <div key={strength} className="flex items-center gap-3 text-sm text-muted-foreground"><Check className="size-4 text-primary" />{strength}</div>)}
+        </div>
+      </Section>
+
+      <Section>
+        <SectionHeading eyebrow="Selected work" title="A few things I’ve helped bring to life." description="From education and culture to operational tools, each project starts with a real need and ends with a useful product." />
+        <div className="mt-14 grid gap-16">{featuredProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}</div>
+        <div className="mt-14"><Button asChild variant="outline"><Link href="/work">View all projects <ArrowUpRight data-icon="inline-end" /></Link></Button></div>
+      </Section>
+
+      <Section className="border-y border-border bg-card/30">
+        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+          <SectionHeading eyebrow="How I work" title="Good work is thoughtful before it is technical." description="The best outcomes come from a shared understanding of the problem, an honest process, and care for the last ten percent." />
+          <div className="grid gap-0 border-t border-border">{process.map(([number, title, description]) => <div key={number} className="grid gap-4 border-b border-border py-7 sm:grid-cols-[70px_150px_1fr]"><span className="font-mono text-sm text-primary">{number}</span><h3 className="font-medium">{title}</h3><p className="text-sm leading-7 text-muted-foreground">{description}</p></div>)}</div>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <Reveal className="relative aspect-square max-w-md overflow-hidden rounded-2xl bg-muted"><Image src="/images/image.webp" alt="Chayma Farhat, full-stack developer" fill className="object-cover object-top" /></Reveal>
+          <Reveal delay={0.1}><p className="eyebrow">A little context</p><h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-tight md:text-5xl">I care about the space where engineering meets judgment.</h2><p className="mt-6 max-w-xl leading-8 text-muted-foreground">My background in development and digital marketing helps me think beyond the feature list. I care about what gets built, why it matters, and how the finished experience makes people feel.</p><Button asChild className="mt-8" variant="outline"><Link href="/about">More about me <ArrowUpRight data-icon="inline-end" /></Link></Button></Reveal>
+        </div>
+      </Section>
+
+      <Section className="border-t border-border">
+        <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end"><div><p className="eyebrow">Let’s make something useful</p><h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-6xl">Have a product in mind?</h2></div><Button asChild size="lg"><Link href="/contact">Tell me about it <ArrowUpRight data-icon="inline-end" /></Link></Button></div>
+      </Section>
     </div>
   );
 }
+
+export function SkillsPreview() { return <div>{skills.map((skill) => skill.name).join(" · ")}</div>; }
+
+// Homepage content is intentionally server-rendered; only project details and reveal-on-scroll behavior hydrate.
