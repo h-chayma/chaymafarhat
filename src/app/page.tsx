@@ -82,11 +82,11 @@ export default function Home() {
 
       <Section>
         <SectionHeading eyebrow="Client perspective" title="Good work should make the next conversation easier." description="A few words from people I have built with." />
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {testimonials.map((testimonial) => (
-            <figure key={testimonial.id} className="rounded-xl border border-border bg-card p-6">
-              <blockquote className="text-lg leading-8">“{testimonial.content}”</blockquote>
-              <figcaption className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground"><span className="font-medium text-foreground">{testimonial.name}</span><span className="mx-2 text-primary">/</span>{testimonial.project}</figcaption>
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {testimonials.map((testimonial, index) => (
+            <figure key={testimonial.id} className="group flex min-h-56 flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40 md:p-8">
+              <div><span className="font-serif text-4xl leading-none text-primary/70">“</span><blockquote className="mt-2 text-lg leading-8 tracking-tight">{testimonial.content}</blockquote></div>
+              <figcaption className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-4 text-sm"><div><p className="font-medium text-foreground">{testimonial.name}</p><p className="mt-1 text-muted-foreground">{testimonial.project}</p></div><span className="shrink-0 font-mono text-xs text-primary">{String(testimonial.rating).padStart(2, "0")}/05</span></figcaption>
             </figure>
           ))}
         </div>

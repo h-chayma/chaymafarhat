@@ -1,201 +1,63 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/reveal";
-import { RefreshCw } from "lucide-react";
+import { ArrowUpRight, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { experiences } from "@/data/experiences";
+import { skills } from "@/data/skills";
 import { PageWrapper } from "@/components/page-wrapper";
 import { PageHeader } from "@/components/page-header";
+import { Section, SectionHeading } from "@/components/section";
+import { Reveal } from "@/components/reveal";
+
+const principles = [
+  ["01", "Make it clear", "I remove friction from complex ideas and make the important path easy to understand."],
+  ["02", "Build it well", "Clean architecture, thoughtful interfaces, and performance are part of the work—not polish added later."],
+  ["03", "Stay close", "Clear communication keeps decisions moving and gives every project a better chance to succeed."],
+];
 
 export default function AboutPage() {
   return (
     <PageWrapper>
-      <PageHeader
-        badge="About Me"
-        title="My Journey"
-        subtitle="Building technically excellent applications with market-ready user experiences."
-      />
+      <PageHeader badge="About me" title="A developer with a product mindset." subtitle="I build dependable digital products for people and teams who care about doing the work properly." />
 
-      <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-        <Reveal
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="relative h-full"
-        >
-          <div className="relative h-full overflow-hidden rounded-xl border border-border bg-muted">
-            <Image
-              src="/images/image.webp"
-              alt="Profile"
-              fill
-              className="object-cover object-top"
-            />
-          </div>
-        </Reveal>
-
-        <Reveal
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-col gap-6 h-full"
-        >
-          <h2 className="text-2xl font-bold">Hello, I'm Chayma Farhat</h2>
-          <div className="space-y-4 text-muted-foreground flex-1">
-            <p>
-              I'm a full-stack developer with a unique perspective: I understand not just
-              <strong> how to build applications</strong>, but also <strong>how to make them successful in the market</strong>.
-              With 25+ projects spanning web, mobile, and API development, I've honed my ability
-              to transform complex requirements into elegant, user-friendly solutions.
-            </p>
-            <p>
-              My recent digital marketing experience adds a crucial layer to my technical work.
-              I approach development with questions like: "Will users actually engage with this feature?"
-              and "How does this design impact conversion?" This dual perspective helps me build
-              products that are technically robust <em>and</em> commercially viable.
-            </p>
-            <p>
-              I specialize in modern full-stack development with Next.js, ASP.NET, and Flutter,
-              but what truly excites me is solving real problems. Whether it's automating
-              business processes, preserving cultural heritage through technology, or creating
-              accessible educational tools, I believe code should serve people first.
-            </p>
-          </div>
-          <div className="flex flex-row gap-4">
-            <Button asChild className="w-full">
-              <Link href="/work">View My Projects</Link>
-            </Button>
-            <Button variant="outline" className="w-full pointer-events-none opacity-50 cursor-not-allowed">
-              <RefreshCw className="mr-2 animate-spin" />
-              Resume Updating
-            </Button>
-          </div>
-        </Reveal>
-      </div>
-
-      <Reveal
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.6 }}
-        className="mb-20"
-      >
-        <h2 className="text-2xl font-bold mb-8 text-center">Professional Journey</h2>
-        <div className="space-y-12">
-          {experiences.map((exp, index) => (
-            <div key={index} className="relative pl-8 md:pl-0">
-              <div className="md:grid md:grid-cols-5 md:gap-8">
-                <div className="md:col-span-1 mb-4 md:mb-0">
-                  <div className="flex md:flex-col md:items-start items-center gap-2 md:gap-1">
-                    <h3 className="font-bold text-accent">{exp.role}</h3>
-                    <span className="text-sm text-muted-foreground hidden md:inline">•</span>
-                    <span className="text-sm text-muted-foreground">{exp.period}</span>
-                  </div>
-                </div>
-                <div className="md:col-span-4">
-                  <Card className="bg-card border-border hover:border-primary/30 transition-colors">
-                    <CardContent>
-                      <h3 className="font-bold mb-2 text-lg">{exp.company}</h3>
-                      <p className="text-muted-foreground">{exp.description}</p>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-              {index < experiences.length - 1 && (
-                <div className="absolute bottom-0 left-3 top-0 h-full w-px bg-border md:hidden" />
-              )}
+      <Section className="pt-4">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <Reveal className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
+            <Image src="/images/image.webp" alt="Chayma Farhat, full-stack developer" fill className="object-cover object-top" priority />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="eyebrow">The short version</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">I turn ambitious ideas into useful, considered products.</h2>
+            <div className="mt-6 flex flex-col gap-4 leading-8 text-muted-foreground">
+              <p>I&apos;m a full-stack developer with a background in digital marketing. That combination shapes how I work: I care about the code, but I also care about whether the result is understood, trusted, and used.</p>
+              <p>Across web, mobile, and API projects, I help teams move from a rough idea to a focused experience with solid foundations and a clear reason to exist.</p>
             </div>
-          ))}
+            <div className="mt-8 flex flex-wrap gap-3"><Button asChild><Link href="/work">See my work <ArrowUpRight data-icon="inline-end" /></Link></Button><Button variant="outline" disabled><RefreshCw data-icon="inline-start" className="animate-spin" />Resume updating</Button></div>
+          </Reveal>
         </div>
-      </Reveal>
+      </Section>
 
-      <Reveal
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.8 }}
-      >
-        <h2 className="text-2xl font-bold mb-8 text-center">
-          Education & Strategic Learning
-        </h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          <Card className="bg-card hover:bg-muted transition-colors">
-            <CardHeader>
-              <CardTitle>Bachelor of Science in Applied Information Technology</CardTitle>
-              <CardDescription>
-                University of Technology • 2021-2024
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="text-muted-foreground">
-              Built a strong foundation in software engineering, web development, and system architecture.
-              Applied theoretical knowledge through multiple real-world projects, developing the
-              problem-solving approach I use in all my technical work today.
-            </CardContent>
-          </Card>
+      <Section className="border-y border-border bg-card/30">
+        <SectionHeading eyebrow="How I think" title="Good work is a series of useful decisions." description="The tools change from project to project. The principles stay steady." />
+        <div className="mt-12 grid gap-0 border-t border-border md:grid-cols-3 md:divide-x md:divide-border">{principles.map(([number, title, description]) => <div key={number} className="border-b border-border py-7 md:border-b-0 md:px-7 first:md:pl-0 last:md:pr-0"><span className="font-mono text-sm text-primary">{number}</span><h3 className="mt-5 font-medium">{title}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{description}</p></div>)}</div>
+      </Section>
 
-          <Card className="bg-card hover:bg-muted transition-colors">
-            <CardHeader>
-              <CardTitle>Digital Marketing Certification (1st Place)</CardTitle>
-              <CardDescription>
-                Nouvel Essor Jemmel • Feb 2025 - Mar 2025
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="text-muted-foreground">
-              Completed an intensive program covering social media strategy, content creation, and
-              user engagement analytics. Earned top honors in the cohort, applying these marketing
-              principles directly to my development work to create more user-centric and
-              market-responsive applications.
-            </CardContent>
-          </Card>
-        </div>
-      </Reveal>
+      <Section>
+        <SectionHeading eyebrow="Experience" title="A path shaped by real projects." description="Every role added a different lens to the way I build." />
+        <div className="mt-12 flex flex-col gap-4">{experiences.map((experience) => <Card key={`${experience.company}-${experience.period}`} className="bg-card"><CardContent className="grid gap-5 p-6 md:grid-cols-[180px_1fr] md:items-start"><div><p className="font-medium text-primary">{experience.role}</p><p className="mt-1 text-sm text-muted-foreground">{experience.period}</p></div><div><h3 className="font-medium">{experience.company}</h3><p className="mt-2 leading-7 text-muted-foreground">{experience.description}</p></div></CardContent></Card>)}</div>
+      </Section>
 
-      <Reveal
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 1.0 }}
-        className="mt-20 rounded-2xl border border-border bg-card p-8"
-      >
-        <h2 className="text-2xl font-bold mb-6 text-center">My Development Philosophy</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          <Card className="bg-card border-none">
-            <CardHeader>
-              <CardTitle>Technical Excellence</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">
-                Clean, maintainable code with scalable architecture. I choose technologies
-                based on project needs, not personal preference, ensuring optimal performance
-                and future flexibility.
-              </p>
-            </CardContent>
-          </Card>
+      <Section className="border-y border-border bg-card/30">
+        <SectionHeading eyebrow="Toolkit" title="Technology should support the idea." description="A practical set of tools I use to solve the problem in front of me." />
+        <div className="mt-10 flex flex-wrap gap-2">{skills.map((skill) => <Badge key={skill.name} variant="secondary" className="px-3 py-1.5">{skill.name}</Badge>)}</div>
+      </Section>
 
-          <Card className="bg-card border-none">
-            <CardHeader>
-              <CardTitle>User-Centric Design</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">
-                Every feature serves a user need. My marketing background helps me design
-                interfaces that guide users naturally toward their goals while delivering
-                exceptional experiences.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-card border-none">
-            <CardHeader>
-              <CardTitle>Business Impact</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">
-                Technology should drive measurable results. I focus on building solutions
-                that solve real business problems, whether that's increasing efficiency,
-                reducing costs, or creating new opportunities.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </Reveal>
+      <Section>
+        <SectionHeading eyebrow="Education" title="Learning never really stops." />
+        <div className="mt-10 grid gap-5 md:grid-cols-2"><Card><CardHeader><CardTitle>Bachelor of Science in Applied Information Technology</CardTitle><CardDescription>University of Technology · 2021–2024</CardDescription></CardHeader><CardContent className="leading-7 text-muted-foreground">Software engineering, web development, and system architecture grounded in real-world projects.</CardContent></Card><Card><CardHeader><CardTitle>Digital Marketing Certification</CardTitle><CardDescription>Nouvel Essor Jemmel · 2025 · 1st place</CardDescription></CardHeader><CardContent className="leading-7 text-muted-foreground">A practical foundation in content, audience behavior, and engagement that continues to inform my product decisions.</CardContent></Card></div>
+      </Section>
     </PageWrapper>
   );
 }
