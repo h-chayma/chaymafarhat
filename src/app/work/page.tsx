@@ -25,12 +25,13 @@ export default function WorkPage() {
       />
 
       <div className="flex justify-center mb-12">
-        <div className="flex flex-wrap gap-2 p-1 text-muted-foreground bg-muted-foreground/10 rounded-full">
+        <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2 p-1 text-muted-foreground bg-muted rounded-full">
           {CATEGORIES.map((category) => (
             <Button
               key={category}
               onClick={() => setFilter(category)}
               variant={filter === category ? "default" : "ghost"}
+              aria-pressed={filter === category}
               className="capitalize"
             >
               {category}

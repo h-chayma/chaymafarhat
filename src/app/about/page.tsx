@@ -88,8 +88,8 @@ export default function AboutPage() {
                 <div className="md:col-span-1 mb-4 md:mb-0">
                   <div className="flex md:flex-col md:items-start items-center gap-2 md:gap-1">
                     <h3 className="font-bold text-accent">{exp.role}</h3>
-                    <span className="text-sm text-muted-foreground-foreground hidden md:inline">•</span>
-                    <span className="text-sm text-muted-foreground-foreground">{exp.period}</span>
+                    <span className="text-sm text-muted-foreground hidden md:inline">•</span>
+                    <span className="text-sm text-muted-foreground">{exp.period}</span>
                   </div>
                 </div>
                 <div className="md:col-span-4">
@@ -118,7 +118,7 @@ export default function AboutPage() {
           Education & Strategic Learning
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="bg-card hover:bg-muted-foreground/15 transition-colors">
+          <Card className="bg-card hover:bg-muted transition-colors">
             <CardHeader>
               <CardTitle>Bachelor of Science in Applied Information Technology</CardTitle>
               <CardDescription>
@@ -132,7 +132,7 @@ export default function AboutPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card hover:bg-muted-foreground/15 transition-colors">
+          <Card className="bg-card hover:bg-muted transition-colors">
             <CardHeader>
               <CardTitle>Digital Marketing Certification (1st Place)</CardTitle>
               <CardDescription>

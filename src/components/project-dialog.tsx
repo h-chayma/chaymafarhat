@@ -158,7 +158,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
         !isMobile && zoomLevel > 1 && (
             <div className="absolute top-12 right-4 bg-background/80 text-foreground text-xs px-3 py-2 rounded-lg max-w-[200px]">
                 <p className="font-medium mb-1">Pan around:</p>
-                <p className="text-muted-foreground">Click & drag or use mouse wheel to zoom</p>
+                <p className="text-muted-foreground-foreground">Click & drag or use mouse wheel to zoom</p>
             </div>
         )
     );
@@ -219,7 +219,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
 
             <div className="p-6 bg-card space-y-6">
                 <h2 className="text-2xl font-bold">{project.title}</h2>
-                <p className="text-muted">{project.description}</p>
+                <p className="text-muted-foreground">{project.description}</p>
                 <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                         <Badge key={tag}>{tag}</Badge>

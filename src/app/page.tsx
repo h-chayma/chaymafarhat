@@ -19,7 +19,7 @@ const StarRating = ({ rating }: { rating: number }) => {
   return Array.from({ length: 5 }, (_, index) => (
     <Star
       key={index}
-      className={`h-4 w-4 ${index < rating ? "fill-primary text-primary" : "fill-muted text-muted"
+      className={`h-4 w-4 ${index < rating ? "fill-primary text-primary" : "fill-muted text-muted-foreground"
         }`}
     />
   ));
@@ -61,7 +61,7 @@ const HeroSection = () => (
         <div className="max-w-[600px] mb-8">
           <TextGenerateEffect
             words="I build technically excellent applications with market-ready user experiences. With expertise in both development and digital marketing, I create products that are not just functional, but strategically designed for success."
-            className="text-lg md:text-xl text-muted-foreground"
+            className="text-lg md:text-xl text-muted-foreground-foreground"
           />
         </div>
 
@@ -82,7 +82,7 @@ const HeroSection = () => (
         transition={{ repeat: Infinity, duration: 2 }}
         className="flex flex-col items-center gap-2"
       >
-        <div className="text-sm text-muted-foreground">Scroll Down</div>
+        <div className="text-sm text-muted-foreground-foreground">Scroll Down</div>
         <div className="h-10 w-[1px] bg-gradient-to-b from-primary to-transparent" />
       </motion.div>
     </div>
@@ -101,7 +101,7 @@ const ProjectsSection = () => (
           className="flex flex-col gap-2"
         >
           <h2 className="text-3xl md:text-4xl font-bold">Featured Projects</h2>
-          <p className="text-muted-foreground max-w-[600px]">
+          <p className="text-muted-foreground-foreground max-w-[600px]">
             Selected projects that demonstrate my unique combination of technical development and user-focused strategy.
           </p>
         </motion.div>
@@ -136,7 +136,7 @@ const SkillsSection = () => (
         className="flex flex-col gap-2 mb-16"
       >
         <h2 className="text-3xl md:text-4xl font-bold">Technical & Strategic Toolkit</h2>
-        <p className="text-muted-foreground max-w-[600px]">
+        <p className="text-muted-foreground-foreground max-w-[600px]">
           Combining cutting-edge development technologies with strategic marketing insights for comprehensive solutions.
         </p>
       </motion.div>
@@ -188,7 +188,7 @@ const AboutSection = () => (
           className="flex flex-col gap-6"
         >
           <h2 className="text-3xl md:text-4xl font-bold">My Dual Perspective</h2>
-          <div className="space-y-4 text-muted-foreground">
+          <div className="space-y-4 text-muted-foreground-foreground">
             <p>
               I'm a full-stack developer with a unique advantage: <strong>I understand both how to build applications AND how to make them successful in the market.</strong>
             </p>
@@ -226,13 +226,13 @@ const TestimonialCard = ({ testimonial, index }: { testimonial: typeof testimoni
           <StarRating rating={testimonial.rating} />
         </div>
 
-        <blockquote className="text-muted leading-relaxed">
+        <blockquote className="text-muted-foreground leading-relaxed">
           "{testimonial.content}"
         </blockquote>
 
         <div className="bg-primary/10 rounded-lg p-3">
           <p className="text-accent text-xs font-medium mb-1">Project:</p>
-          <p className="text-muted text-sm">{testimonial.project}</p>
+          <p className="text-muted-foreground text-sm">{testimonial.project}</p>
         </div>
       </CardContent>
 
@@ -261,7 +261,7 @@ const TestimonialCard = ({ testimonial, index }: { testimonial: typeof testimoni
           <p className="font-semibold text-foreground text-sm">
             {testimonial.name}
           </p>
-          <p className="text-xs text-muted-foreground">Client</p>
+          <p className="text-xs text-muted-foreground-foreground">Client</p>
         </div>
       </CardFooter>
     </Card>
@@ -282,7 +282,7 @@ const CTACard = () => (
         </div>
         <div className="space-y-3 mb-4">
           <h3 className="text-xl font-bold">Your Project Could Be Next!</h3>
-          <p className="text-muted text-sm leading-relaxed">
+          <p className="text-muted-foreground text-sm leading-relaxed">
             Get both technical excellence AND strategic thinking in one package. Let's create something amazing together.
           </p>
         </div>
@@ -290,7 +290,7 @@ const CTACard = () => (
         <Card className="mb-4 bg-background/80">
           <CardContent>
             <p className="text-accent text-sm font-medium mb-2">What Makes My Approach Different:</p>
-            <ul className="text-muted text-sm space-y-1 text-left">
+            <ul className="text-muted-foreground text-sm space-y-1 text-left">
               <li>• Technical development + market strategy</li>
               <li>• User-focused design from day one</li>
               <li>• Measurable business impact</li>
@@ -317,7 +317,7 @@ const TestimonialsSection = () => (
         className="flex flex-col gap-2 mb-16 text-center"
       >
         <h2 className="text-3xl md:text-4xl font-bold">Client Feedback</h2>
-        <p className="text-muted-foreground max-w-[600px] mx-auto">
+        <p className="text-muted-foreground-foreground max-w-[600px] mx-auto">
           What clients say about working with a developer who understands both technology AND strategy.
         </p>
       </motion.div>
@@ -349,7 +349,7 @@ const ContactSection = () => (
           className="flex flex-col gap-6"
         >
           <h2 className="text-3xl md:text-4xl font-bold">Ready to Build Something Meaningful?</h2>
-          <p className="text-muted">
+          <p className="text-muted-foreground">
             Whether you need a complete application built from scratch, strategic improvements to an existing product,
             or a technical partner who understands business goals - I'm here to help. Let's combine technical excellence
             with strategic thinking for exceptional results.
