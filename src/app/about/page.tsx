@@ -1,8 +1,6 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/reveal";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,7 +18,7 @@ export default function AboutPage() {
       />
 
       <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-        <motion.div
+        <Reveal
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
@@ -35,16 +33,16 @@ export default function AboutPage() {
               className="object-cover object-top"
             />
           </div>
-        </motion.div>
+        </Reveal>
 
-        <motion.div
+        <Reveal
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
           className="flex flex-col gap-6 h-full"
         >
           <h2 className="text-2xl font-bold">Hello, I'm Chayma Farhat</h2>
-          <div className="space-y-4 text-muted flex-1">
+          <div className="space-y-4 text-muted-foreground flex-1">
             <p>
               I'm a full-stack developer with a unique perspective: I understand not just
               <strong> how to build applications</strong>, but also <strong>how to make them successful in the market</strong>.
@@ -73,10 +71,10 @@ export default function AboutPage() {
               Resume Updating
             </Button>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
 
-      <motion.div
+      <Reveal
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.6 }}
@@ -90,15 +88,15 @@ export default function AboutPage() {
                 <div className="md:col-span-1 mb-4 md:mb-0">
                   <div className="flex md:flex-col md:items-start items-center gap-2 md:gap-1">
                     <h3 className="font-bold text-accent">{exp.role}</h3>
-                    <span className="text-sm text-muted-foreground hidden md:inline">•</span>
-                    <span className="text-sm text-muted-foreground">{exp.period}</span>
+                    <span className="text-sm text-muted-foreground-foreground hidden md:inline">•</span>
+                    <span className="text-sm text-muted-foreground-foreground">{exp.period}</span>
                   </div>
                 </div>
                 <div className="md:col-span-4">
-                  <Card className="bg-muted-foreground/10 border-border hover:border-primary/30 transition-colors">
+                  <Card className="bg-card border-border hover:border-primary/30 transition-colors">
                     <CardContent>
                       <h3 className="font-bold mb-2 text-lg">{exp.company}</h3>
-                      <p className="text-muted">{exp.description}</p>
+                      <p className="text-muted-foreground">{exp.description}</p>
                     </CardContent>
                   </Card>
                 </div>
@@ -109,9 +107,9 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
-      </motion.div>
+      </Reveal>
 
-      <motion.div
+      <Reveal
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.8 }}
@@ -120,28 +118,28 @@ export default function AboutPage() {
           Education & Strategic Learning
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="bg-muted-foreground/10 hover:bg-muted-foreground/15 transition-colors">
+          <Card className="bg-card hover:bg-muted-foreground/15 transition-colors">
             <CardHeader>
               <CardTitle>Bachelor of Science in Applied Information Technology</CardTitle>
               <CardDescription>
                 University of Technology • 2021-2024
               </CardDescription>
             </CardHeader>
-            <CardContent className="text-muted">
+            <CardContent className="text-muted-foreground">
               Built a strong foundation in software engineering, web development, and system architecture.
               Applied theoretical knowledge through multiple real-world projects, developing the
               problem-solving approach I use in all my technical work today.
             </CardContent>
           </Card>
 
-          <Card className="bg-muted-foreground/10 hover:bg-muted-foreground/15 transition-colors">
+          <Card className="bg-card hover:bg-muted-foreground/15 transition-colors">
             <CardHeader>
               <CardTitle>Digital Marketing Certification (1st Place)</CardTitle>
               <CardDescription>
                 Nouvel Essor Jemmel • Feb 2025 - Mar 2025
               </CardDescription>
             </CardHeader>
-            <CardContent className="text-muted">
+            <CardContent className="text-muted-foreground">
               Completed an intensive program covering social media strategy, content creation, and
               user engagement analytics. Earned top honors in the cohort, applying these marketing
               principles directly to my development work to create more user-centric and
@@ -149,9 +147,9 @@ export default function AboutPage() {
             </CardContent>
           </Card>
         </div>
-      </motion.div>
+      </Reveal>
 
-      <motion.div
+      <Reveal
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 1.0 }}
@@ -159,12 +157,12 @@ export default function AboutPage() {
       >
         <h2 className="text-2xl font-bold mb-6 text-center">My Development Philosophy</h2>
         <div className="grid md:grid-cols-3 gap-6">
-          <Card className="bg-muted-foreground/10 border-none">
+          <Card className="bg-card border-none">
             <CardHeader>
               <CardTitle>Technical Excellence</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-muted">
+              <p className="text-muted-foreground">
                 Clean, maintainable code with scalable architecture. I choose technologies
                 based on project needs, not personal preference, ensuring optimal performance
                 and future flexibility.
@@ -172,12 +170,12 @@ export default function AboutPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-muted-foreground/10 border-none">
+          <Card className="bg-card border-none">
             <CardHeader>
               <CardTitle>User-Centric Design</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-muted">
+              <p className="text-muted-foreground">
                 Every feature serves a user need. My marketing background helps me design
                 interfaces that guide users naturally toward their goals while delivering
                 exceptional experiences.
@@ -185,12 +183,12 @@ export default function AboutPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-muted-foreground/10 border-none">
+          <Card className="bg-card border-none">
             <CardHeader>
               <CardTitle>Business Impact</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-muted">
+              <p className="text-muted-foreground">
                 Technology should drive measurable results. I focus on building solutions
                 that solve real business problems, whether that's increasing efficiency,
                 reducing costs, or creating new opportunities.
@@ -198,7 +196,7 @@ export default function AboutPage() {
             </CardContent>
           </Card>
         </div>
-      </motion.div>
+      </Reveal>
     </PageWrapper>
   );
 }

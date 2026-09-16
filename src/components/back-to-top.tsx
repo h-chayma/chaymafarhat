@@ -1,52 +1,22 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowUp } from "lucide-react";
 
-const SCROLL_THRESHOLD = 500;
-
 export function BackToTop() {
-    const [isVisible, setIsVisible] = useState(false);
-
-    useEffect(() => {
-        const toggleVisibility = () => {
-            setIsVisible(window.scrollY > SCROLL_THRESHOLD);
-        };
-
-        window.addEventListener("scroll", toggleVisibility);
-
-        return () => window.removeEventListener("scroll", toggleVisibility);
-    }, []);
-
-    const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-        });
+  const [isVisible, setIsVisible] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setIsVisible(window.scrollY > 500));
     };
-
-    return (
-        <AnimatePresence>
-            {isVisible && (
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.6 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.6 }}
-                    transition={{ duration: 0.3 }}
-                    className="fixed bottom-8 right-8 z-40"
-                >
-                    <Button
-                        onClick={scrollToTop}
-                        size="icon"
-                        className="w-12 h-12 rounded-full"
-                        aria-label="Back to top"
-                    >
-                        <ArrowUp className="h-5 w-5" />
-                    </Button>
-                </motion.div>
-            )}
-        </AnimatePresence>
-    );
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); };
+  }, []);
+  return <AnimatePresence>{isVisible && <motion.div initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.6 }} className="fixed bottom-8 right-8 z-40"><Button onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" })} size="icon" className="size-12 rounded-full" aria-label="Back to top"><ArrowUp aria-hidden="true" /></Button></motion.div>}</AnimatePresence>;
 }

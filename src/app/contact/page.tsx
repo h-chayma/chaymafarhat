@@ -167,7 +167,7 @@ export default function ContactPage() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="space-y-8"
         >
-          <Card className="bg-muted-foreground/10">
+          <Card className="bg-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <span>Why Work With Me?</span>
@@ -198,7 +198,7 @@ export default function ContactPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-muted-foreground/10">
+          <Card className="bg-card">
             <CardHeader>
               <CardTitle>Contact Information</CardTitle>
             </CardHeader>
@@ -209,7 +209,7 @@ export default function ContactPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-muted-foreground/10">
+          <Card className="bg-card">
             <CardHeader>
               <CardTitle>Connect & Explore</CardTitle>
             </CardHeader>
