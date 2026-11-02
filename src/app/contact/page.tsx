@@ -24,6 +24,7 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedbackMessage, setFeedbackMessage] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
+  const [website, setWebsite] = useState("");
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -53,26 +54,37 @@ export default function ContactPage() {
     setErrors([]);
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/send-email.php", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formState),
+        body: JSON.stringify({
+          ...formState,
+          website,
+        }),
       });
 
       const result = await response.json();
 
-      if (response.ok) {
-        setFeedbackMessage("Message sent successfully! I'll review your project and get back to you within 24 hours.");
-        setFormState(FORM_INITIAL_STATE);
-      } else {
+      if (!response.ok) {
         throw new Error(result.error || "Failed to send message.");
       }
+
+      setFeedbackMessage(
+        "Message sent successfully! I'll review your project and get back to you within 24 hours."
+      );
+
+      setFormState(FORM_INITIAL_STATE);
+      setWebsite("");
+
     } catch (error) {
+      console.error("Contact form error:", error);
+
       setFeedbackMessage(
         "Oops! Something went wrong. Please try again or email me directly at contact@chaymafarhat.com"
       );
+
     } finally {
       setIsSubmitting(false);
     }
@@ -93,6 +105,17 @@ export default function ContactPage() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <form onSubmit={handleSubmit} className="space-y-6">
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px]"
+            />
+
             {errors.length > 0 && (
               <Card className="p-4 bg-destructive/20">
                 <ul className="text-sm text-destructive-foreground space-y-1">
