@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { experiences } from "@/data/experiences";
 import { PageWrapper } from "@/components/page-wrapper";
 import { PageHeader } from "@/components/page-header";
+import { IconRefresh } from "@tabler/icons-react";
 
 export default function AboutPage() {
   return (
@@ -69,7 +69,7 @@ export default function AboutPage() {
               <Link href="/work">View My Projects</Link>
             </Button>
             <Button variant="outline" className="w-full pointer-events-none opacity-50 cursor-not-allowed">
-              <RefreshCw className="mr-2 animate-spin" />
+              <IconRefresh className="mr-2 animate-spin" />
               Resume Updating
             </Button>
           </div>

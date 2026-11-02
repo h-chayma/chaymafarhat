@@ -1,21 +1,21 @@
-import { Github, Linkedin, Instagram } from "lucide-react";
+import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin } from "@tabler/icons-react";
 
 export const socialLinks = [
     {
         href: "https://github.com/h-chayma",
-        icon: Github,
+        icon: IconBrandGithub,
         label: "GitHub",
         disabled: false,
     },
     {
         href: "https://www.linkedin.com/in/chayma-farhat",
-        icon: Linkedin,
+        icon: IconBrandLinkedin,
         label: "LinkedIn",
         disabled: false,
     },
     {
         href: "https://instagram.com",
-        icon: Instagram,
+        icon: IconBrandInstagram,
         label: "Instagram",
         disabled: true,
     },

@@ -1,19 +1,19 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
+import { IconBrandGithub, IconBrandLinkedin, IconMail } from "@tabler/icons-react";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 type SocialLink = {
   href: string;
   label: string;
-  icon: LucideIcon;
+  icon: typeof IconBrandGithub;
   external?: boolean;
 };
 
 const SOCIAL_LINKS: SocialLink[] = [
-  { href: "https://github.com/h-chayma", label: "GitHub", icon: Github, external: true },
-  { href: "https://www.linkedin.com/in/chayma-farhat", label: "LinkedIn", icon: Linkedin, external: true },
-  { href: "mailto:contact@chaymafarhat.com", label: "Email", icon: Mail },
+  { href: "https://github.com/h-chayma", label: "GitHub", icon: IconBrandGithub, external: true },
+  { href: "https://www.linkedin.com/in/chayma-farhat", label: "LinkedIn", icon: IconBrandLinkedin, external: true },
+  { href: "mailto:contact@chaymafarhat.com", label: "Email", icon: IconMail },
 ];
 
 export function Footer() {

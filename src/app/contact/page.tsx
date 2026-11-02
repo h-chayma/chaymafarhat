@@ -13,11 +13,11 @@ import { validateForm } from "@/lib/utils";
 import { FormState } from "@/types/form-state";
 import { FORM_INITIAL_STATE } from "@/constants/form-initial-state";
 import { formFields } from "@/constants/form-fields";
-import { Send } from "lucide-react";
 import { contactItems } from "@/constants/contact-items";
 import { socialLinks } from "@/constants/social-links";
 import { PageWrapper } from "@/components/page-wrapper";
 import { PageHeader } from "@/components/page-header";
+import { IconSend } from "@tabler/icons-react";
 
 export default function ContactPage() {
   const [formState, setFormState] = useState<FormState>(FORM_INITIAL_STATE);
@@ -155,7 +155,7 @@ export default function ContactPage() {
               disabled={isSubmitting}
               className="w-full disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Send className="mr-2" />
+              <IconSend className="mr-2" />
               {isSubmitting ? "Sending Your Message..." : "Send Project Details"}
             </Button>
           </form>

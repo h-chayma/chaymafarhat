@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
 import { SparklesCore } from "@/components/ui/sparkles";
+import { IconArrowLeft } from "@tabler/icons-react";
 
 export default function NotFound() {
     return (
@@ -30,7 +30,7 @@ export default function NotFound() {
 
                 <Button asChild>
                     <Link href="/" className="flex items-center gap-2">
-                        <ArrowLeft className="h-4 w-4" />
+                        <IconArrowLeft className="h-4 w-4" />
                         Back to Home
                     </Link>
                 </Button>

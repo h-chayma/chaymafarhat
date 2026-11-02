@@ -6,9 +6,9 @@ import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpRight, Github } from "lucide-react";
 import { ProjectDialog } from "@/components/project-dialog";
 import { Project } from "@/types/project";
+import { IconArrowUpRight, IconBrandGithub } from "@tabler/icons-react";
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef(null);
@@ -69,7 +69,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                 {project.github && (
                   <Button variant="outline" size="sm" asChild>
                     <Link href={project.github} target="_blank" rel="noopener noreferrer">
-                      <Github className="mr-2" />
+                      <IconBrandGithub className="mr-2" />
                       View Code
                     </Link>
                   </Button>
@@ -78,7 +78,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                   <Button variant="outline" size="sm" asChild>
                     <Link href={project.link} target="_blank" rel="noopener noreferrer">
                       Visit
-                      <ArrowUpRight className="ml-2" />
+                      <IconArrowUpRight className="ml-2" />
                     </Link>
                   </Button>
                 )}

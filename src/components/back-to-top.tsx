@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowUp } from "lucide-react";
+import { IconArrowUp } from "@tabler/icons-react";
 
 const SCROLL_THRESHOLD = 500;
 
@@ -43,7 +43,7 @@ export function BackToTop() {
                         className="w-12 h-12 rounded-full"
                         aria-label="Back to top"
                     >
-                        <ArrowUp className="h-5 w-5" />
+                        <IconArrowUp className="h-5 w-5" />
                     </Button>
                 </motion.div>
             )}

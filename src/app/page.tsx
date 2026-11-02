@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Star } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { TechBadge } from "@/components/tech-badge";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
@@ -14,10 +13,11 @@ import { SparklesCore } from "@/components/ui/sparkles";
 import { testimonials } from "@/data/testimonials";
 import { skills } from "@/data/skills";
 import { featuredProjects } from "@/data/projects";
+import { IconArrowRight, IconStar } from "@tabler/icons-react";
 
 const StarRating = ({ rating }: { rating: number }) => {
   return Array.from({ length: 5 }, (_, index) => (
-    <Star
+    <IconStar
       key={index}
       className={`h-4 w-4 ${index < rating ? "fill-primary text-primary" : "fill-muted text-muted"
         }`}
@@ -117,7 +117,7 @@ const ProjectsSection = () => (
         <Button asChild variant="outline" className="group rounded-full">
           <Link href="/work" className="flex items-center gap-2">
             View All Projects
-            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            <IconArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </Button>
       </div>

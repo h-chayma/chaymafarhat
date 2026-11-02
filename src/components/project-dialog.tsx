@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, ExternalLink, Github, Loader2, ZoomIn, ZoomOut } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -11,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { ProjectDialogProps } from "@/types/project-dialog";
 import { useProjectImage } from "@/hooks/use-project-image";
+import { IconBrandGithub, IconChevronLeft, IconChevronRight, IconExternalLink, IconLoader2, IconZoomIn, IconZoomOut } from "@tabler/icons-react";
 
 export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) {
     const isMobile = useMediaQuery("(max-width: 768px)");
@@ -74,7 +74,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                 onClick={() => navigateImage('prev', project.images)}
                 disabled={project.images.length <= 1}
             >
-                <ChevronLeft />
+                <IconChevronLeft />
                 <span className="sr-only">Previous</span>
             </Button>
 
@@ -86,7 +86,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                     onClick={() => handleZoom('out')}
                     disabled={zoomLevel <= 1}
                 >
-                    <ZoomOut className="h-4 w-4" />
+                    <IconZoomOut className="h-4 w-4" />
                     <span className="sr-only">Zoom Out</span>
                 </Button>
 
@@ -106,7 +106,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                     onClick={() => handleZoom('in')}
                     disabled={zoomLevel >= 3}
                 >
-                    <ZoomIn className="h-4 w-4" />
+                    <IconZoomIn className="h-4 w-4" />
                     <span className="sr-only">Zoom In</span>
                 </Button>
             </div>
@@ -118,7 +118,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                 onClick={() => navigateImage('next', project.images)}
                 disabled={project.images.length <= 1}
             >
-                <ChevronRight />
+                <IconChevronRight />
                 <span className="sr-only">Next</span>
             </Button>
         </div>
@@ -136,8 +136,8 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                         <button
                             key={index}
                             className={`h-1.5 rounded-full cursor-pointer transition-all ${index === currentImageIndex
-                                    ? "w-6 bg-primary"
-                                    : "w-1.5 bg-muted-foreground/50"
+                                ? "w-6 bg-primary"
+                                : "w-1.5 bg-muted-foreground/50"
                                 }`}
                             onClick={() => {
                                 setIsLoading(true);
@@ -178,7 +178,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
         >
             {isLoading && (
                 <div className="absolute inset-0 flex items-center justify-center bg-black/50 z-30">
-                    <Loader2 className="h-12 w-12 animate-spin text-primary" />
+                    <IconLoader2 className="h-12 w-12 animate-spin text-primary" />
                 </div>
             )}
 
@@ -230,7 +230,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                     {project.link && (
                         <Button asChild>
                             <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                                <ExternalLink className="mr-2" />
+                                <IconExternalLink className="mr-2" />
                                 Visit Project
                             </Link>
                         </Button>
@@ -238,7 +238,7 @@ export function ProjectDialog({ project, isOpen, onClose }: ProjectDialogProps) 
                     {project.github && (
                         <Button variant="outline" asChild>
                             <Link href={project.github} target="_blank" rel="noopener noreferrer">
-                                <Github className="mr-2" />
+                                <IconBrandGithub className="mr-2" />
                                 View Code
                             </Link>
                         </Button>

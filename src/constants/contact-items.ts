@@ -1,18 +1,18 @@
-import { Mail, MessageSquare, Phone } from "lucide-react";
+import { IconBrandWhatsapp, IconMail, IconPhone } from "@tabler/icons-react";
 
 export const contactItems = [
     {
-        icon: Mail,
+        icon: IconMail,
         label: "Professional Email",
         value: "contact@chaymafarhat.com",
     },
     {
-        icon: Phone,
+        icon: IconPhone,
         label: "Phone",
         value: "+216 208 385 07",
     },
     {
-        icon: MessageSquare,
+        icon: IconBrandWhatsapp,
         label: "WhatsApp",
         value: "+216 208 385 07",
     },

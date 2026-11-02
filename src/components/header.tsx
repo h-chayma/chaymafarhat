@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
 import { ROUTES } from "@/constants/header-routes";
 import { HEADER_SOCIAL_LINKS } from "@/constants/header-social-links";
+import { IconMenu2, IconX } from "@tabler/icons-react";
 
 export function Header() {
     const pathname = usePathname();
@@ -109,7 +109,7 @@ export function Header() {
                         className="md:hidden relative z-[60] text-foreground"
                         aria-label={isOpen ? "Close menu" : "Open menu"}
                     >
-                        {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                        {isOpen ? <IconX className="h-6 w-6" /> : <IconMenu2 className="h-6 w-6" />}
                     </button>
                 </div>
             </header>
