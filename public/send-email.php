@@ -1,6 +1,10 @@
 
 <?php
 
+ini_set('log_errors', '1');
+ini_set('error_log', dirname(__DIR__) . '/contact-form-errors.log');
+error_reporting(E_ALL);
+
 use PHPMailer\PHPMailer\PHPMailer;
 
 // Load PHPMailer from outside the public directory.
