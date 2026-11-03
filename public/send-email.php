@@ -2,11 +2,14 @@
 <?php
 
 use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
 
-require_once __DIR__ . '/phpmailer/Exception.php';
-require_once __DIR__ . '/phpmailer/PHPMailer.php';
-require_once __DIR__ . '/phpmailer/SMTP.php';
+// Load PHPMailer from outside the public directory.
+require_once __DIR__ . '/../phpmailer/Exception.php';
+require_once __DIR__ . '/../phpmailer/PHPMailer.php';
+require_once __DIR__ . '/../phpmailer/SMTP.php';
+
+// Load private SMTP credentials.
+$mailConfig = require __DIR__ . '/../mail-config.php';
 
 header('Content-Type: application/json; charset=UTF-8');
 
@@ -27,11 +30,14 @@ function escapeHtml(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+// Accept POST requests only.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(405, ['error' => 'Method not allowed']);
 }
 
+// Check request origin.
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
 if ($origin !== '' && !in_array($origin, [
     'https://chaymafarhat.com',
     'https://www.chaymafarhat.com'
@@ -39,21 +45,25 @@ if ($origin !== '' && !in_array($origin, [
     respond(403, ['error' => 'Invalid origin']);
 }
 
+// Decode JSON request.
 $body = json_decode(file_get_contents('php://input'), true);
 
 if (!is_array($body)) {
     respond(400, ['error' => 'Invalid request']);
 }
 
+// Honeypot spam protection.
 if (!empty($body['website'])) {
     respond(200, ['success' => true]);
 }
 
+// Read form fields.
 $name = cleanInput((string)($body['name'] ?? ''));
 $email = cleanInput((string)($body['email'] ?? ''));
 $subject = cleanInput((string)($body['subject'] ?? ''));
 $message = cleanInput((string)($body['message'] ?? ''));
 
+// Validate required fields.
 if ($name === '' || $email === '' || $subject === '' || $message === '') {
     respond(400, ['error' => 'All fields are required']);
 }
@@ -74,12 +84,13 @@ if (mb_strlen($message) < 10 || mb_strlen($message) > 10000) {
     respond(400, ['error' => 'Invalid message']);
 }
 
+// Reject email header injection.
 if (preg_match('/[\r\n]/', $email . $subject)) {
     respond(400, ['error' => 'Invalid input']);
 }
 
-$mailbox = getenv('IONOS_EMAIL');
-$password = getenv('IONOS_EMAIL_PASSWORD');
+$mailbox = $mailConfig['email'] ?? '';
+$password = $mailConfig['password'] ?? '';
 
 if (!$mailbox || !$password) {
     error_log('Contact form: SMTP credentials are not configured.');
@@ -129,7 +140,7 @@ try {
         'success' => true,
         'message' => 'Email sent successfully'
     ]);
-} catch (Exception $e) {
+} catch (\Throwable $e) {
     error_log('Contact form email error: ' . $e->getMessage());
 
     respond(500, [
