@@ -1,0 +1,8 @@
+---
+title: "ISET Sousse"
+description: "An official educational platform made for the Higher Institute of Technological Studies in Sousse. Info, resources, and more for students & staff."
+images: ["https://res.cloudinary.com/chayma-farhat/image/upload/project-13_gyflne.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr180_ujtpb7.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr181_akjlft.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr182_c87l9z.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr183_x9arub.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr184_fllsvs.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr185_hlawdc.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr186_n1rozx.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr187_fpr2zb.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr188_vxihvz.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr189_kzh8by.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr190_y1nnzb.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr191_vovvcr.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr192_h3prsv.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr193_ozjcms.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr194_fdrdrc.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr195_ckhlrz.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr196_eq58i3.webp"]
+tags: ["PHP","Education","Institute"]
+category: "web"
+date: "2024-04-18"
+---

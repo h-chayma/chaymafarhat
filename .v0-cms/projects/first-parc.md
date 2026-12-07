@@ -1,0 +1,8 @@
+---
+title: "First Parc"
+description: "A Flutter mobile application for park management, developed during an internship at Simsoft Technologies. An ASP.NET Core REST API connected to SQL Server handles application data and business operations. The application automated manual tracking processes, reducing administrative workload by 40%."
+images: ["https://res.cloudinary.com/chayma-farhat/image/upload/project-11_agkdkw.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr135_pzycd2.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr136_naqgrf.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr137_tyukri.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr138_egdr6y.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr139_qnwsxj.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr140_c1he2n.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr141_ri7dov.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr142_tlohpz.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr143_gymlok.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr144_aqoasr.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr145_udakqk.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr146_yvaym6.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr147_vofb2d.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr148_d30xyv.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr149_zyhdko.webp","https://res.cloudinary.com/chayma-farhat/image/upload/pr150_gsaqsb.webp"]
+tags: ["Flutter","ASP.NET Core","REST API","SQL Server","Mobile","Park Management"]
+category: "mobile"
+date: "2024-06-10"
+---
